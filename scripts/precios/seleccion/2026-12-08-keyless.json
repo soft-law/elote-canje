@@ -1,0 +1,439 @@
+{
+  "generado": "2026-12-08T07:52:21.638Z",
+  "plan": "keyless",
+  "umbrales": {
+    "memecoin": {
+      "liquidez": 1000000,
+      "volumen24h": 3000000,
+      "dias": 180,
+      "top10": 60
+    },
+    "accion": {
+      "liquidez": 500000,
+      "volumen24h": 1000000,
+      "dias": 180,
+      "top10": null
+    }
+  },
+  "pesos": {
+    "liquidez": 30,
+    "volumen": 25,
+    "edad": 15,
+    "duenos": 20,
+    "autoridad": 10
+  },
+  "avisos": [
+    "Keyless run: CoinGecko's /onchain endpoints answer 401 without a key, so liquidity and holder concentration are not available."
+  ],
+  "activos": [
+    {
+      "simbolo": "BONK",
+      "id": "bonk",
+      "tipo": "memecoin",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 100,
+      "cobertura": 50,
+      "razones": [
+        "liquidity not available",
+        "holder concentration not available"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 19931762,
+        "capitalizacion": 170379454,
+        "vistoDesde": "2022-12-29T14:48:46.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": false,
+        "congelar": false
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "WIF",
+      "id": "dogwifcoin",
+      "tipo": "memecoin",
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 100,
+      "cobertura": 50,
+      "razones": [
+        "liquidity not available",
+        "holder concentration not available"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 31273769,
+        "capitalizacion": 123086702,
+        "vistoDesde": "2023-12-12T23:13:50.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": false,
+        "congelar": false
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "TRUMP",
+      "id": "official-trump",
+      "tipo": "memecoin",
+      "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 100,
+      "cobertura": 50,
+      "razones": [
+        "liquidity not available",
+        "holder concentration not available"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 74848410,
+        "capitalizacion": 229170628,
+        "vistoDesde": "2025-01-19T03:50:34.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": false,
+        "congelar": false
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "PENGU",
+      "id": "pudgy-penguins",
+      "tipo": "memecoin",
+      "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 100,
+      "cobertura": 50,
+      "razones": [
+        "liquidity not available",
+        "holder concentration not available"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 49950258,
+        "capitalizacion": 213121062,
+        "vistoDesde": "2024-12-17T05:05:22.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": false,
+        "congelar": false
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "FARTCOIN",
+      "id": "fartcoin",
+      "tipo": "memecoin",
+      "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 81,
+      "cobertura": 50,
+      "razones": [
+        "liquidity not available",
+        "holder concentration not available"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 9268401,
+        "capitalizacion": 60143122,
+        "vistoDesde": "2024-10-29T23:56:04.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": false,
+        "congelar": false
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "USELESS",
+      "id": "useless-3",
+      "tipo": "memecoin",
+      "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 73,
+      "cobertura": 50,
+      "razones": [
+        "liquidity not available",
+        "holder concentration not available"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 7023625,
+        "capitalizacion": 82095328,
+        "vistoDesde": "2025-06-05T03:05:59.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": false,
+        "congelar": false
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "PNUT",
+      "id": "peanut-the-squirrel",
+      "tipo": "memecoin",
+      "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 77,
+      "cobertura": 50,
+      "razones": [
+        "liquidity not available",
+        "holder concentration not available"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 8121154,
+        "capitalizacion": 24521830,
+        "vistoDesde": "2024-11-13T17:20:47.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": false,
+        "congelar": false
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "POPCAT",
+      "id": "popcat",
+      "tipo": "memecoin",
+      "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 64,
+      "cobertura": 50,
+      "razones": [
+        "liquidity not available",
+        "holder concentration not available"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4111888,
+        "capitalizacion": 23795573,
+        "vistoDesde": "2024-01-05T07:34:24.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": false,
+        "congelar": false
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "NVDAx",
+      "id": "nvidia-xstock",
+      "tipo": "accion",
+      "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 100,
+      "cobertura": 36,
+      "razones": [
+        "liquidity not available",
+        "age not available (only 62 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 11067367,
+        "capitalizacion": 122446796,
+        "vistoDesde": "2026-10-06T15:01:30.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": true,
+        "congelar": true
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0028200945446666"
+      }
+    },
+    {
+      "simbolo": "TSLAx",
+      "id": "tesla-xstock",
+      "tipo": "accion",
+      "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 100,
+      "cobertura": 57,
+      "razones": [
+        "liquidity not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 14559678,
+        "capitalizacion": 59566026,
+        "vistoDesde": "2025-07-07T06:00:30.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": true,
+        "congelar": true
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "AAPLx",
+      "id": "apple-xstock",
+      "tipo": "accion",
+      "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 96,
+      "cobertura": 57,
+      "razones": [
+        "liquidity not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4684747,
+        "capitalizacion": 12754931,
+        "vistoDesde": "2025-08-01T09:18:47.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": true,
+        "congelar": true
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0038023030588032"
+      }
+    },
+    {
+      "simbolo": "GOOGLx",
+      "id": "alphabet-xstock",
+      "tipo": "accion",
+      "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+      "veredicto": "PROVISIONAL",
+      "puntaje": 95,
+      "cobertura": 57,
+      "razones": [
+        "liquidity not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4602834,
+        "capitalizacion": 66293597,
+        "vistoDesde": "2025-07-02T03:04:28.000Z",
+        "liquidez": null,
+        "top10": null,
+        "emision": true,
+        "congelar": true
+      },
+      "cadena": {
+        "slot": 478914169,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0029181453141018"
+      }
+    }
+  ]
+}
