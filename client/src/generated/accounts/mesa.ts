@@ -74,7 +74,7 @@ export type Mesa = {
   usdcMint: Address;
   terms: Terms;
   armed: boolean;
-  /** Stops `vender` and `cambiar`, never `cobrar`. */
+  /** Stops `cambiar` only. */
   paused: boolean;
   tierCount: number;
   bump: number;
@@ -91,7 +91,7 @@ export type MesaArgs = {
   usdcMint: Address | HasAddress;
   terms: TermsArgs;
   armed: boolean;
-  /** Stops `vender` and `cambiar`, never `cobrar`. */
+  /** Stops `cambiar` only. */
   paused: boolean;
   tierCount: number;
   bump: number;

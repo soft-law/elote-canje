@@ -53,7 +53,9 @@ fn the_offsets_match_the_gachas_idl() {
     assert_eq!(of("Tier", "") - 8, at::MACHINE_TIER_LEN);
     assert_eq!(of("Pull", ""), at::PULL_LEN);
     assert_eq!(of("Pull", "machine"), at::PULL_MACHINE);
-    assert_eq!(of("Pull", "player"), 40);
+    assert_eq!(of("Pull", "player"), at::PULL_PLAYER);
+    assert_eq!(of("Pull", "nonce"), at::PULL_NONCE);
+    assert_eq!(of("Pull", "bump"), at::PULL_BUMP);
     assert_eq!(of("Pull", "status"), 80);
     assert_eq!(of("Pull", "fulfilled_at"), at::PULL_FULFILLED_AT);
     assert_eq!(of("Pull", "count"), 171);
@@ -85,6 +87,9 @@ fn the_offsets_match_what_the_binary_writes() {
     assert_eq!(d[8..40], env.machine.to_bytes());
     assert_eq!(d[40..72], p.pubkey().to_bytes());
     assert_eq!((d[171], d[172]), (3, 2), "count, claimed");
+    assert_eq!(d[72..80], 0u64.to_le_bytes(), "nonce");
+    let seeds: [&[u8]; 4] = [b"pull", &d[8..40], &d[40..72], &d[72..80]];
+    assert_eq!(Pubkey::find_program_address(&seeds, &at::GACHA_ID), (vales[0].pull, d[199]), "address and bump");
     assert_eq!(d[179..183], 1u32.to_le_bytes(), "allocation of the first prize");
     let names: Vec<_> = vales[..2].iter().map(|v| gacha::asset_name(&env.svm.get_account(&v.asset).unwrap().data)).collect();
     assert_eq!(names, ["nivel-1 #1", "nivel-2 #1"], "claim read the tiers where the desk does");

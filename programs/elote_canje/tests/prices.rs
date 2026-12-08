@@ -139,3 +139,23 @@ fn the_liquidity_floor_and_the_premium_limit_are_optional() {
         }
     }
 }
+
+/// The desk's multiplier is the one Token-2022 itself uses, at the second of the switch and around it.
+#[test]
+fn the_multiplier_switches_at_the_same_second_as_token_2022() {
+    for (dt, m) in [(99, MULTIPLIER), (100, 2.5), (101, 2.5)] {
+        let mut env = Env::new();
+        let stock = env.stock;
+        let at = env.now() + 100;
+        env.set_multiplier(&stock, 2.5, at);
+        env.warp(dt);
+        let ui = anchor_spl::token_2022::spl_token_2022::instruction::amount_to_ui_amount(&TOKEN_2022, &stock.mint, 100_000_000)
+            .unwrap();
+        let r = env.admin_send(&[ui]).unwrap();
+        assert_eq!(String::from_utf8(r.return_data.data).unwrap(), m.to_string());
+        for x in [MULTIPLIER, 2.5] {
+            let pr = Price { multiplier_bits: x.to_bits(), ..env.price(&stock, STOCK_PRICE) };
+            assert_eq!(env.post_raw(&stock, pr).is_ok(), x == m, "{dt} {x}");
+        }
+    }
+}

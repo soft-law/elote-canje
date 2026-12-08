@@ -275,17 +275,21 @@ fn vender_closes_with_the_window_and_the_other_exits_do_not() {
 }
 
 #[test]
-fn the_pause_stops_vender_and_cambiar_never_cobrar() {
+fn the_pause_stops_cambiar_only() {
     let mut env = Env::new();
     let meme = env.meme;
     let (p, v) = env.winner(BOTTLE);
     let (q, w) = env.winner(MEME);
+    let (r, x) = env.winner(BOTTLE);
     env.admin_send(&[env.pausar_ix(true), env.limits_ix(&meme, Limits { active: false, ..limits() })]).unwrap();
-    refused(env.vender(&p, &v, 0), E::Paused);
     refused(env.cambiar(&p, &v, &meme, 0), E::Paused);
     env.cobrar(&q, &w, &meme).unwrap();
-    env.admin_send(&[env.pausar_ix(false)]).unwrap();
-    env.vender(&p, &v, 0).unwrap();
+    // The buyback is reserved at a frozen amount: a pause cannot run its window out.
+    env.warp(i64::from(TERMS.window_secs));
+    env.vender(&r, &x, 0).unwrap();
+    env.admin_send(&[env.pausar_ix(false), env.limits_ix(&meme, limits())]).unwrap();
+    env.post(&meme, MEME_PRICE).unwrap();
+    env.cambiar(&p, &v, &meme, 0).unwrap();
 }
 
 #[test]
@@ -394,4 +398,142 @@ fn the_exact_reserve_pays_every_voucher() {
     for c in [env.usdc, env.meme, env.stock] {
         assert_eq!((env.balance(&env.vault(&c)), env.reserved(&c)), (0, 0));
     }
+}
+
+/// A rollup commit can write anything into a pull, the machine included. A pull of the attacker's
+/// own machine, rewritten to name this one, gets past the gacha's claim; the desk checks the address.
+#[test]
+fn a_pull_rewritten_to_name_this_machine_is_refused() {
+    let mut env = Env::new();
+    let evil = env.player();
+    let k = evil.pubkey();
+    let own = gacha::machine(&k, 9);
+    let (machine, seller, stock) = (env.machine, env.seller, env.stock);
+    let setup = [gacha::init_machine(&k, 9, &k, &env.usdc.mint, 1, 0), gacha::set_tiers(&k, &own, &[1]), gacha::open(&k, &own)];
+    env.send(&setup, &[&evil]).unwrap();
+    env.send(&[gacha::buy(&k, &own, &k, 0, 1, None)], &[&evil]).unwrap();
+    // A real purchase here gives the claim the player state it asks for.
+    env.send(&[gacha::buy(&k, &machine, &seller, 0, 1, None)], &[&evil]).unwrap();
+    let pull = gacha::pull(&own, &k, 0);
+    gacha::fulfil(&mut env.svm, &pull, &[STOCK], NOW);
+    let mut a = env.svm.get_account(&pull).unwrap();
+    a.data[8..40].copy_from_slice(machine.as_ref());
+    env.svm.set_account(pull, a).unwrap();
+    env.send(&[gacha::claim(&k, &k, &machine, &pull, 0)], &[&evil]).expect("the gacha mints the voucher");
+    let v = Vale { pull, index: 0, asset: gacha::asset(&pull, 0) };
+    refused(env.cobrar(&evil, &v, &stock), E::InvalidPull);
+    assert_eq!(env.holds(&k, &stock), 0);
+}
+
+/// A Core instruction over (asset, collection, payer, authority, system, no log wrapper).
+fn core_ix(d: Vec<u8>, asset: Pubkey, coll: Pubkey, signer: Pubkey) -> Instruction {
+    Instruction {
+        program_id: gacha::CORE_ID,
+        accounts: vec![
+            AccountMeta::new(asset, false),
+            AccountMeta::new(coll, false),
+            AccountMeta::new(signer, true),
+            AccountMeta::new_readonly(signer, true),
+            AccountMeta::new_readonly(gacha::SYSTEM_ID, false),
+            AccountMeta::new_readonly(gacha::CORE_ID, false),
+        ],
+        data: d,
+    }
+}
+/// `AddPluginV1` with `auth` as the plugin's authority.
+fn add(plugin: &[u8], auth: &Pubkey) -> Vec<u8> {
+    let mut d = vec![2];
+    d.extend(plugin);
+    d.extend([1, 3]);
+    d.extend(auth.as_ref());
+    d
+}
+/// What Core lets an owner, a delegate and a former owner do with a voucher before it is settled.
+#[test]
+fn core_plugins_neither_steal_a_voucher_nor_block_a_buyer() {
+    let mut env = Env::new();
+    let meme = env.meme;
+    let coll = gacha::collection(&env.machine);
+    let evil = env.player();
+    // burn and transfer delegates cannot settle; a stranger cannot add plugins
+    let (p, v) = env.winner(MEME);
+    let k = p.pubkey();
+    assert!(env.send(&[core_ix(add(&[1, 1], &evil.pubkey()), v.asset, coll, evil.pubkey())], &[&evil]).is_err());
+    env.send(&[core_ix(add(&[2], &evil.pubkey()), v.asset, coll, k)], &[&p]).unwrap();
+    env.send(&[core_ix(add(&[3], &evil.pubkey()), v.asset, coll, k)], &[&p]).unwrap();
+    refused(env.cobrar(&evil, &v, &meme), E::NotVoucherOwner);
+    env.cobrar(&p, &v, &meme).unwrap();
+    // update-authority plugins are out of the owner's reach (UpdateDelegate, PermanentFreeze)
+    let (p, v) = env.winner(MEME);
+    let k = p.pubkey();
+    for pl in [vec![4u8, 0, 0, 0, 0], vec![5, 1], vec![8]] {
+        assert!(env.send(&[core_ix(add(&pl, &k), v.asset, coll, k)], &[&p]).is_err());
+    }
+    // seller keeps a freeze delegate, sells, then tries to freeze the buyer's voucher
+    env.send(&[core_ix(add(&[1, 0], &evil.pubkey()), v.asset, coll, k)], &[&p]).unwrap();
+    let buyer = env.player();
+    env.send(&[gacha::transfer_asset(&v.asset, &coll, &k, &buyer.pubkey())], &[&p]).unwrap();
+    assert!(env.send(&[core_ix(vec![6, 1, 1], v.asset, coll, evil.pubkey())], &[&evil]).is_err(), "delegate reset");
+    // frozen by its own owner: reverts, intact, then pays once thawed
+    let b = buyer.pubkey();
+    env.send(&[core_ix(vec![6, 1, 1], v.asset, coll, b)], &[&buyer]).unwrap();
+    assert!(env.cobrar(&buyer, &v, &meme).is_err());
+    assert!(env.intact(&v, &b));
+    env.send(&[core_ix(vec![6, 1, 0], v.asset, coll, b)], &[&buyer]).unwrap();
+    env.cobrar(&buyer, &v, &meme).unwrap();
+}
+
+/// USDC as a prize and as vender's asset; the meme as a prize in two tiers and as cambiar's asset.
+#[test]
+fn tiers_sharing_a_mint_drain_to_exactly_zero() {
+    let mut env = Env::configured();
+    let (usdc, meme) = (env.usdc, env.meme);
+    env.admin_send(&[
+        env.set_tier_ix(STOCK, TierKind::Fungible { mint: usdc.mint, amount: 7 * USD }),
+        env.set_tier_ix(MEZCAL, TierKind::Fungible { mint: meme.mint, amount: 11 }),
+    ])
+    .unwrap();
+    env.fund(&usdc, 3 * 21_250_000 + 14 * USD);
+    env.fund(&meme, 4 * MEME_AMOUNT + 22 + 1_157_894_736_842);
+    env.admin_send(&[gacha::open(&env.admin.pubkey(), &env.machine), env.armar_with(&[meme, usdc])]).unwrap();
+    env.post(&meme, MEME_PRICE).unwrap();
+    let w: Vec<_> = [0u8, 0, 0, 0, 1, 1, 1, 2, 2, 3, 3].iter().map(|t| (*t, env.winner(*t))).collect();
+    let mut first = true;
+    for (t, (p, v)) in w.iter().rev() {
+        match *t {
+            1 if first => {
+                first = false;
+                env.cambiar(p, v, &meme, 0).unwrap();
+            }
+            1 => {
+                refused(env.cambiar(p, v, &meme, 0), E::NotEnoughFree);
+                env.vender(p, v, 0).unwrap();
+            }
+            2 => {
+                env.cobrar(p, v, &usdc).unwrap();
+            }
+            _ => {
+                env.cobrar(p, v, &meme).unwrap();
+            }
+        }
+    }
+    assert_eq!((env.reserved(&usdc), env.reserved(&meme), env.balance(&env.vault(&meme))), (0, 0, 0));
+    assert_eq!(env.balance(&env.vault(&usdc)), 21_250_000, "freed by the one cambiar");
+}
+
+/// An issuer turns an empty transfer hook on after registration.
+#[test]
+fn a_hook_set_after_registration_reverts_and_the_voucher_survives() {
+    use anchor_spl::token_2022::spl_token_2022::extension::{transfer_hook, ExtensionType as X};
+    let mut env = Env::new();
+    let coin = env.new_mint(TOKEN_2022, 8, &[X::DefaultAccountState, X::TransferHook]);
+    env.admin_send(&[env.registrar_ix(&coin, limits())]).unwrap();
+    env.fund(&coin, 10_000_000);
+    env.post(&coin, STOCK_PRICE).unwrap();
+    let (p, v) = env.winner(BOTTLE);
+    let me = env.admin.pubkey();
+    env.admin_send(&[transfer_hook::instruction::update(&TOKEN_2022, &coin.mint, &me, &[], Some(Pubkey::new_unique())).unwrap()])
+        .unwrap();
+    assert!(env.cambiar(&p, &v, &coin, 0).is_err());
+    assert!(env.intact(&v, &p.pubkey()));
 }

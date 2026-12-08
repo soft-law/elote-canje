@@ -53,7 +53,7 @@ pub struct Mesa {
     pub usdc_mint: Pubkey,
     pub terms: Terms,
     pub armed: bool,
-    /// Stops `vender` and `cambiar`, never `cobrar`.
+    /// Stops `cambiar` only.
     pub paused: bool,
     pub tier_count: u8,
     pub bump: u8,

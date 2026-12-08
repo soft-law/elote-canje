@@ -194,10 +194,10 @@ pub fn cobrar(ctx: Context<Salida>, index: u8) -> Result<()> {
 }
 
 /// A product voucher for USDC, while its window is open.
+/// The pause does not stop it: the amount is reserved and frozen, and a pause could run the window out.
 pub fn vender(ctx: Context<Salida>, index: u8, min_out: u64) -> Result<()> {
     let a = ctx.accounts;
     let (voucher, kind) = check(&a.mesa, &a.pull, &a.asset, a.owner.key, index)?;
-    require!(!a.mesa.paused, CanjeError::Paused);
     let TierKind::Physical { value } = kind else { return err!(CanjeError::WrongKind) };
     require_keys_eq!(a.activo.mint, a.mesa.usdc_mint, CanjeError::WrongMint);
     let closes = voucher.fulfilled_at.saturating_add(i64::from(a.mesa.terms.window_secs));
