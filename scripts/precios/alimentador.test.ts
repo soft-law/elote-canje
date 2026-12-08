@@ -1,5 +1,5 @@
 import { expect, test } from "bun:test";
-import { SALIDA, ciclo, leerArgs, revisar, type Activo, type EnCadena, type Publicacion } from "./alimentador.ts";
+import { SALIDA, ciclo, leerArgs, publicarUnoPorUno, revisar, type Activo, type EnCadena, type Publicacion } from "./alimentador.ts";
 import { leerPrecio } from "./precio.ts";
 
 const AHORA = 1_796_715_600;
@@ -88,4 +88,52 @@ test("arguments", () => {
   expect(leerArgs(["--dry-run", "--once", "--activos=BONK,WIF"])).toMatchObject({ simular: true, una: true, activos: ["BONK", "WIF"] });
   expect(() => leerArgs(["--dryrun"])).toThrow();
   expect(() => leerArgs(["--intervalo=5"])).toThrow();
+});
+
+// ---------- wired to the desk: expo, bounds, age and band come from the Activo account ----------
+
+const banda = (extra: Partial<NonNullable<EnCadena["mesa"]>> = {}) => ({
+  expo: -15, price: { price: 900n, observedAt: BigInt(AHORA - 600) }, anchorPrice: 1_000n, anchorAt: BigInt(AHORA - 60),
+  limits: { minPrice: 100n, maxPrice: 5_000n, maxJumpBps: 3_000, maxAgeSecs: 3_600 }, ...extra,
+});
+const conMesa = (precio: bigint, mesa = banda(), hace = 30, ultimo = previo(900n)) => revisar(bonk, { precio, observadoEn: AHORA - hace }, ultimo, AHORA, mesa);
+
+test("the jump is measured from the hourly anchor, not from the last post", () => {
+  expect(conMesa(1_300n)).toBeNull(); // 44% above the last post, 30% above the anchor
+  expect(conMesa(1_301n)).toContain("band");
+  expect(conMesa(699n)).toContain("band"); // 22% below the last post
+});
+
+test("the band widens by the hour, so a real crash recovers without the authority", () => {
+  const hace = (s: number) => banda({ anchorAt: BigInt(AHORA - s) });
+  expect(conMesa(1_600n, hace(7_199))).toContain("band");
+  expect(conMesa(1_600n, hace(7_200))).toBeNull();
+  expect(conMesa(100n, hace(3 * 3_600))).toBeNull();
+});
+
+test("bounds and age are the account's; a dropped price has bounds but no band", () => {
+  expect(conMesa(99n, banda({ anchorAt: 0n }))).toContain("bounds");
+  expect(conMesa(5_001n, banda({ anchorAt: 0n }))).toContain("bounds");
+  expect(conMesa(1_000n, banda(), 601 - 2)).toBeNull();
+  expect(conMesa(1_000n, banda(), 3_600, previo(900n, AHORA - 9_999))).toBeNull(); // older than the offline limit of 600s
+  expect(conMesa(1_000n, banda(), 3_601, previo(900n, AHORA - 9_999))).toContain("stale");
+  expect(conMesa(5_000n, banda({ price: { price: 0n, observedAt: 0n } }), 30, previo(0n))).toBeNull();
+});
+
+test("the account's exponent wins over activos.json", async () => {
+  const mesa = banda({ expo: -12, price: { price: 0n, observedAt: 0n }, limits: { minPrice: 1n, maxPrice: 10n ** 18n, maxJumpBps: 1, maxAgeSecs: 3_600 } });
+  const r = await correr(dos, { enCadena: async () => new Map([["BONK", { mesa }]]) });
+  expect(r.enviados[0]![0]).toMatchObject({ simbolo: "BONK", expo: -12, price: 1_935_557n });
+});
+
+test("one post per transaction: a refused one does not stop the others", async () => {
+  const p = (simbolo: string) => ({ simbolo }) as Publicacion;
+  const vistos: string[] = [];
+  const enviar = async (x: Publicacion) => {
+    vistos.push(x.simbolo);
+    if (x.simbolo === "WIF") throw new Error("PriceJump");
+  };
+  await expect(publicarUnoPorUno([p("BONK"), p("WIF"), p("NVDAx")], enviar)).rejects.toThrow("WIF: PriceJump");
+  expect(vistos).toEqual(["BONK", "WIF", "NVDAx"]);
+  await publicarUnoPorUno([p("BONK")], enviar);
 });
