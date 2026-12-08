@@ -152,6 +152,7 @@ async function ensayo() {
   igual("after a pack of 5 at 15", await tiene(ana.address, m.usdcMint), 75_000_000n);
   const [bonk, , nvda] = fichas as [typeof fichas[0], typeof fichas[0], typeof fichas[0]];
   const monto = (i: number) => (mesa.tiers[i]!.kind as { amount: bigint }).amount;
+  await correr("scripts/jugar.ts redeem 1", "would burn it and pay nothing");
   // Vouchers renumber as they are spent: the list is BONK, NVIDIA, blanco, espadín, extra añejo.
   await correr("scripts/jugar.ts cobrar 1");
   igual("cobrar: raw BONK received = the tier's amount", await tiene(ana.address, bonk.mint), monto(0));
@@ -202,6 +203,29 @@ async function ensayo() {
     })().then(() => "enough", () => "NOT enough");
     console.log(`  START ${enSol(lamports)} SOL: ${fin}`);
   }
+
+
+  console.log("\n== a leaked feeder key");
+  const nueva = await llave("alimentador2", 0n);
+  env.ALIMENTADOR = nueva.s.address;
+  env.JUGADOR_KEYPAIR = join(LLAVES, "ana.json");
+  await correr("scripts/montar/montar.ts emergencia");
+  await correr("scripts/precios/alimentador.ts --once", "the desk's feeder is"); // the old key
+  await correr("scripts/jugar.ts cambiar 1 BONK", "no price");
+  await correr("scripts/montar/montar.ts reanudar", "post prices first");
+  const pausada = await jugador("pausada", 100_000_000n);
+  await correr("scripts/jugar.ts grifo");
+  await Promise.all([oraculo(pausada.address, [2]), correr("scripts/jugar.ts tirar 1")]);
+  await correr("scripts/jugar.ts vender 1");
+  igual("vender works while cambiar is paused", await tiene(pausada.address, m.usdcMint), 147_750_000n);
+  env.ALIMENTADOR_KEYPAIR = nueva.ruta;
+  await correr("scripts/montar/montar.ts fondear");
+  for (let i = 0; i < 8 && !(await correr("scripts/montar/montar.ts reanudar --dry-run").catch(() => "")); i++) {
+    await Bun.sleep(i ? 30_000 : 0); // the program only takes observations newer than the last one
+    await correr("scripts/precios/alimentador.ts --once").catch(() => "");
+  }
+  await correr("scripts/montar/montar.ts reanudar");
+  await correr("scripts/precios/alimentador.ts --estado");
 
   console.log("\n== a stale price (the clock jumps 61 minutes)");
   env.JUGADOR_KEYPAIR = join(LLAVES, "ana.json");

@@ -8,9 +8,55 @@ The exchange desk of a gacha machine, on Solana. A prize is a voucher: a Metaple
 | `vender` | a product (a bottle) | USDC, value x `vender_bps` | a window from the draw; the desk cannot pause it |
 | `cambiar` | a product | a token worth value x `cambiar_bps` at the posted price | free inventory; pausable |
 
-Asking for the product itself is the gacha's own `redeem`. Prices come from CoinGecko: see [scripts/precios](scripts/precios/README.md).
+Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` on a BONK, WIF or NVIDIA voucher: it burns the voucher and pays nothing.** Those are for `cobrar`.
 
-Not audited. Not deployed yet. MIT.
+**The program is not audited. Not deployed yet.** Devnet only, with test tokens we mint ourselves: tUSDC, tBONK, tWIF and tNVDA have no value, and are not issued or backed by Circle, Bonk, dogwifhat, NVIDIA or xStocks. Only their prices are real. No bottles are shipped. MIT.
+
+## Play it
+
+You need [bun](https://bun.sh) and about 0.05 devnet SOL.
+
+```sh
+bun install
+bun scripts/jugar.ts cartera            # creates a throwaway wallet, prints its address
+# get devnet SOL for that address at https://faucet.solana.com
+bun scripts/jugar.ts grifo              # 150 test USDC
+bun scripts/jugar.ts tirar 5            # 5 pulls for 75 test USDC: pay, draw, claim
+bun scripts/jugar.ts estado             # balances, posted prices, your vouchers numbered
+bun scripts/jugar.ts cobrar 1           # a token voucher for its tokens
+bun scripts/jugar.ts vender 1           # a product voucher for test USDC
+bun scripts/jugar.ts cambiar 1 NVDAx    # a product voucher for BONK, WIF or NVDAx (test) at the posted price
+```
+
+Each command prints its signature and your new balances. Vouchers renumber as you use them, so check `estado`. 28 of every 99 prizes are products; if you got none, pull again. If `tirar` stops halfway, run it again: it continues the same pack.
+
+One pull and its exit need 0.0069 SOL at devnet's rent, `cambiar` with a new token account included. These commands stay on Solana's base layer, without the rollup.
+
+## How Coingecko API is used
+
+Without CoinGecko the desk cannot set its prizes or exchange anything.
+
+1. **How much each token voucher pays.** At setup, its value divided by the live price, rounded down: 5 USDC of BONK was about 2.59 million BONK on 8 December.
+2. **What `cambiar` pays.** A feeder posts CoinGecko's price on-chain. The program computes the payout from it, and refuses a price more than an hour old.
+3. **The price limits** registered on-chain for each token start from CoinGecko's price.
+4. **Which tokens can be prizes.** A script screens them by volume, age, liquidity and concentration of holders.
+5. **The stock's reference price**, from CoinGecko's perpetual markets, is posted next to the token's price.
+
+Endpoints and details: [scripts/precios](scripts/precios/README.md). The API key is optional, and never goes to the browser or the repo.
+
+## How Solana is used
+
+- **`elote_canje`** (Anchor) holds the prizes in program-owned vaults. Opening the machine and reserving every prize is one transaction: if a vault is short, the machine does not open.
+- **Vouchers are Metaplex Core assets.** They can be transferred; whoever holds one can use it. The desk burns it and pays in the same transaction.
+- **Classic SPL Token and Token-2022.** The stock's test mint has the same issuer powers as a real xStock: permanent delegate, pause and scaled amounts.
+- **MagicBlock VRF** draws the prizes, through the gacha program.
+- **Transactions v1** for every script.
+
+## What was built from 1 December 2026
+
+Everything in this repo: the program and its tests, the TypeScript client, the CoinGecko scripts, and the setup, player and rehearsal scripts. The first commit is from 8 December.
+
+Built before, and not in this repo: the gacha program (`2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis`, GPL-3.0), unchanged here and called from outside.
 
 ## Accounts
 
@@ -62,7 +108,15 @@ A post must be inside the absolute bounds, newer than the last one and no older 
 
 `min_liquidity_usd` and `max_premium_bps` are off at 0.
 
-**If the feeder key leaks**, the thief can make `cambiar` pay too many tokens. With a 30% band they post 0.7x the real price at once, 0.49x within the hour, and another 0.7x every hour, down to `min_price`. The real feeder does not correct it: the real price is by then outside the band. At `min_price` the limit is the free inventory. They cannot touch reserved tokens, `retirar`, `cobrar` or `vender`. So keep `min_price` tight, keep little free inventory, and react with `pausar` and `configurar_mesa` (new feeder).
+**If the feeder key leaks**, the thief can make `cambiar` pay too many tokens. With a 30% band they post 0.7x the real price at once, 0.49x within the hour, and another 0.7x every hour, down to `min_price`. The real feeder does not correct it: the real price is by then outside the band. At `min_price` the limit is the free inventory. They cannot touch reserved tokens, `retirar`, `cobrar` or `vender`. So keep `min_price` tight and, on mainnet, keep little free inventory. Respond in this order:
+
+1. One transaction: `pausar`, `configurar_mesa` with a new feeder, and `configurar_activo` on every asset, which drops the thief's prices. `ALIMENTADOR=<new address> bun scripts/montar/montar.ts emergencia`
+2. Post prices with the new key. `montar fondear` gives it SOL, then `alimentador --once`.
+3. Unpause: `montar reanudar`.
+
+**Free inventory: devnet and mainnet need opposites.** On devnet it is 100,000 USD per token, because the tokens cost nothing and someone farming the faucet could empty a small one. On mainnet it must be small: it is the most a leaked key can take.
+
+**A rise past the limits.** The feeder posts the highest price the program accepts, so nobody keeps exchanging at the old cheap one. It does this only to raise a price still in use. Repeating it, or doing it over a stale price, would keep `cambiar` open too cheap; instead the price expires within the hour and `cambiar` closes.
 
 ## What you trust
 
@@ -80,7 +134,29 @@ Mints with transfer fees, an active transfer hook, interest, a close authority o
 - **Fixed prizes, fixed ticket.** Token amounts are set at arming and the ticket price does not follow the market. If a token rises enough, the remaining prizes are worth more than the tickets.
 - **Keys.** A desk's authority cannot be changed, and the authority and the program's upgrade key are single keys. Both need rotation and a multisig.
 
+## Set up a machine
+
+Every number is in [scripts/montar/maquina4.ts](scripts/montar/maquina4.ts), with the reasons for the price bounds. Copy [.env.example](.env.example) to `.env` and fill in the keys. Each step takes `--dry-run`, which simulates and prints network, payer, accounts, amounts and cost. Steps already done are skipped.
+
+```sh
+bun scripts/montar/montar.ts mints      # four test tokens
+bun scripts/montar/montar.ts mesa       # machine (draft), desk, assets, tiers
+bun scripts/montar/montar.ts fondear    # what the vouchers promise, free inventory, SOL for the feeder
+bun scripts/precios/alimentador.ts --once
+bun scripts/montar/montar.ts abrir      # one transaction: open, arm, hand the test USDC to the faucet
+bun scripts/precios/alimentador.ts --intervalo=600    # keep it running
+bun scripts/precios/alimentador.ts --estado           # the daily check
+```
+
+The scripts refuse any network but devnet or a local one, and refuse devnet while the art is a placeholder.
+
+`bun scripts/ensayo/ensayo.ts` rehearses all of this on a local [surfpool](https://docs.surfpool.run) network that forks devnet read-only. The header of that file lists what it fakes.
+
 ## How to test
+
+```sh
+bun install && bun test scripts && bun run tipos      # the scripts
+```
 
 Rust 1.89, Solana CLI 4.1.2, Anchor 1.2.1. The tests run against the real gacha and Metaplex Core binaries, which are not in this repo. The gacha is GPL-3.0: clone it next to this folder, or set `TEQUILA_GACHA_DIR`, and run `cargo build-sbf` there. The tests read `target/deploy/tequila_gacha.so`, `idl/tequila_gacha.json` and `fixtures/mpl_core.so` from it.
 
@@ -101,4 +177,4 @@ The VRF draw is the one thing the tests write by hand (the pull's tiers); buying
 
 ## Client
 
-`client/` is generated with Codama for `@solana/kit` 8, plus helpers in `client/src/index.ts`: `cobrar`, `vender`, `cambiar`, `grifo`, `armar`, `cotizar`, and for the feeder `leerActivos`, `dentroDeBanda` and `publicarPrecio`. They return instructions, so the caller picks the transaction version. With the token account's creation and the compute budget, every exit fits a v0 transaction without a lookup table.
+`client/` is generated with Codama for `@solana/kit` 8, plus helpers in `client/src/index.ts`: `cobrar`, `vender`, `cambiar`, `grifo`, `armar`, `cotizar`, and for the feeder `leerActivos`, `dentroDeBanda`, `precioTope` and `publicarPrecio`. They return instructions, so the caller picks the transaction version. With the token account's creation and the compute budget, every exit fits a v0 transaction without a lookup table.
