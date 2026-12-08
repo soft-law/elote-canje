@@ -98,3 +98,14 @@ test("reference is the median index of fresh perpetuals, or null", () => {
   expect(r!.mercados).toBe(3);
   expect(referenciaDeDerivados(lista.slice(0, 2), "nvidia", 1100)).toBeNull();
 });
+
+test("liquidity and holders, shapes from the API reference examples", async () => {
+  const f = falso(
+    new Response('{"data":[{"type":"token","attributes":{"address":"M1","decimals":6,"total_reserve_in_usd":"1234567.89"}}]}'),
+    new Response('{"data":{"type":"token","attributes":{"address":"M1","holders":{"count":9,"distribution_percentage":{"top_10":"35.5","11_20":"3"}}}}}'),
+  );
+  const cg = new CoinGecko({ plan: "demo", clave: CLAVE }, f.deps);
+  expect((await cg.liquidez(["M1", "M2"])).get("M1")).toBe(1234567.89);
+  expect(await cg.top10("M1")).toBe(35.5);
+  expect(f.llamadas.map((l) => new URL(l.url).pathname)).toEqual(["/api/v3/onchain/networks/solana/tokens/multi/M1,M2", "/api/v3/onchain/networks/solana/tokens/M1/info"]);
+});

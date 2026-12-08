@@ -39,6 +39,15 @@ bun alimentador.ts --dry-run --once
 
 The key stays on the machine that runs the feeder. It never goes to the browser or the repo.
 
+## Screening limits
+
+Our own cut-offs, set in `seleccionar.ts`. An asset with missing data is PROVISIONAL, never PASS.
+
+| | Liquidity | 24h volume | Age | Top 10 wallets | Mint/freeze authority |
+|---|---|---|---|---|---|
+| Memecoin | 1M USD or more | 3M USD or more | 180 days or more | 60% or less | none |
+| Stock token | 500k USD or more | 1M USD or more | 180 days or more | not used | expected, noted only |
+
 ## Feeder
 
 It refuses a price that is missing, zero, more than 10 minutes old, from the future, older than the last post, or too far from it (30% for memecoins, 15% for stocks). Each asset is checked on its own. After a real move past the limit, the authority runs `configurar_activo`, which clears the last price.
