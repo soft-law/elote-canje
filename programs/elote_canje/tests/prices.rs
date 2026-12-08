@@ -19,7 +19,7 @@ fn only_the_feeder_posts_and_only_inside_the_bounds() {
 }
 
 #[test]
-fn the_band_is_per_hour_however_often_the_feeder_posts() {
+fn posting_often_gains_one_step_an_hour_plus_one() {
     let mut env = Env::new();
     let meme = env.meme;
     let up = |p: u64| p / 10 * 13;

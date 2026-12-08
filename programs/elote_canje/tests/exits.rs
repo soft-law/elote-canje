@@ -56,6 +56,25 @@ fn cambiar_pays_free_inventory_at_the_posted_price_and_frees_the_usdc() {
     env.admin_send(&[env.retirar_ix(&me, &env.usdc, 42_500_000)]).unwrap();
 }
 
+/// The extra extensions issuers put on tokenized stocks: an empty transfer hook, accounts born
+/// initialized, confidential transfers.
+#[test]
+fn a_mint_with_a_stock_issuers_extensions_is_accepted_and_paid() {
+    use anchor_spl::token_2022::spl_token_2022::extension::ExtensionType as X;
+    let mut env = Env::new();
+    let coin = env.new_mint(
+        TOKEN_2022,
+        8,
+        &[X::DefaultAccountState, X::TransferHook, X::ConfidentialTransferMint, X::Pausable, X::PermanentDelegate],
+    );
+    env.admin_send(&[env.registrar_ix(&coin, limits())]).unwrap();
+    env.fund(&coin, 10_000_000);
+    env.post(&coin, STOCK_PRICE).unwrap();
+    let (p, v) = env.winner(BOTTLE);
+    env.cambiar(&p, &v, &coin, 0).unwrap();
+    assert_eq!(env.holds(&p.pubkey(), &coin), 5_335_014);
+}
+
 /// CoinGecko prices one DISPLAYED token. The feeder posts that times the multiplier, and what the
 /// player sees in the wallet times the market price is the promised value.
 #[test]

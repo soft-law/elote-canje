@@ -62,12 +62,12 @@ A post must be inside the absolute bounds, newer than the last one and no older 
 
 `min_liquidity_usd` and `max_premium_bps` are off at 0.
 
-**If the feeder key leaks**, the thief can make `cambiar` pay too many tokens. Against a working feeder they move the price about `max_jump_bps` per hour; if they also stop the feeder, they reach the lower bound in the hours above. The loss is capped by the free inventory. They cannot touch reserved tokens, USDC, `cobrar` or `vender`. So keep `min_price` tight, keep little free inventory, and react with `pausar` and `configurar_mesa` (new feeder).
+**If the feeder key leaks**, the thief can make `cambiar` pay too many tokens. With a 30% band they post 0.7x the real price at once, 0.49x within the hour, and another 0.7x every hour, down to `min_price`. The real feeder does not correct it: the real price is by then outside the band. At `min_price` the limit is the free inventory. They cannot touch reserved tokens, `retirar`, `cobrar` or `vender`. So keep `min_price` tight, keep little free inventory, and react with `pausar` and `configurar_mesa` (new feeder).
 
 ## What you trust
 
 - **The authority**: sets the terms before arming. Afterwards it can pause `vender` (the window keeps running) and change price limits, but not withdraw what is reserved. Whoever holds the program's upgrade key can change everything.
-- **Token issuers**: tokenized stocks come with a permanent delegate and a pause, so an issuer can take or freeze the vault's tokens. `cobrar` keeps paying while tokens last.
+- **Token issuers**: tokenized stocks come with a permanent delegate and a pause, so an issuer can take or freeze the vault's tokens. `cobrar` keeps paying while tokens last. Mints are checked once, at registration: an issuer who later sets a transfer hook stops the payouts, like a pause.
 - **The gacha**: it decides who won what. The desk reads its accounts at fixed offsets, pinned by `tests/layout.rs`; an upgrade that moves them needs a new desk build.
 
 Mints with transfer fees, an active transfer hook, interest, a close authority or any extension not on the list in `src/mint.rs` are refused.

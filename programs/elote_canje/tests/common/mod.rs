@@ -298,6 +298,8 @@ impl Env {
         let len = ExtensionType::try_calculate_account_len::<t22::state::Mint>(extensions).unwrap();
         let rent = self.svm.minimum_balance_for_rent_exemption(len);
         let mut ixs = vec![anchor_lang::solana_program::system_instruction::create_account(&me, &m, rent, len as u64, &program)];
+        // With a default account state, the mint looks like a tokenized stock: its hook is empty.
+        let hook = (!extensions.contains(&ExtensionType::DefaultAccountState)).then(Pubkey::new_unique);
         for e in extensions {
             ixs.push(
                 match e {
@@ -317,8 +319,16 @@ impl Env {
                         100,
                         1_000,
                     ),
-                    ExtensionType::TransferHook => {
-                        ext::transfer_hook::instruction::initialize(&program, &m, Some(me), Some(Pubkey::new_unique()))
+                    ExtensionType::TransferHook => ext::transfer_hook::instruction::initialize(&program, &m, Some(me), hook),
+                    ExtensionType::DefaultAccountState => {
+                        ext::default_account_state::instruction::initialize_default_account_state(
+                            &program,
+                            &m,
+                            &t22::state::AccountState::Initialized,
+                        )
+                    }
+                    ExtensionType::ConfidentialTransferMint => {
+                        ext::confidential_transfer::instruction::initialize_mint(&program, &m, Some(me), false, None)
                     }
                     other => panic!("no initialiser for {other:?}"),
                 }
