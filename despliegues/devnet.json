@@ -1,0 +1,26 @@
+{
+  "machine": "HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf",
+  "mesa": "3fW2Ybs9pke3rz3xi5w9aa1h73d6oxb5JNmTr64XXQNh",
+  "authority": "4MUmUwyYP9BvJiyC8udNbeE2rL3sbpNFyj5w58FTWemB",
+  "feeder": "FjGC9dof8etNb5YjjhuqtJKQDwb6Gwi6b9ce5xB7fBkv",
+  "seller": "4MUmUwyYP9BvJiyC8udNbeE2rL3sbpNFyj5w58FTWemB",
+  "collection": "R77ceQRgFBZeZdZxVSuER8PA2WyBQaQ37eDj237mDbw",
+  "tokens": {
+    "tUSDC": {
+      "mint": "BhKspFfFDPz1bZctK4R6ggpar8JCJRE8JLXb1gzBFDxp",
+      "mirrors": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    },
+    "tBONK": {
+      "mint": "XdouT3t2ebzkFntM2jALo8FRJcjs9BnJrfQLnYBT9GY",
+      "mirrors": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    },
+    "tWIF": {
+      "mint": "4qbyK1P1jsBUWAX9UR43ASNT2tGgaPFa4mzz4mArxrpu",
+      "mirrors": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+    },
+    "tNVDA": {
+      "mint": "5BzC2ygsHMbhv32bcju1Hm3U8TGGC5Y2CRz1hxoz1TE5",
+      "mirrors": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+    }
+  }
+}

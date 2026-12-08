@@ -10,7 +10,7 @@ The exchange desk of a gacha machine, on Solana. A prize is a voucher: a Metaple
 
 Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` on a BONK, WIF or NVIDIA voucher: it burns the voucher and pays nothing.** Those are for `cobrar`.
 
-**The program is not audited. Not deployed yet.** Devnet only, with test tokens we mint ourselves: tUSDC, tBONK, tWIF and tNVDA have no value, and are not issued or backed by Circle, Bonk, dogwifhat, NVIDIA or xStocks. Only their prices are real. No bottles are shipped. MIT.
+**The program is not audited.** It runs on devnet: program [`EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm`](https://explorer.solana.com/address/EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm?cluster=devnet), machine #4 [`HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf`](https://explorer.solana.com/address/HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf?cluster=devnet); every address is in `despliegues/devnet.json`. Devnet only, with test tokens we mint ourselves: tUSDC, tBONK, tWIF and tNVDA have no value, and are not issued or backed by Circle, Bonk, dogwifhat, NVIDIA or xStocks. Only their prices are real. No bottles are shipped. MIT.
 
 ## Play it
 
@@ -173,6 +173,12 @@ ELOTE_CANJE_SO=$PWD/target/mainnet/elote_canje.so cargo test -p elote_canje
 
 # the client
 cp target/idl/elote_canje.json idl/ && cd client && npm ci && npm run generate && npm run typecheck && npm test
+```
+
+Devnet no longer accepts new sBPF v0 to v2 programs (SIMD-0500), so the deployed binary is the same source built with `--arch v3`. LiteSVM 0.11 cannot load that one: the Rust tests use the v0 build, and `scripts/ensayo/ensayo.ts` rehearses the v3 build.
+
+```sh
+NO_DNA=1 anchor build --ignore-keys --arch v3 --tools-version v1.54 -- --features devnet-grifo   # what is on devnet
 ```
 
 The VRF draw is the one thing the tests write by hand (the pull's tiers); buying, claiming, redeeming and burning run the real programs.

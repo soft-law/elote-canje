@@ -17,7 +17,7 @@ export type Ficha = {
 export const MAQUINA = {
   id: 4,
   coleccion: "Elote, máquina 4 (devnet, prueba)",
-  coleccionUri: URI_PENDIENTE,
+  coleccionUri: "https://gateway.pinata.cloud/ipfs/bafkreieuwnulss2hxltkqfnucltgrj2hof7noaunaxwquu3cqfmeb6v4l4",
   precioUsdc: 15n * USDC,
   precioLamports: 0n, // 0: SOL is not accepted
   /** MagicBlock's devnet-as validator, for a screen that spins in the rollup. These scripts use the base layer. */
@@ -26,12 +26,12 @@ export const MAQUINA = {
   /** Odds are the remaining pieces, so a large machine keeps them and cannot run out during judging. */
   multiplicarPiezas: 100,
   premios: [
-    { nombre: "Vale de BONK (prueba)", piezas: 40, valor: 5n * USDC, vale: "bonk", uri: URI_PENDIENTE },
-    { nombre: "Vale de WIF (prueba)", piezas: 25, valor: 8n * USDC, vale: "wif", uri: URI_PENDIENTE },
-    { nombre: "Tequila blanco", piezas: 15, valor: 15n * USDC, uri: URI_PENDIENTE },
-    { nombre: "Mezcal espadín", piezas: 10, valor: 25n * USDC, uri: URI_PENDIENTE },
-    { nombre: "Vale de NVIDIA (prueba)", piezas: 6, valor: 40n * USDC, vale: "nvda", uri: URI_PENDIENTE },
-    { nombre: "Tequila extra añejo", piezas: 3, valor: 75n * USDC, uri: URI_PENDIENTE },
+    { nombre: "Vale de BONK (prueba)", piezas: 40, valor: 5n * USDC, vale: "bonk", uri: "https://gateway.pinata.cloud/ipfs/bafkreicq76e75qer7qyvf477klfjl4r7bp5lvg5h4pbavwyo3fkokfb3ta" },
+    { nombre: "Vale de WIF (prueba)", piezas: 25, valor: 8n * USDC, vale: "wif", uri: "https://gateway.pinata.cloud/ipfs/bafkreicudwhpxhqn2xv4pljeayudnhnz6zktckh5rmbdppcuqtcobz5bb4" },
+    { nombre: "Tequila blanco", piezas: 15, valor: 15n * USDC, uri: "https://gateway.pinata.cloud/ipfs/bafkreieg52v27vz3bnnv5rqxosy7ysd75qxtk4jv3deaqnkjjaxsqsdzgy" },
+    { nombre: "Mezcal espadín", piezas: 10, valor: 25n * USDC, uri: "https://gateway.pinata.cloud/ipfs/bafkreicxqfakvkymlzfx6tq2pci5dv5nqe3iefqzxfl6p7pwfhvoslop6m" },
+    { nombre: "Vale de NVIDIA (prueba)", piezas: 6, valor: 40n * USDC, vale: "nvda", uri: "https://gateway.pinata.cloud/ipfs/bafkreidulwaeermh5dtfznc54vrq5jtrfg6vcl3q34agtphdu2rlpve6ly" },
+    { nombre: "Tequila extra añejo", piezas: 3, valor: 75n * USDC, uri: "https://gateway.pinata.cloud/ipfs/bafkreifxuxna6o5gc62zywixngjoxezixslypr2zcm554mk4x2eqobxqha" },
   ] as Premio[],
 
   terminos: { venderBps: 8_500, cambiarBps: 8_800, windowSecs: 30 * 86_400 },
