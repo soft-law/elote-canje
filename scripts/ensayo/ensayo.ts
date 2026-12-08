@@ -224,6 +224,8 @@ async function ensayo() {
     await Bun.sleep(i ? 30_000 : 0); // the program only takes observations newer than the last one
     await correr("scripts/precios/alimentador.ts --once").catch(() => "");
   }
+  env.JUGADOR_KEYPAIR = join(LLAVES, "ana.json");
+  await correr("scripts/jugar.ts cambiar 1 BONK", "Paused"); // prices are back, the pause is not lifted yet
   await correr("scripts/montar/montar.ts reanudar");
   await correr("scripts/precios/alimentador.ts --estado");
 
