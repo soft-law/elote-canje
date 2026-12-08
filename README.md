@@ -5,7 +5,7 @@ The exchange desk of a gacha machine, on Solana. A prize is a voucher: a Metaple
 | Exit | Voucher | Pays | Limits |
 |---|---|---|---|
 | `cobrar` | a token (memecoin or tokenized stock) | its fixed amount | none: never expires, the desk cannot pause it |
-| `vender` | a product (a bottle) | USDC, value x `vender_bps` | a window from the draw; pausable |
+| `vender` | a product (a bottle) | USDC, value x `vender_bps` | a window from the draw; the desk cannot pause it |
 | `cambiar` | a product | a token worth value x `cambiar_bps` at the posted price | free inventory; pausable |
 
 Asking for the product itself is the gacha's own `redeem`. Prices come from CoinGecko: see [scripts/precios](scripts/precios/README.md).
@@ -34,7 +34,7 @@ Not audited. Not deployed yet. MIT.
 | `fondear` | anyone | adds free inventory |
 | `armar` | authority | reserves everything promised and freezes tiers, rates and window |
 | `post_price` | feeder | posts a price |
-| `pausar` | authority | stops or resumes `vender` and `cambiar` |
+| `pausar` | authority | stops or resumes `cambiar` |
 | `retirar` | authority | takes out free inventory |
 | `cobrar`, `vender`, `cambiar` | the voucher's current owner | the exits |
 | `grifo` | anyone | 150 test USDC per wallet every 8 hours. Only in builds with the `devnet-grifo` feature |
@@ -66,11 +66,19 @@ A post must be inside the absolute bounds, newer than the last one and no older 
 
 ## What you trust
 
-- **The authority**: sets the terms before arming. Afterwards it can pause `vender` (the window keeps running) and change price limits, but not withdraw what is reserved. Whoever holds the program's upgrade key can change everything.
+- **The authority**: sets the terms before arming. Afterwards it can pause `cambiar` and change price limits, but not stop `cobrar` or `vender`, nor withdraw what is reserved. Whoever holds the program's upgrade key can change everything.
 - **Token issuers**: tokenized stocks come with a permanent delegate and a pause, so an issuer can take or freeze the vault's tokens. `cobrar` keeps paying while tokens last. Mints are checked once, at registration: an issuer who later sets a transfer hook stops the payouts, like a pause.
-- **The gacha**: it decides who won what. The desk reads its accounts at fixed offsets, pinned by `tests/layout.rs`; an upgrade that moves them needs a new desk build.
+- **The gacha and its rollup validator**: they decide who won what. The desk checks that a pull's address belongs to its machine, not how its prizes were drawn. It reads the gacha's accounts at fixed offsets, pinned by `tests/layout.rs`; an upgrade that moves them needs a new desk build.
 
 Mints with transfer fees, an active transfer hook, interest, a close authority or any extension not on the list in `src/mint.rs` are refused.
+
+## Before mainnet
+
+- **Stuck reserves.** Nothing releases the reserve of a voucher redeemed or burned elsewhere, or of a product whose window closed.
+- **`redeem` on a token voucher.** The gacha's `redeem` burns any voucher, token vouchers included. The desk then pays nothing.
+- **Reroll timing.** If a drawn tier runs out before the claim, the gacha draws again from the stock left at that moment. So the order and time of claims can change a prize.
+- **Fixed prizes, fixed ticket.** Token amounts are set at arming and the ticket price does not follow the market. If a token rises enough, the remaining prizes are worth more than the tickets.
+- **Keys.** A desk's authority cannot be changed, and the authority and the program's upgrade key are single keys. Both need rotation and a multisig.
 
 ## How to test
 
