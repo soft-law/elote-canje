@@ -9,3 +9,4 @@ dist/
 keys/
 *.so
 despliegues/local.json
+despliegues/local-prueba.json

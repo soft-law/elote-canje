@@ -30,7 +30,7 @@ bun scripts/jugar.ts cambiar 1 NVDAx    # a product voucher for BONK, WIF or NVD
 
 Each command prints its signature and your new balances. Vouchers renumber as you use them, so check `estado`. 28 of every 99 prizes are products; if you got none, pull again. If `tirar` stops halfway, run it again: it continues the same pack.
 
-One pull and its exit need 0.0069 SOL at devnet's rent, `cambiar` with a new token account included. These commands stay on Solana's base layer, without the rollup.
+One pull and its exit need about 0.007 SOL at devnet's rent, `cambiar` with a new token account included. These commands stay on Solana's base layer, without the rollup.
 
 ## How Coingecko API is used
 
@@ -149,6 +149,8 @@ bun scripts/precios/alimentador.ts --estado           # the daily check
 ```
 
 The scripts refuse any network but devnet or a local one, and refuse devnet while the art is a placeholder.
+
+`MONTAJE=prueba` in front of any command uses a small trial machine instead ([prueba.ts](scripts/montar/prueba.ts)): same prizes, 99 pieces, its own mints.
 
 `bun scripts/ensayo/ensayo.ts` rehearses all of this on a local [surfpool](https://docs.surfpool.run) network that forks devnet read-only. The header of that file lists what it fakes.
 

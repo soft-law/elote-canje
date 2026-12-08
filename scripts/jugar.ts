@@ -3,7 +3,7 @@ import { TOKEN_PROGRAM_ADDRESS, findAssociatedTokenPda } from "@solana-program/t
 import { address, fetchEncodedAccount, fetchEncodedAccounts, generateKeyPairSigner, getAddressDecoder, type Address, type Instruction, type KeyPairSigner } from "@solana/kit";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { cambiar, cobrar, cotizar, findVoucher, grifo, vender, type Voucher } from "../client/src/index.ts";
+import { GACHA_PROGRAM, cambiar, cobrar, cotizar, findVoucher, grifo, vender, type Voucher } from "../client/src/index.ts";
 import { CORE, RESPIN_SECS, buyPull, claim, findJugador, findTiro, leerJugador, leerMachine, leerTiro, spin, type Machine } from "./gacha.ts";
 import { leerFichas, maquina, type Ficha } from "./mesa.ts";
 import { aDecimal } from "./precios/precio.ts";
@@ -65,15 +65,15 @@ async function hacer(c: Ctx, titulo: string, ixs: Instruction[]) {
   console.log(`${titulo}\n  ${enlace(c.red, firma)}\n  balance: ${(await saldos(c)).texto}`);
 }
 
-/** The player's record and pulls, oldest first. */
+/** The player's record and pulls, oldest first. One delegated to the rollup is not in `lista`. */
 async function tiros({ red, yo, machine }: Ctx) {
   const j = await fetchEncodedAccount(red.rpc, await findJugador(machine, yo.address), { commitment: "confirmed" });
   const jugador = j.exists ? leerJugador(j.data) : { nextNonce: 0n, vivo: false };
   const pulls = await Promise.all(Array.from({ length: Number(jugador.nextNonce) }, (_, i) => findTiro(machine, yo.address, BigInt(i))));
   const lista = [];
   for (let i = 0; i < pulls.length; i += 100)
-    for (const t of await fetchEncodedAccounts(red.rpc, pulls.slice(i, i + 100), { commitment: "confirmed" })) if (t.exists) lista.push({ pull: t.address, ...leerTiro(t.data) });
-  return { ...jugador, lista };
+    for (const t of await fetchEncodedAccounts(red.rpc, pulls.slice(i, i + 100), { commitment: "confirmed" })) if (t.exists && t.programAddress === GACHA_PROGRAM) lista.push({ pull: t.address, ...leerTiro(t.data) });
+  return { ...jugador, ultimo: pulls.at(-1), lista };
 }
 
 /** Claimed vouchers this wallet won and still holds. */
@@ -115,10 +115,11 @@ async function tirar(c: Ctx, count: number) {
   const leer = async (pull: Address) => {
     const a = await fetchEncodedAccount(red.rpc, pull, { commitment: "confirmed" });
     if (!a.exists) throw new Error(`the pull ${pull} does not exist`);
+    if (a.programAddress !== GACHA_PROGRAM) throw new Error(`the pull ${pull} is in MagicBlock's rollup: finish it where you started it`);
     return leerTiro(a.data);
   };
   const antes = await tiros(c);
-  let pull = antes.vivo ? antes.lista.at(-1)!.pull : null;
+  let pull = antes.vivo ? antes.ultimo! : null;
   if (!pull) {
     const precio = m.priceUsdc * BigInt(count);
     if ((await saldos(c)).usdc < precio) throw new Error(`a pack of ${count} costs ${n6(precio, 6)} test USDC: run "grifo" first`);

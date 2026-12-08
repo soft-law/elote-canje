@@ -5,11 +5,15 @@ import { fetchMesa, findMesaPda, leerActivos, type Activo, type EstadoActivo, ty
 import activosJson from "./precios/activos.json";
 import type { Red } from "./red.ts";
 
+/** Where a network's addresses are kept. MONTAJE=prueba: those of the trial machine. */
+export const despliegue = (red: Pick<Red, "nombre">, env: Record<string, string | undefined> = process.env) =>
+  new URL(`../despliegues/${red.nombre}${env.MONTAJE === "prueba" ? "-prueba" : ""}.json`, import.meta.url);
+
 /** MAQUINA, or the machine written by `montar mesa` in despliegues/<network>.json. */
-export function maquina(red: Pick<Red, "nombre">, env = process.env): Address {
+export function maquina(red: Pick<Red, "nombre">, env: Record<string, string | undefined> = process.env): Address {
   if (env.MAQUINA) return address(env.MAQUINA);
   try {
-    return address(JSON.parse(readFileSync(new URL(`../despliegues/${red.nombre}.json`, import.meta.url), "utf8")).machine);
+    return address(JSON.parse(readFileSync(despliegue(red, env), "utf8")).machine);
   } catch {
     throw new Error("set MAQUINA to the machine's address (there is no despliegues file for this network)");
   }

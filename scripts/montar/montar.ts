@@ -23,7 +23,9 @@ import activosJson from "../precios/activos.json";
 import { CoinGecko, configDesdeEnv } from "../precios/coingecko.ts";
 import { aCadena, aDecimal, leerPrecio, por, type Precio } from "../precios/precio.ts";
 import { conectar, enSol, enlace, enviar, leerLlave, reloj, simular, type Red } from "../red.ts";
-import { MAQUINA as M, type Ficha } from "./maquina4.ts";
+import { despliegue } from "../mesa.ts";
+import { MAQUINA, type Ficha } from "./maquina4.ts";
+import { PRUEBA } from "./prueba.ts";
 import { cantidadDelVale, faltante, pendientes, reservaUsdc } from "./plan.ts";
 
 const AYUDA = `bun scripts/montar/montar.ts <step> [--dry-run]
@@ -39,7 +41,11 @@ const AYUDA = `bun scripts/montar/montar.ts <step> [--dry-run]
   --dry-run simulates and prints the same summary; sends nothing
 Steps already done are skipped, so a step that failed halfway can be run again.
 env: AUTORIDAD_KEYPAIR (pays, and is the authority of everything), ALIMENTADOR (the feeder's address), VENDEDOR (gets the
-     tickets' test USDC; default: the authority), SOLANA_RPC_URL (default: devnet), RED_LOCAL=1 for a local network`;
+     tickets' test USDC; default: the authority), SOLANA_RPC_URL (default: devnet), RED_LOCAL=1 for a local network,
+     MONTAJE=prueba for the trial machine of prueba.ts instead of machine #4`;
+
+if (process.env.MONTAJE && process.env.MONTAJE !== "prueba") throw new Error("MONTAJE is empty (machine #4) or prueba (the trial)");
+const M = process.env.MONTAJE ? PRUEBA : MAQUINA;
 
 type Paso = { titulo: string; detalle: string[]; ixs: Instruction[] };
 type Ctx = { red: Red; yo: KeyPairSigner; machine: Address; mesa: Address; recotizar: boolean };
@@ -343,7 +349,7 @@ async function pasosReanudar(c: Ctx): Promise<Paso[]> {
 /** The public addresses, for the player's script, the feeder and the web. */
 async function guardar(c: Ctx) {
   const t = await leerTodo(c);
-  const url = new URL(`../../despliegues/${c.red.nombre}.json`, import.meta.url);
+  const url = despliegue(c.red);
   mkdirSync(new URL(".", url), { recursive: true });
   const tokens = Object.fromEntries(t.fichas.map((x) => [x.f.simbolo, { mint: x.mint, mirrors: x.f.imita }]));
   writeFileSync(url, `${JSON.stringify({ machine: c.machine, mesa: c.mesa, authority: c.yo.address, feeder: t.desk!.feeder, seller: t.maquina!.seller, collection: t.maquina!.collection, tokens }, null, 2)}\n`);

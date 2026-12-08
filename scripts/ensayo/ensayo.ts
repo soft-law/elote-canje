@@ -20,7 +20,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { ELOTE_CANJE_PROGRAM_ADDRESS, cobrar, findReciboPda, findVoucher, type Voucher } from "../../client/src/index.ts";
 import { findJugador, findTiro, leerJugador, leerMachine, leerTiro } from "../gacha.ts";
-import { leerFichas, maquina } from "../mesa.ts";
+import { despliegue, leerFichas, maquina } from "../mesa.ts";
 import { conectar, enSol, leerLlave, reloj, simular } from "../red.ts";
 
 const RAIZ = new URL("../../", import.meta.url).pathname;
@@ -79,7 +79,7 @@ async function ensayo() {
   await truco("getSurfnetInfo"); // only a surfnet answers this
   rmSync(LLAVES, { recursive: true, force: true });
   mkdirSync(LLAVES, { recursive: true });
-  rmSync(join(RAIZ, "despliegues/local.json"), { force: true });
+  rmSync(despliegue({ nombre: "local" }), { force: true });
 
   console.log("== network");
   const renta = await rpc(DEVNET_RPC, "getAccountInfo", [RENTA, { encoding: "base64" }]);
@@ -95,12 +95,15 @@ async function ensayo() {
   const saldo = async (a: Address) => (await red.rpc.getBalance(a, { commitment: "confirmed" }).send()).value;
 
   console.log("\n== setup");
-  env.RED_LOCAL = "0"; // a devnet genesis without the local flag: devnet's rules
-  await correr("scripts/montar/montar.ts mints", "placeholder image URIs");
-  env.RED_LOCAL = "1";
+  if (!process.env.MONTAJE) {
+    env.RED_LOCAL = "0"; // a devnet genesis without the local flag: devnet's rules
+    await correr("scripts/montar/montar.ts mints", "placeholder image URIs");
+    env.RED_LOCAL = "1";
+  }
+  let montada = "";
   for (const paso of ["mints", "mesa", "fondear"]) {
     await correr(`scripts/montar/montar.ts ${paso} --dry-run`);
-    await correr(`scripts/montar/montar.ts ${paso}`);
+    montada += await correr(`scripts/montar/montar.ts ${paso}`);
   }
   await correr("scripts/montar/montar.ts abrir", "no fresh price");
   await correr("scripts/precios/alimentador.ts --once --dry-run");
@@ -110,7 +113,7 @@ async function ensayo() {
   for (const paso of ["mints", "mesa", "fondear", "abrir"]) if (!(await correr(`scripts/montar/montar.ts ${paso}`)).includes("already done")) throw new Error(`FAILED: ${paso} is not idempotent`);
   console.log(`\n  setup cost, feeder's SOL included: ${enSol(DESPLIEGUE - (await saldo(autoridad.s.address)))} SOL`);
 
-  const machine = maquina(red, {});
+  const machine = maquina(red, { MONTAJE: process.env.MONTAJE });
   const m = leerMachine((await fetchEncodedAccount(red.rpc, machine) as any).data);
   const { mesa, fichas } = await leerFichas(red, machine, await reloj(red));
 
@@ -178,6 +181,35 @@ async function ensayo() {
     if (i === 8) throw new Error("FAILED: CoinGecko's price did not move in 4 minutes");
     await Bun.sleep(30_000);
   }
+
+  console.log("\n== units: what arrived, next to a calculation by hand (plain floats, none of the scripts' math)");
+  const uno = await jugador("unidades", 100_000_000n);
+  await correr("scripts/jugar.ts grifo");
+  await Promise.all([oraculo(uno.address, [0, 1, 4, 2, 2]), correr("scripts/jugar.ts tirar 5")]);
+  await Promise.all([oraculo(uno.address, [2]), correr("scripts/jugar.ts tirar 1")]);
+  const cg: any = await (await fetch("https://api.coingecko.com/api/v3/simple/price?ids=bonk,dogwifcoin,nvidia-xstock&vs_currencies=usd&precision=full")).json();
+  // The displayed amount comes from the token program, with the mint's own decimals and multiplier.
+  const mostrado = async (f: (typeof fichas)[0]) => {
+    const [ata] = await findAssociatedTokenPda({ owner: uno.address, mint: f.mint, tokenProgram: f.tokenProgram });
+    return Number((await rpc(URL_LOCAL, "getTokenAccountBalance", [ata, { commitment: "confirmed" }])).value.uiAmountString);
+  };
+  const filas: string[] = [];
+  const fila = (que: string, usd: number, precio: number, llego: number) => {
+    filas.push(`  UNITS ${que}: ${usd} USD / ${precio} = ${usd / precio} by hand; received ${llego}; worth ${(llego * precio).toFixed(4)} USD`);
+    if (Math.abs((llego * precio) / usd - 1) > 0.01) throw new Error(`FAILED units\n${filas.join("\n")}`);
+  };
+  const casos = [["tBONK", "bonk", 5], ["tWIF", "dogwifcoin", 8], ["tNVDA", "nvidia-xstock", 40]] as const;
+  const cobrado: number[] = [];
+  for (const [i, [simbolo, , valor]] of casos.entries()) {
+    await correr("scripts/jugar.ts cobrar 1");
+    cobrado.push(await mostrado(fichas[i]!));
+    fila(`cobrar ${simbolo}, price at setup`, valor, Number(new RegExp(`${simbolo}: price ([\\d.]+) USD`).exec(montada)![1]), cobrado[i]!);
+  }
+  for (const [i, [simbolo, id]] of casos.entries()) {
+    await correr(`scripts/jugar.ts cambiar 1 ${fichas[i]!.simbolo}`);
+    fila(`cambiar a 15 USDC bottle at 88% for ${simbolo}, CoinGecko now`, 13.2, cg[id].usd, Number(((await mostrado(fichas[i]!)) - cobrado[i]!).toPrecision(12)));
+  }
+  console.log(filas.join("\n"));
 
   console.log("\n== SOL a new wallet needs, 1 pull, everything on the base layer");
   for (const [nombre, tier, salida] of [["cobrar BONK", 0, "cobrar 1"], ["cobrar NVIDIA", 4, "cobrar 1"], ["vender", 2, "vender 1"], ["cambiar for NVIDIA", 2, "cambiar 1 NVDAx"]] as const) {
@@ -251,3 +283,4 @@ try {
   await surfpool.exited;
   rmSync(hilo, { recursive: true, force: true });
 }
+process.exit(); // a measured player that ran out of SOL leaves its timer behind
