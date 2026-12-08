@@ -16,6 +16,7 @@ const AYUDA = `bun scripts/jugar.ts <command>
   tirar [1|3|5]         buys a pack (default 1), asks for the draw, waits for it and claims the vouchers.
                         Run it again if it stops halfway: it continues the same pack
   cobrar <n>            token voucher n for its tokens
+                        (never use the gacha's own "redeem" on a token voucher: it burns it and pays nothing)
   vender <n>            product voucher n for test USDC
   cambiar <n> <token>   product voucher n for BONK, WIF or NVDAx (the test ones) at the posted price
 env: JUGADOR_KEYPAIR (default keys/jugador.json), MAQUINA (default despliegues/devnet.json), SOLANA_RPC_URL, RED_LOCAL`;
@@ -169,6 +170,12 @@ async function salir(c: Ctx, orden: string, n?: string, token?: string) {
 const [orden, a, b] = process.argv.slice(2);
 async function main() {
   if (orden === "cartera") return cartera();
+  if (orden === "redeem") {
+    const v = (await vales(await contexto()))[Number(a) - 1];
+    if (!v) throw new Error(`no voucher ${a ?? ""}: see the numbers with "estado"`);
+    if (v.producto === undefined) throw new Error(`${v.nombre} is a token voucher: the gacha's redeem would burn it and pay nothing. Use cobrar`);
+    throw new Error(`no bottle is shipped on devnet, so this script does not redeem ${v.nombre}. Use vender or cambiar`);
+  }
   if (!["estado", "grifo", "tirar", "cobrar", "vender", "cambiar"].includes(orden ?? "")) return console.log(AYUDA);
   const c = await contexto();
   if (orden === "estado") return estado(c);

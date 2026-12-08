@@ -15,7 +15,7 @@ import {
 import { mkdirSync, writeFileSync } from "node:fs";
 import {
   armar, decodeActivo, decodeMesa, findActivoPda, findGrifoPda, findMesaPda, findVaultPda, getConfigurarActivoInstruction, getConfigurarMesaInstruction,
-  getFondearInstruction, getInitMesaInstructionAsync, getRegistrarActivoInstructionAsync, getSetTierInstruction, multiplicador,
+  getFondearInstruction, getInitMesaInstructionAsync, getPausarInstruction, getRegistrarActivoInstructionAsync, getSetTierInstruction, multiplicador,
   type Activo, type LimitsArgs, type Mesa, type TierKindArgs,
 } from "../../client/src/index.ts";
 import { findMachine, initMachine, leerMachine, open, setPrices, setTiers, type Machine } from "../gacha.ts";
@@ -33,6 +33,9 @@ const AYUDA = `bun scripts/montar/montar.ts <step> [--dry-run]
   fondear   mints and deposits what the vouchers promise plus the free inventory; gives the feeder SOL for fees
             (then post the first prices: bun scripts/precios/alimentador.ts --once)
   abrir     ONE transaction: opens the machine, arms the desk, hands the test USDC to the faucet. Irreversible
+  emergencia  the feeder's key leaked. ONE transaction: pause cambiar, the new feeder in ALIMENTADOR, and every price dropped.
+              Then "fondear" (SOL for the new feeder), the feeder --once with the new key, and "reanudar"
+  reanudar  resumes cambiar (the pause never stops cobrar or vender)
   --dry-run simulates and prints the same summary; sends nothing
 Steps already done are skipped, so a step that failed halfway can be run again.
 env: AUTORIDAD_KEYPAIR (pays, and is the authority of everything), ALIMENTADOR (the feeder's address), VENDEDOR (gets the
@@ -312,6 +315,31 @@ async function pasosAbrir(c: Ctx): Promise<Paso[]> {
   return ixs.length ? [{ titulo: "open, arm and hand over the faucet", detalle, ixs }] : [];
 }
 
+// ---------- a leaked feeder key ----------
+
+async function pasosEmergencia(c: Ctx): Promise<Paso[]> {
+  const { yo, mesa } = c;
+  const t = await leerTodo(c);
+  const feeder = address(process.env.ALIMENTADOR || falta("ALIMENTADOR", "the NEW feeder's address"));
+  if (!t.desk) throw new Error("there is no desk");
+  if (t.desk.feeder === feeder) throw new Error("ALIMENTADOR is still the desk's current feeder: create a new key");
+  const precios = await preciosVivos();
+  const ixs: Instruction[] = [getPausarInstruction({ authority: yo, mesa, paused: true }), getConfigurarMesaInstruction({ authority: yo, mesa, feeder, terms: null })];
+  for (const x of t.fichas) {
+    const vivo = precios.get(x.f.semilla);
+    ixs.push(getConfigurarActivoInstruction({ authority: yo, mesa, activo: x.activo, limits: limites(x.f, vivo && aCadena(por(vivo, escala(x.datosMint)), x.estado!.expo)) }));
+  }
+  return [{ titulo: "pause cambiar, replace the feeder and drop every price", detalle: [`feeder ${t.desk.feeder} -> ${feeder}`, "new price bounds around CoinGecko's price now"], ixs }];
+}
+
+async function pasosReanudar(c: Ctx): Promise<Paso[]> {
+  const t = await leerTodo(c);
+  if (!t.desk?.paused) return [];
+  const sin = t.fichas.filter((x) => x.f.precio && !x.estado!.price.price);
+  if (sin.length) throw new Error(`post prices first: ${sin.map((x) => x.f.simbolo).join(", ")}`);
+  return [{ titulo: "resume cambiar", detalle: [`desk ${c.mesa}`], ixs: [getPausarInstruction({ authority: c.yo, mesa: c.mesa, paused: false })] }];
+}
+
 /** The public addresses, for the player's script, the feeder and the web. */
 async function guardar(c: Ctx) {
   const t = await leerTodo(c);
@@ -324,7 +352,7 @@ async function guardar(c: Ctx) {
 
 // ---------- run ----------
 
-const PASOS = { mints: pasosMints, mesa: pasosMesa, fondear: pasosFondear, abrir: pasosAbrir };
+const PASOS = { mints: pasosMints, mesa: pasosMesa, fondear: pasosFondear, abrir: pasosAbrir, emergencia: pasosEmergencia, reanudar: pasosReanudar };
 function falta(variable: string, que: string): never {
   throw new Error(`set ${variable} to ${que}`);
 }
@@ -361,7 +389,7 @@ async function main() {
     if (!simula) console.log(`  sent: ${enlace(red, await enviar(red, yo, p.ixs))}`);
   }
   console.log(`\ntotal ${enSol(simula ? total : antes - (await saldo()))} SOL${simula ? " (simulated)" : ""}`);
-  if ((nombre === "mesa" || nombre === "abrir") && !simula) await guardar(c);
+  if (["mesa", "abrir", "emergencia"].includes(nombre) && !simula) await guardar(c);
 }
 
 await main().catch((e) => {

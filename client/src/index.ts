@@ -119,11 +119,23 @@ export function cotizar(value: bigint, cambiarBps: number, activo: Pick<Activo, 
   return (value * BigInt(cambiarBps) * up) / (activo.price.price * down);
 }
 
+const bandaBps = (activo: Pick<Activo, "anchorAt" | "limits">, now: bigint) => {
+  const hours = (now - activo.anchorAt) / BAND_PERIOD_SECS;
+  return (hours > 1n ? hours : 1n) * BigInt(activo.limits.maxJumpBps);
+};
+
+/** The highest price the program accepts at `now`: the top of the band or `max_price`, whichever is lower. */
+export function precioTope(activo: Pick<Activo, "price" | "anchorPrice" | "anchorAt" | "limits">, now: bigint): bigint {
+  const { maxPrice } = activo.limits;
+  if (activo.price.price === 0n) return maxPrice;
+  const top = activo.anchorPrice + (activo.anchorPrice * bandaBps(activo, now)) / 10_000n;
+  return top < maxPrice ? top : maxPrice;
+}
+
 /** Whether the band lets the feeder post `price` at `now` (unix seconds). It widens by the hour. */
 export function dentroDeBanda(activo: Pick<Activo, "price" | "anchorPrice" | "anchorAt" | "limits">, price: bigint, now: bigint): boolean {
   if (activo.price.price === 0n) return true;
-  const hours = (now - activo.anchorAt) / BAND_PERIOD_SECS;
-  const bps = (hours > 1n ? hours : 1n) * BigInt(activo.limits.maxJumpBps);
+  const bps = bandaBps(activo, now);
   const move = price > activo.anchorPrice ? price - activo.anchorPrice : activo.anchorPrice - price;
   return move * 10_000n <= activo.anchorPrice * bps;
 }

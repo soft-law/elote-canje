@@ -24,6 +24,7 @@ Decimals and mint/freeze authority come from a read-only Solana mainnet RPC call
 ## Setup
 
 ```sh
+(cd ../.. && bun install)        # the Solana packages
 bun install
 cp .env.example .env            # optional: works without a key
 bun test
@@ -50,11 +51,23 @@ Our own cut-offs, set in `seleccionar.ts`. An asset with missing data is PROVISI
 
 ## Feeder
 
-It refuses a price that is missing, zero, more than 10 minutes old, from the future, older than the last post, or too far from it (30% for memecoins, 15% for stocks). Each asset is checked on its own. After a real move past the limit, the authority runs `configurar_activo`, which clears the last price.
+```sh
+ALIMENTADOR_KEYPAIR=feeder.json bun alimentador.ts --once --dry-run   # simulates each post
+ALIMENTADOR_KEYPAIR=feeder.json bun alimentador.ts --intervalo=600    # posts every 10 minutes
+bun alimentador.ts --estado                                           # daily check, no key needed
+```
 
-Exit codes: 0 all posted or unchanged, 1 some refused, 2 all refused, 3 configuration, 4 read failed, 5 publish failed.
+It reads each token's `Activo` account and applies the program's own rules before posting: exponent, price bounds, maximum age, and the band around the hourly anchor. Tokens are matched by the mainnet mint stored on-chain. Each post is its own transaction, so a refused one does not stop the others.
 
-Only `--dry-run` works for now. Publishing is wired in `main()` of `alimentador.ts` through `enCadena` and `publicar`.
+- **A fall past the band** is refused until the band widens enough. It widens every hour.
+- **A rise past the band or `max_price`** posts the highest price allowed and logs `LIMITED`, if that raises a price still in use. Otherwise it waits too.
+- **A price past the absolute bounds** needs the authority: `montar mesa --recotizar`.
+
+`--estado` prints price ages, free inventory, machine stock and the feeder's SOL, and exits 1 if something needs attention.
+
+Exit codes: 0 all posted or unchanged, 1 some refused or limited, 2 all refused, 3 configuration, 4 read failed, 5 publish failed.
+
+Environment: `ALIMENTADOR_KEYPAIR`, `MAQUINA` (default: `despliegues/<network>.json`), `SOLANA_RPC_URL` (default: devnet), `RED_LOCAL=1` for a local network. A dry run without a key does not read the chain: it uses a 10-minute age limit.
 
 ## Attribution in the UI
 

@@ -137,3 +137,36 @@ test("one post per transaction: a refused one does not stop the others", async (
   expect(vistos).toEqual(["BONK", "WIF", "NVDAx"]);
   await publicarUnoPorUno([p("BONK")], enviar);
 });
+
+// ---------- a rise past what the program accepts ----------
+
+const alza = (usd: string, mesa: ReturnType<typeof banda>) =>
+  correr({ bonk: obs(usd), "nvidia-xstock": dos["nvidia-xstock"] }, {
+    enCadena: async () => new Map([["BONK", { mesa, ultimo: { precio: mesa.price.price, observadoEn: Number(mesa.price.observedAt) } }]]),
+  }).then((r) => ({ salida: r.salida, post: r.publicaciones.find((p) => p.simbolo === "BONK"), razon: r.rechazos.find((x) => x.simbolo === "BONK")?.razon }));
+
+test("a rise past the band or max_price posts the highest price allowed", async () => {
+  const r = await alza("2000e-15", banda()); // real 2,000; band 1,300; last 900
+  expect(r.post).toMatchObject({ price: 1_300n, precioReal: 2_000n });
+  expect(r.salida).toBe(SALIDA.parcial); // someone should look
+  const bajo = banda({ limits: { ...banda().limits, maxPrice: 1_100n } });
+  expect((await alza("2000e-15", bajo)).post).toMatchObject({ price: 1_100n, precioReal: 2_000n });
+  const justo = (await alza("1300e-15", banda())).post!;
+  expect([justo.price, justo.precioReal]).toEqual([1_300n, undefined]);
+});
+
+test("it never refreshes or reopens a price that is too cheap", async () => {
+  // Already at the limit: posting it again would keep the cheap price alive past max_age.
+  const enTope = await alza("2000e-15", banda({ price: { price: 1_300n, observedAt: BigInt(AHORA - 600) } }));
+  expect([enTope.post, enTope.razon]).toEqual([undefined, expect.stringContaining("band")]);
+  // Stale or dropped: `cambiar` is already closed, and a limited price would reopen it.
+  expect((await alza("2000e-15", banda({ price: { price: 900n, observedAt: BigInt(AHORA - 3_601) } }))).post).toBeUndefined();
+  expect((await alza("6000e-15", banda({ price: { price: 0n, observedAt: 0n } }))).razon).toContain("bounds");
+});
+
+test("a fall past the band still waits for it to widen", async () => {
+  const r = await alza("500e-15", banda());
+  expect([r.post, r.razon]).toEqual([undefined, expect.stringContaining("band")]);
+});
+
+test("--estado", () => expect(leerArgs(["--estado"])).toMatchObject({ estado: true }));

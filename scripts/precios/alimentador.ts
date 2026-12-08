@@ -1,11 +1,13 @@
 /** Price feeder: CoinGecko -> checks -> posts -> `publicar`. Run with --help for usage. */
+import { fetchEncodedAccounts } from "@solana/kit";
 import activosJson from "./activos.json";
 import { CoinGecko, ErrorConfig, configDesdeEnv, type Observacion, type Referencia } from "./coingecko.ts";
 import { aCadena, aDecimal, leerPrecio, por } from "./precio.ts";
 import { primaBps } from "./cotizar.ts";
-import { dentroDeBanda, publicarPrecio, type Activo as ActivoEnCadena } from "../../client/src/index.ts";
+import { dentroDeBanda, precioTope, publicarPrecio, type Activo as ActivoEnCadena } from "../../client/src/index.ts";
+import { leerMachine } from "../gacha.ts";
 import { leerFichas, maquina, type Ficha } from "../mesa.ts";
-import { conectar, enlace, enviar, leerLlave, reloj, simular } from "../red.ts";
+import { conectar, enSol, enlace, enviar, leerLlave, reloj, simular } from "../red.ts";
 
 export type Activo = {
   simbolo: string; id: string; tipo: "memecoin" | "accion"; mint: string; decimales: number; alimentar: boolean; rwaId?: string;
@@ -17,6 +19,8 @@ export type Publicacion = {
   simbolo: string; mirrors: string; expo: number;
   price: bigint; reference: bigint; liquidityUsd: bigint; observedAt: number; multiplierBits: bigint;
   saltoRevisado: boolean;
+  /** Set when `price` is the highest the program accepts and the market is above it. */
+  precioReal?: bigint;
 };
 export type Ultimo = { precio: bigint; observadoEn: number };
 /** `multiplicador`: in force on the mint the desk pays with (not the mainnet one), as text. Absent = 1. */
@@ -67,6 +71,18 @@ export function revisar(a: Activo, n: Ultimo, ultimo: Ultimo | undefined, ahora:
   return null;
 }
 
+/**
+ * A rise past the band or `max_price`: the highest price allowed, so holders do not keep exchanging at the old
+ * cheap one. Only if that replaces a lower price still in use. At the limit already, posting again would keep the
+ * cheap price alive; with a stale or dropped price, it would reopen `cambiar` at it. Then it waits, like a fall.
+ */
+export function limitarAlza(precio: bigint, mesa: ReglasMesa | undefined, ahora: number): bigint {
+  if (!mesa) return precio;
+  const tope = precioTope(mesa as ActivoEnCadena, BigInt(ahora));
+  const enUso = mesa.price.price > 0n && ahora - Number(mesa.price.observedAt) <= mesa.limits.maxAgeSecs;
+  return precio > tope && enUso && tope > mesa.price.price ? tope : precio;
+}
+
 /** One transaction per post, so a refused one does not drop the others. Throws at the end if any failed. */
 export async function publicarUnoPorUno(ps: Publicacion[], enviarUno: (p: Publicacion) => Promise<void>): Promise<void> {
   const fallas: string[] = [];
@@ -94,7 +110,8 @@ export async function ciclo(activos: Activo[], deps: Deps): Promise<Resultado> {
       const expo = mesa?.expo ?? a.expo;
       const m = leerPrecio(multiplicador);
       // CoinGecko prices one displayed token; the program wants USD per 10^decimals raw units. See cotizar.ts.
-      const price = aCadena(por(o.usd, m), expo);
+      const real = aCadena(por(o.usd, m), expo);
+      const price = limitarAlza(real, mesa, deps.ahora());
       const razon = revisar(a, { precio: price, observadoEn: o.actualizadoEn }, ultimo, deps.ahora(), mesa);
       if (razon) throw new Error(razon);
       if (ultimo && ultimo.precio > 0n && ultimo.observadoEn === o.actualizadoEn) {
@@ -107,6 +124,7 @@ export async function ciclo(activos: Activo[], deps: Deps): Promise<Resultado> {
         reference: ref ? aCadena(por(ref.precio, m), expo) : 0n,
         liquidityUsd: BigInt(Math.floor(liquidez.get(a.mint) ?? 0)),
         observedAt: o.actualizadoEn, multiplierBits: bitsF64(multiplicador), saltoRevisado: !!ultimo && ultimo.precio > 0n,
+        ...(price < real && { precioReal: real }),
       });
     } catch (e) {
       r.rechazos.push({ simbolo: a.simbolo, razon: mensaje(e) });
@@ -119,6 +137,7 @@ export async function ciclo(activos: Activo[], deps: Deps): Promise<Resultado> {
       return { ...r, salida: SALIDA.publicacion, error: mensaje(e) };
     }
   }
+  if (r.publicaciones.some((p) => p.precioReal)) r.salida = SALIDA.parcial;
   if (r.rechazos.length) r.salida = r.rechazos.length === activos.length ? SALIDA.nada : SALIDA.parcial;
   return r;
 }
@@ -126,19 +145,21 @@ const mensaje = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const bitsF64 = (texto: string) => new BigUint64Array(new Float64Array([Number(texto)]).buffer)[0]!;
 
 const AYUDA = `bun alimentador.ts [--dry-run] [--once] [--activos=BONK,WIF] [--intervalo=60]
+  --estado     price ages, free inventory, machine stock and the feeder's SOL, then exit. Needs no key
   --dry-run    print what would be posted; nothing is sent. With a desk, each post is simulated
   --once       one cycle, then exit with its code (for cron)
   --activos    symbols from activos.json (default: those with "alimentar": true)
   --intervalo  seconds between cycles, 30 or more (default 60)
 env: ALIMENTADOR_KEYPAIR (the desk's feeder), MAQUINA (default: despliegues/<network>.json), SOLANA_RPC_URL (default: devnet),
      RED_LOCAL=1 for a local network. A dry run without ALIMENTADOR_KEYPAIR does not read the chain
-exit codes: 0 all posted or unchanged, 1 some refused, 2 all refused, 3 configuration, 4 read failed, 5 publish failed`;
+exit codes: 0 all posted or unchanged, 1 some refused or limited, 2 all refused, 3 configuration, 4 read failed, 5 publish failed`;
 
 export function leerArgs(args: string[]) {
-  const o = { simular: false, una: false, ayuda: false, activos: undefined as string[] | undefined, intervalo: 60 };
+  const o = { estado: false, simular: false, una: false, ayuda: false, activos: undefined as string[] | undefined, intervalo: 60 };
   for (const a of args) {
     const [k, v = ""] = a.split("=", 2);
     if (a === "--dry-run") o.simular = true;
+    else if (a === "--estado") o.estado = true;
     else if (a === "--once") o.una = true;
     else if (a === "--help") o.ayuda = true;
     else if (k === "--activos" && v) o.activos = v.split(",");
@@ -182,9 +203,47 @@ async function abrirMesa(activos: Activo[], soloSimular: boolean) {
   return { titulo: `${red.nombre} machine=${machine}`, leer, publicar, hechos };
 }
 
+/** The daily check. Exit 1 if something needs attention. */
+async function estado(): Promise<number> {
+  const red = await conectar();
+  const machine = maquina(red);
+  const hora = await reloj(red);
+  const { mesa, fichas } = await leerFichas(red, machine, hora);
+  const [cuenta, ...bovedas] = await fetchEncodedAccounts(red.rpc, [machine, ...fichas.map((f) => f.activo.vault)]);
+  if (!cuenta!.exists) throw new Error(`there is no machine at ${machine}`);
+  const m = leerMachine(cuenta!.data);
+  const avisos: string[] = [];
+  console.log(`${red.nombre} machine ${machine}: ${m.status}; desk ${mesa.armed ? "armed" : "NOT armed"}${mesa.paused ? ", PAUSED" : ""}`);
+  if (m.status !== "open" || !mesa.armed || mesa.paused) avisos.push("the machine or the desk is not working");
+  console.log("prices and free inventory for cambiar");
+  fichas.forEach(({ simbolo, activo }, i) => {
+    const { price, expo, limits, decimals, reserved } = activo;
+    const b = bovedas[i]!;
+    const tiene = b.exists ? Buffer.from(b.data).readBigUInt64LE(64) : 0n;
+    const libre = tiene > reserved ? tiene - reserved : 0n;
+    const usd = (libre * price.price) / 10n ** BigInt(decimals - expo);
+    const edad = hora - price.observedAt;
+    console.log(`  ${simbolo}: ${aDecimal({ mantisa: price.price, exponente: expo })} USD, ${price.price ? `${edad}s old` : "no price"} (limit ${limits.maxAgeSecs}s); free ${aDecimal({ mantisa: libre, exponente: -decimals })}, ${usd} USD`);
+    if (!price.price || edad > limits.maxAgeSecs) avisos.push(`${simbolo} has no fresh price: cambiar refuses it`);
+    if (tiene < reserved) avisos.push(`${simbolo}'s vault holds less than it owes`);
+    if (usd < 1_000n) avisos.push(`${simbolo} has little free inventory: run "montar fondear"`);
+  });
+  console.log("machine stock");
+  for (const t of m.tiers) {
+    console.log(`  ${t.name}: ${t.cap - t.assigned} of ${t.cap}`);
+    if ((t.cap - t.assigned) * 10 < t.cap) avisos.push(`${t.name} is almost out`);
+  }
+  const { value: sol } = await red.rpc.getBalance(mesa.feeder).send();
+  console.log(`feeder ${mesa.feeder}: ${enSol(sol)} SOL`);
+  if (sol < 5_000_000n) avisos.push("the feeder is running out of SOL");
+  for (const a of avisos) console.log(`ATTENTION ${a}`);
+  return avisos.length ? 1 : 0;
+}
+
 async function main(): Promise<number> {
   const args = leerArgs(process.argv.slice(2));
   if (args.ayuda) return console.log(AYUDA), SALIDA.bien;
+  if (args.estado) return estado().catch((e) => { throw new ErrorConfig(mensaje(e)); });
   const todos = activosJson as Activo[];
   for (const s of args.activos ?? []) if (!todos.some((a) => a.simbolo === s)) throw new ErrorConfig(`unknown symbol: ${s}`);
   const activos = todos.filter((a) => (args.activos ? args.activos.includes(a.simbolo) : a.alimentar));
@@ -215,6 +274,7 @@ async function main(): Promise<number> {
       const ver = (n: bigint) => aDecimal({ mantisa: n, exponente: p.expo });
       console.log(`  ${args.simular ? "would post" : "post"} ${p.simbolo}: price ${p.price} (${ver(p.price)} USD, expo ${p.expo}), observed ${t - p.observedAt}s ago, mirrors ${p.mirrors}`);
       console.log(`    liquidity_usd ${p.liquidityUsd || "0 (not available)"}; jump check ${p.saltoRevisado ? "passed" : "skipped, no last post"}${mesa?.hechos.get(p.simbolo) ?? ""}`);
+      if (p.precioReal) console.log(`    LIMITED: the market is at ${ver(p.precioReal)}, above what the program accepts. Posted the highest allowed; if this repeats, the authority must raise the bounds`);
       if (activos.find((a) => a.simbolo === p.simbolo)?.rwaId)
         console.log(p.reference ? `    reference ${ver(p.reference)} (median perpetual index, a proxy): ${primaBps({ mantisa: p.price, exponente: 0 }, { mantisa: p.reference, exponente: 0 })} bps` : "    reference 0 (not available)");
     }

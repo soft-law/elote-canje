@@ -47,22 +47,23 @@ export const MAQUINA = {
    * would stop `cambiar` on a real move. These are about 2.5 standard deviations over the two weeks of judging,
    * taking 100% yearly volatility for the memecoins and 45% for NVIDIA. Past them, `montar mesa --recotizar`.
    *
-   * Free inventory (`libreUsd`): the most a leaked key can take. 1,000 USD each is 15 exchanges of the dearest
-   * bottle (66 USD) or 45 of the average one (22 USD), about 5% of what is reserved. `montar fondear` refills it.
+   * Free inventory (`libreUsd`): DEVNET ONLY at this size. The tokens cost nothing, the faucet can be farmed with
+   * many wallets, and an empty inventory would stop `cambiar` during judging. On mainnet it must be small: it is
+   * the most a leaked feeder key can take. `montar fondear` refills it.
    */
   fichas: [
     { semilla: "elote-m4-usdc", nombre: "Test USDC, no value", simbolo: "tUSDC", imita: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", decimales: 6 },
     {
       semilla: "elote-m4-bonk", nombre: "Test BONK, no value", simbolo: "tBONK", imita: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", decimales: 5,
-      precio: { activo: "BONK", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 1_000n * USDC },
+      precio: { activo: "BONK", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 100_000n * USDC },
     },
     {
       semilla: "elote-m4-wif", nombre: "Test WIF, no value", simbolo: "tWIF", imita: "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm", decimales: 6,
-      precio: { activo: "WIF", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 1_000n * USDC },
+      precio: { activo: "WIF", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 100_000n * USDC },
     },
     {
       semilla: "elote-m4-nvda", nombre: "Test NVIDIA, no value", simbolo: "tNVDA", imita: "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh", decimales: 8, token2022: true,
-      precio: { activo: "NVDAx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 1_000n * USDC },
+      precio: { activo: "NVDAx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
     },
   ] as Ficha[],
 };
