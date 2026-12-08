@@ -35,7 +35,12 @@ fn every_exit_fits_a_v0_transaction_and_the_compute_ceiling() {
         };
         // The exit alone, its account already there, simulated so the voucher survives.
         env.send(&[create_ata(&k, &k, &coin)], &[&p]).unwrap();
-        let tx = solana_transaction::Transaction::new_signed_with_payer(&[exit.clone()], Some(&k), &[&p], env.svm.latest_blockhash());
+        let tx = solana_transaction::Transaction::new_signed_with_payer(
+            std::slice::from_ref(&exit),
+            Some(&k),
+            &[&p],
+            env.svm.latest_blockhash(),
+        );
         let cu = env.svm.simulate_transaction(tx).unwrap().meta.compute_units_consumed;
 
         let ixs = [&budget()[..], &[create_ata(&k, &k, &coin), exit]].concat();
@@ -46,6 +51,15 @@ fn every_exit_fits_a_v0_transaction_and_the_compute_ceiling() {
         println!("{name}: {cu} CU, v0 transaction {bytes} bytes");
         assert!(cu < CEILING && bytes <= 1_232, "{name}");
     }
+}
+
+/// Run without the feature, against a build without it (README: "How to test").
+#[cfg(not(feature = "devnet-grifo"))]
+#[test]
+fn a_mainnet_build_has_no_faucet() {
+    let mut env = Env::bare();
+    let i = Instruction { program_id: desk::ID, accounts: vec![], data: gacha::disc("global", "grifo").to_vec() };
+    assert_eq!(code(env.admin_send(&[i])), 101, "unknown instruction");
 }
 
 #[cfg(feature = "devnet-grifo")]
@@ -59,7 +73,12 @@ mod grifo {
     /// Hands the test USDC's mint authority to the faucet, as the setup script will.
     fn open_faucet(env: &mut Env) {
         let i = spl_token::instruction::set_authority(
-            &TOKEN, &env.usdc.mint, Some(&grifo_pda()), spl_token::instruction::AuthorityType::MintTokens, &env.admin.pubkey(), &[],
+            &TOKEN,
+            &env.usdc.mint,
+            Some(&grifo_pda()),
+            spl_token::instruction::AuthorityType::MintTokens,
+            &env.admin.pubkey(),
+            &[],
         )
         .unwrap();
         env.admin_send(&[i]).unwrap();
@@ -68,8 +87,13 @@ mod grifo {
         let mint = env.usdc.mint;
         ix(
             desk::accounts::Grifo {
-                player: *player, grifo: grifo_pda(), mint, uso: pda(&[b"grifo", mint.as_ref(), player.as_ref()]),
-                destination: ata(to, &env.usdc), token_program: TOKEN, system_program: gacha::SYSTEM_ID,
+                player: *player,
+                grifo: grifo_pda(),
+                mint,
+                uso: pda(&[b"grifo", mint.as_ref(), player.as_ref()]),
+                destination: ata(to, &env.usdc),
+                token_program: TOKEN,
+                system_program: gacha::SYSTEM_ID,
             },
             desk::instruction::Grifo {},
         )
@@ -108,9 +132,8 @@ mod grifo {
         let p = Keypair::new();
         let k = p.pubkey();
         env.svm.airdrop(&k, start).unwrap();
-        let step = |env: &mut Env, ixs: &[Instruction]| {
-            env.send(ixs, &[&p]).ok().map(|_| start - env.svm.get_balance(&k).unwrap())
-        };
+        let step =
+            |env: &mut Env, ixs: &[Instruction]| env.send(ixs, &[&p]).ok().map(|_| start - env.svm.get_balance(&k).unwrap());
         let i = [create_ata(&k, &k, &usdc), grifo_ix(&env, &k, &k)];
         let grifo = step(&mut env, &i)?;
         let i = gacha::buy(&k, &machine, &seller, 0, 1, Some((ata(&k, &usdc), ata(&seller, &usdc), usdc.mint, TOKEN)));

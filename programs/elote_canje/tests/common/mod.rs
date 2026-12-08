@@ -7,7 +7,8 @@ pub mod gacha;
 use anchor_lang::{AccountDeserialize, InstructionData, ToAccountMetas};
 use anchor_spl::{
     associated_token::{
-        get_associated_token_address_with_program_id, spl_associated_token_account::instruction::create_associated_token_account_idempotent,
+        get_associated_token_address_with_program_id,
+        spl_associated_token_account::instruction::create_associated_token_account_idempotent,
     },
     token_2022::spl_token_2022::{
         self as t22,
@@ -99,7 +100,15 @@ pub fn ix(accounts: impl ToAccountMetas, args: impl InstructionData) -> Instruct
     Instruction { program_id: desk::ID, accounts: accounts.to_account_metas(None), data: args.data() }
 }
 pub fn limits() -> Limits {
-    Limits { active: true, min_price: 1, max_price: u64::MAX, max_jump_bps: 3_000, max_age_secs: 600, min_liquidity_usd: 0, max_premium_bps: 0 }
+    Limits {
+        active: true,
+        min_price: 1,
+        max_price: u64::MAX,
+        max_jump_bps: 3_000,
+        max_age_secs: 600,
+        min_liquidity_usd: 0,
+        max_premium_bps: 0,
+    }
 }
 
 /// The custom code of a failed transaction; panics if it landed or failed otherwise.
@@ -119,7 +128,8 @@ impl Env {
     /// Programs, mints and an open-able machine (still Draft) with `CAPS`; no desk.
     pub fn bare() -> Self {
         let mut svm = LiteSVM::new();
-        let so = concat!(env!("CARGO_MANIFEST_DIR"), "/../../target/deploy/elote_canje.so");
+        let built = concat!(env!("CARGO_MANIFEST_DIR"), "/../../target/deploy/elote_canje.so");
+        let so = std::env::var("ELOTE_CANJE_SO").unwrap_or_else(|_| built.into());
         svm.add_program_from_file(desk::ID, so).expect("build the program first: see README.md");
         gacha::load(&mut svm);
         let mut clock: solana_clock::Clock = svm.get_sysvar();
@@ -132,10 +142,25 @@ impl Env {
         svm.airdrop(&seller, SOL).unwrap();
         let machine = gacha::machine(&admin.pubkey(), 4);
         let none = Coin { mint: Pubkey::default(), program: TOKEN, decimals: 0 };
-        let mut env = Env { svm, admin, feeder, seller, machine, mesa: mesa_of(&machine), usdc: none, meme: none, stock: none, issuer_took: false };
+        let mut env = Env {
+            svm,
+            admin,
+            feeder,
+            seller,
+            machine,
+            mesa: mesa_of(&machine),
+            usdc: none,
+            meme: none,
+            stock: none,
+            issuer_took: false,
+        };
         env.usdc = env.new_mint(TOKEN, 6, &[]);
         env.meme = env.new_mint(TOKEN, 5, &[]);
-        env.stock = env.new_mint(TOKEN_2022, 8, &[ExtensionType::ScaledUiAmount, ExtensionType::Pausable, ExtensionType::PermanentDelegate]);
+        env.stock = env.new_mint(
+            TOKEN_2022,
+            8,
+            &[ExtensionType::ScaledUiAmount, ExtensionType::Pausable, ExtensionType::PermanentDelegate],
+        );
         let me = env.admin.pubkey();
         let ixs = [
             gacha::init_machine(&me, 4, &env.seller, &env.usdc.mint, SOL / 10, 15 * USD),
@@ -243,9 +268,10 @@ impl Env {
         self.read::<desk::Activo>(&self.activo(c)).unwrap().reserved
     }
     pub fn balance(&self, token_account: &Pubkey) -> u64 {
-        self.svm.get_account(token_account).filter(|a| a.data.len() >= 165).map_or(0, |a| {
-            StateWithExtensions::<t22::state::Account>::unpack(&a.data).unwrap().base.amount
-        })
+        self.svm
+            .get_account(token_account)
+            .filter(|a| a.data.len() >= 165)
+            .map_or(0, |a| StateWithExtensions::<t22::state::Account>::unpack(&a.data).unwrap().base.amount)
     }
     pub fn holds(&self, owner: &Pubkey, c: &Coin) -> u64 {
         self.balance(&ata(owner, c))
@@ -273,20 +299,31 @@ impl Env {
         let rent = self.svm.minimum_balance_for_rent_exemption(len);
         let mut ixs = vec![anchor_lang::solana_program::system_instruction::create_account(&me, &m, rent, len as u64, &program)];
         for e in extensions {
-            ixs.push(match e {
-                ExtensionType::ScaledUiAmount => ext::scaled_ui_amount::instruction::initialize(&program, &m, Some(me), MULTIPLIER),
-                ExtensionType::Pausable => ext::pausable::instruction::initialize(&program, &m, &me),
-                ExtensionType::PermanentDelegate => t22::instruction::initialize_permanent_delegate(&program, &m, &me),
-                ExtensionType::MintCloseAuthority => t22::instruction::initialize_mint_close_authority(&program, &m, Some(&me)),
-                ExtensionType::TransferFeeConfig => {
-                    ext::transfer_fee::instruction::initialize_transfer_fee_config(&program, &m, Some(&me), Some(&me), 100, 1_000)
+            ixs.push(
+                match e {
+                    ExtensionType::ScaledUiAmount => {
+                        ext::scaled_ui_amount::instruction::initialize(&program, &m, Some(me), MULTIPLIER)
+                    }
+                    ExtensionType::Pausable => ext::pausable::instruction::initialize(&program, &m, &me),
+                    ExtensionType::PermanentDelegate => t22::instruction::initialize_permanent_delegate(&program, &m, &me),
+                    ExtensionType::MintCloseAuthority => {
+                        t22::instruction::initialize_mint_close_authority(&program, &m, Some(&me))
+                    }
+                    ExtensionType::TransferFeeConfig => ext::transfer_fee::instruction::initialize_transfer_fee_config(
+                        &program,
+                        &m,
+                        Some(&me),
+                        Some(&me),
+                        100,
+                        1_000,
+                    ),
+                    ExtensionType::TransferHook => {
+                        ext::transfer_hook::instruction::initialize(&program, &m, Some(me), Some(Pubkey::new_unique()))
+                    }
+                    other => panic!("no initialiser for {other:?}"),
                 }
-                ExtensionType::TransferHook => {
-                    ext::transfer_hook::instruction::initialize(&program, &m, Some(me), Some(Pubkey::new_unique()))
-                }
-                other => panic!("no initialiser for {other:?}"),
-            }
-            .unwrap());
+                .unwrap(),
+            );
         }
         ixs.push(t22::instruction::initialize_mint2(&program, &m, &me, None, decimals).unwrap());
         let admin = self.admin.insecure_clone();
@@ -311,7 +348,8 @@ impl Env {
     }
     pub fn set_multiplier(&mut self, c: &Coin, multiplier: f64, effective_at: i64) {
         let me = self.admin.pubkey();
-        let i = ext::scaled_ui_amount::instruction::update_multiplier(&c.program, &c.mint, &me, &[], multiplier, effective_at).unwrap();
+        let i = ext::scaled_ui_amount::instruction::update_multiplier(&c.program, &c.mint, &me, &[], multiplier, effective_at)
+            .unwrap();
         self.admin_send(&[i]).unwrap();
     }
 
@@ -350,7 +388,11 @@ impl Env {
     pub fn init_mesa_ix(&self, authority: &Pubkey) -> Instruction {
         ix(
             desk::accounts::InitMesa {
-                authority: *authority, machine: self.machine, usdc_mint: self.usdc.mint, mesa: self.mesa, system_program: gacha::SYSTEM_ID,
+                authority: *authority,
+                machine: self.machine,
+                usdc_mint: self.usdc.mint,
+                mesa: self.mesa,
+                system_program: gacha::SYSTEM_ID,
             },
             desk::instruction::InitMesa { feeder: self.feeder.pubkey(), terms: TERMS },
         )
@@ -370,8 +412,13 @@ impl Env {
     pub fn registrar_ix(&self, c: &Coin, limits: Limits) -> Instruction {
         ix(
             desk::accounts::RegistrarActivo {
-                authority: self.admin.pubkey(), mesa: self.mesa, mint: c.mint, activo: self.activo(c), vault: self.vault(c),
-                token_program: c.program, system_program: gacha::SYSTEM_ID,
+                authority: self.admin.pubkey(),
+                mesa: self.mesa,
+                mint: c.mint,
+                activo: self.activo(c),
+                vault: self.vault(c),
+                token_program: c.program,
+                system_program: gacha::SYSTEM_ID,
             },
             desk::instruction::RegistrarActivo { mirrors: Pubkey::new_from_array([7; 32]), expo: -12, limits },
         )
@@ -385,7 +432,12 @@ impl Env {
     pub fn fondear_ix(&self, funder: &Pubkey, c: &Coin, amount: u64) -> Instruction {
         ix(
             desk::accounts::Fondear {
-                funder: *funder, activo: self.activo(c), mint: c.mint, source: ata(funder, c), vault: self.vault(c), token_program: c.program,
+                funder: *funder,
+                activo: self.activo(c),
+                mint: c.mint,
+                source: ata(funder, c),
+                vault: self.vault(c),
+                token_program: c.program,
             },
             desk::instruction::Fondear { amount },
         )
@@ -393,8 +445,13 @@ impl Env {
     pub fn retirar_ix(&self, authority: &Pubkey, c: &Coin, amount: u64) -> Instruction {
         ix(
             desk::accounts::Retirar {
-                authority: *authority, mesa: self.mesa, activo: self.activo(c), mint: c.mint, vault: self.vault(c),
-                destination: ata(authority, c), token_program: c.program,
+                authority: *authority,
+                mesa: self.mesa,
+                activo: self.activo(c),
+                mint: c.mint,
+                vault: self.vault(c),
+                destination: ata(authority, c),
+                token_program: c.program,
             },
             desk::instruction::Retirar { amount },
         )
@@ -431,9 +488,19 @@ impl Env {
     }
     fn salida(&self, owner: &Pubkey, v: &Vale, c: &Coin) -> desk::accounts::Salida {
         desk::accounts::Salida {
-            owner: *owner, mesa: self.mesa, pull: v.pull, asset: v.asset, collection: gacha::collection(&self.machine),
-            recibo: recibo_of(&v.asset), activo: self.activo(c), mint: c.mint, vault: self.vault(c), destination: ata(owner, c),
-            mpl_core_program: gacha::CORE_ID, token_program: c.program, system_program: gacha::SYSTEM_ID,
+            owner: *owner,
+            mesa: self.mesa,
+            pull: v.pull,
+            asset: v.asset,
+            collection: gacha::collection(&self.machine),
+            recibo: recibo_of(&v.asset),
+            activo: self.activo(c),
+            mint: c.mint,
+            vault: self.vault(c),
+            destination: ata(owner, c),
+            mpl_core_program: gacha::CORE_ID,
+            token_program: c.program,
+            system_program: gacha::SYSTEM_ID,
         }
     }
     pub fn cobrar_ix(&self, owner: &Pubkey, v: &Vale, c: &Coin) -> Instruction {
@@ -445,9 +512,19 @@ impl Env {
     pub fn cambiar_ix(&self, owner: &Pubkey, v: &Vale, c: &Coin, min_out: u64) -> Instruction {
         ix(
             desk::accounts::Cambiar {
-                owner: *owner, mesa: self.mesa, pull: v.pull, asset: v.asset, collection: gacha::collection(&self.machine),
-                recibo: recibo_of(&v.asset), activo: self.activo(c), mint: c.mint, vault: self.vault(c), destination: ata(owner, c),
-                usdc_activo: self.activo(&self.usdc), mpl_core_program: gacha::CORE_ID, token_program: c.program,
+                owner: *owner,
+                mesa: self.mesa,
+                pull: v.pull,
+                asset: v.asset,
+                collection: gacha::collection(&self.machine),
+                recibo: recibo_of(&v.asset),
+                activo: self.activo(c),
+                mint: c.mint,
+                vault: self.vault(c),
+                destination: ata(owner, c),
+                usdc_activo: self.activo(&self.usdc),
+                mpl_core_program: gacha::CORE_ID,
+                token_program: c.program,
                 system_program: gacha::SYSTEM_ID,
             },
             desk::instruction::Cambiar { index: v.index, min_out },

@@ -1,0 +1,168 @@
+/**
+ * The desk's client: the generated code, plus what the web and the price feeder share. Everything
+ * here returns instructions or numbers; the caller chooses the transaction version.
+ */
+import {
+  findAssociatedTokenPda,
+  getCreateAssociatedTokenIdempotentInstruction,
+} from "@solana-program/token";
+import {
+  AccountRole,
+  address,
+  fetchEncodedAccounts,
+  getAddressEncoder,
+  getProgramDerivedAddress,
+  type Address,
+  type GetMultipleAccountsApi,
+  type Instruction,
+  type Rpc,
+  type TransactionSigner,
+} from "@solana/kit";
+import {
+  decodeActivo,
+  findActivoPda,
+  findMesaPda,
+  findVaultPda,
+  getArmarInstruction,
+  getCambiarInstructionAsync,
+  getCobrarInstructionAsync,
+  getGrifoInstructionAsync,
+  getPostPriceInstruction,
+  getVenderInstructionAsync,
+  type Activo,
+  type PriceArgs,
+} from "./generated";
+
+export * from "./generated";
+
+export const GACHA_PROGRAM = address("2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis");
+const MPL_CORE_PROGRAM = address("CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d");
+const TOKEN_PROGRAM = address("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+const BAND_PERIOD_SECS = 3_600n;
+
+const gachaPda = async (...seeds: (string | Uint8Array | ReturnType<ReturnType<typeof getAddressEncoder>["encode"]>)[]) =>
+  (await getProgramDerivedAddress({ programAddress: GACHA_PROGRAM, seeds }))[0];
+/** The Core asset of prize `index` of a pull. */
+export const findVoucher = (pull: Address, index: number) =>
+  gachaPda("asset", getAddressEncoder().encode(pull), new Uint8Array([index]));
+export const findCollection = (machine: Address) => gachaPda("collection", getAddressEncoder().encode(machine));
+
+// ---------- exits ----------
+
+/** A token and the program that owns its mint: read it from the mint account, never assume it. */
+export type Token = { mint: Address; tokenProgram: Address };
+export type Voucher = { owner: TransactionSigner; machine: Address; pull: Address; index: number };
+
+async function exitAccounts({ owner, machine, pull, index }: Voucher, { mint, tokenProgram }: Token) {
+  const [mesa] = await findMesaPda({ machine });
+  const [activo] = await findActivoPda({ mesa, mint });
+  const [[vault], [destination], asset, collection] = await Promise.all([
+    findVaultPda({ activo }),
+    findAssociatedTokenPda({ owner: owner.address, mint, tokenProgram }),
+    findVoucher(pull, index),
+    findCollection(machine),
+  ]);
+  const create = getCreateAssociatedTokenIdempotentInstruction({ payer: owner, ata: destination, owner: owner.address, mint, tokenProgram });
+  const accounts = { owner, mesa, pull, asset, collection, activo, mint, vault, destination, tokenProgram, mplCoreProgram: MPL_CORE_PROGRAM, index };
+  return { create, accounts, mesa };
+}
+
+/** A token voucher for its tokens. `token`: the one its tier promises. */
+export async function cobrar(voucher: Voucher, token: Token): Promise<Instruction[]> {
+  const { create, accounts } = await exitAccounts(voucher, token);
+  return [create, await getCobrarInstructionAsync(accounts)];
+}
+
+/** A product voucher for USDC. */
+export async function vender(voucher: Voucher, usdc: Token, minOut: bigint): Promise<Instruction[]> {
+  const { create, accounts } = await exitAccounts(voucher, usdc);
+  return [create, await getVenderInstructionAsync({ ...accounts, minOut })];
+}
+
+/** A product voucher for `token`, at the posted price. */
+export async function cambiar(voucher: Voucher, token: Token, usdcMint: Address, minOut: bigint): Promise<Instruction[]> {
+  const { create, accounts, mesa } = await exitAccounts(voucher, token);
+  const [usdcActivo] = await findActivoPda({ mesa, mint: usdcMint });
+  return [create, await getCambiarInstructionAsync({ ...accounts, usdcActivo, minOut })];
+}
+
+/** Test USDC, devnet only. The player still pays the fee and the rent in SOL. */
+export async function grifo(player: TransactionSigner, usdcMint: Address): Promise<Instruction[]> {
+  const [destination] = await findAssociatedTokenPda({ owner: player.address, mint: usdcMint, tokenProgram: TOKEN_PROGRAM });
+  return [
+    getCreateAssociatedTokenIdempotentInstruction({ payer: player, ata: destination, owner: player.address, mint: usdcMint }),
+    await getGrifoInstructionAsync({ player, mint: usdcMint, destination }),
+  ];
+}
+
+/** `armar` with the (activo, vault) pair of each promised mint, USDC included if a tier is a product. */
+export async function armar(authority: TransactionSigner, machine: Address, mints: Address[]): Promise<Instruction> {
+  const [mesa] = await findMesaPda({ machine });
+  const pairs = await Promise.all(
+    mints.map(async (mint) => {
+      const [activo] = await findActivoPda({ mesa, mint });
+      const [vault] = await findVaultPda({ activo });
+      return [{ address: activo, role: AccountRole.WRITABLE }, { address: vault, role: AccountRole.READONLY }];
+    }),
+  );
+  const ix = getArmarInstruction({ authority, mesa, machine });
+  return { ...ix, accounts: [...ix.accounts, ...pairs.flat()] };
+}
+
+// ---------- prices ----------
+
+/** Raw units `cambiar` pays for a product worth `value` USDC base units; the program's own formula. */
+export function cotizar(value: bigint, cambiarBps: number, activo: Pick<Activo, "price" | "expo" | "decimals">): bigint {
+  if (activo.price.price === 0n) throw new Error("the asset has no price");
+  const shift = activo.decimals - activo.expo - 10;
+  const [up, down] = shift >= 0 ? [10n ** BigInt(shift), 1n] : [1n, 10n ** BigInt(-shift)];
+  return (value * BigInt(cambiarBps) * up) / (activo.price.price * down);
+}
+
+/** Whether the band lets the feeder post `price` at `now` (unix seconds). It widens by the hour. */
+export function dentroDeBanda(activo: Pick<Activo, "price" | "anchorPrice" | "anchorAt" | "limits">, price: bigint, now: bigint): boolean {
+  if (activo.price.price === 0n) return true;
+  const hours = (now - activo.anchorAt) / BAND_PERIOD_SECS;
+  const bps = (hours > 1n ? hours : 1n) * BigInt(activo.limits.maxJumpBps);
+  const move = price > activo.anchorPrice ? price - activo.anchorPrice : activo.anchorPrice - price;
+  return move * 10_000n <= activo.anchorPrice * bps;
+}
+
+/** The multiplier in force on a mint (1 without the extension) and its f64 bits, as `post_price` wants them. */
+export function multiplicador(mint: Readonly<Uint8Array>, now: bigint): { value: number; bits: bigint } {
+  const SCALED_UI_AMOUNT = 25;
+  const d = new DataView(mint.buffer, mint.byteOffset, mint.byteLength);
+  let value = 1;
+  // Extensions start after the padded base (165) and the account type: type u16, length u16, value.
+  for (let at = 166; at + 4 <= mint.length; at += 4 + d.getUint16(at + 2, true)) {
+    const type = d.getUint16(at, true);
+    if (type === 0) break;
+    if (type !== SCALED_UI_AMOUNT) continue;
+    const v = at + 4 + 32; // after the authority: multiplier, effective timestamp, new multiplier
+    value = d.getFloat64(now >= d.getBigInt64(v + 8, true) ? v + 16 : v, true);
+    break;
+  }
+  return { value, bits: new BigUint64Array(new Float64Array([value]).buffer)[0]! };
+}
+
+export type EstadoActivo = { address: Address; activo: Activo; multiplier: { value: number; bits: bigint } };
+
+/** What the feeder reads before posting: exponent, limits, last price and band, and the mint's multiplier. */
+export async function leerActivos(rpc: Rpc<GetMultipleAccountsApi>, machine: Address, mints: Address[], now: bigint): Promise<EstadoActivo[]> {
+  const [mesa] = await findMesaPda({ machine });
+  const pdas = await Promise.all(mints.map(async (mint) => (await findActivoPda({ mesa, mint }))[0]));
+  const accounts = await fetchEncodedAccounts(rpc, [...pdas, ...mints]);
+  return mints.map((mint, i) => {
+    const activo = accounts[i]!;
+    const mintAccount = accounts[mints.length + i]!;
+    if (!activo.exists || !mintAccount.exists) throw new Error(`${mint} is not registered at this desk`);
+    return { address: pdas[i]!, activo: decodeActivo(activo).data, multiplier: multiplicador(mintAccount.data as Uint8Array, now) };
+  });
+}
+
+/** One `post_price`. Several fit in a transaction, but one refusal then drops them all. */
+export async function publicarPrecio(feeder: TransactionSigner, machine: Address, mint: Address, price: PriceArgs): Promise<Instruction> {
+  const [mesa] = await findMesaPda({ machine });
+  const [activo] = await findActivoPda({ mesa, mint });
+  return getPostPriceInstruction({ feeder, mesa, activo, mint, price });
+}

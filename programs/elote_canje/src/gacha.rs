@@ -77,8 +77,5 @@ pub fn read_voucher(pull: &AccountInfo, machine: &Pubkey, asset: &Pubkey, index:
     require!(index < MAX_PACK && index < d[PULL_CLAIMED], CanjeError::NotClaimed);
     let expected = Pubkey::find_program_address(&[ASSET_SEED, pull.key.as_ref(), &[index]], &GACHA_ID).0;
     require_keys_eq!(*asset, expected, CanjeError::WrongAsset);
-    Ok(Voucher {
-        tier: d[PULL_TIERS + usize::from(index)],
-        fulfilled_at: i64::from_le_bytes(bytes(&d, PULL_FULFILLED_AT)),
-    })
+    Ok(Voucher { tier: d[PULL_TIERS + usize::from(index)], fulfilled_at: i64::from_le_bytes(bytes(&d, PULL_FULFILLED_AT)) })
 }

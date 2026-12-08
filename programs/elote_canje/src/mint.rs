@@ -35,9 +35,7 @@ pub fn require_allowed(mint: &AccountInfo) -> Result<()> {
                 state.get_extension::<DefaultAccountState>()?.state == AccountState::Initialized as u8
             }
             // Present but empty on some issuers' mints.
-            ExtensionType::TransferHook => {
-                Option::<Pubkey>::from(state.get_extension::<TransferHook>()?.program_id).is_none()
-            }
+            ExtensionType::TransferHook => Option::<Pubkey>::from(state.get_extension::<TransferHook>()?.program_id).is_none(),
             _ => false,
         };
         require!(allowed, CanjeError::MintNotAllowed);

@@ -47,11 +47,7 @@ pub fn pay<'info>(
         authority: mesa.to_account_info(),
     };
     let seeds: &[&[u8]] = &[MESA_SEED, mesa.machine.as_ref(), &[mesa.bump]];
-    token_interface::transfer_checked(
-        CpiContext::new_with_signer(token_program.key(), accounts, &[seeds]),
-        amount,
-        mint.decimals,
-    )
+    token_interface::transfer_checked(CpiContext::new_with_signer(token_program.key(), accounts, &[seeds]), amount, mint.decimals)
 }
 
 /// `cobrar` and `vender`.
@@ -171,8 +167,17 @@ fn settle<'info>(
 fn pay_reserved(a: &mut Salida, recibo_bump: u8, tier: u8, exit: Exit, amount: u64) -> Result<()> {
     a.activo.release(amount)?;
     settle(
-        &mut a.mesa, &mut a.recibo, recibo_bump, &a.owner, &a.asset, &a.collection, &a.system_program,
-        tier, exit, a.activo.mint, amount,
+        &mut a.mesa,
+        &mut a.recibo,
+        recibo_bump,
+        &a.owner,
+        &a.asset,
+        &a.collection,
+        &a.system_program,
+        tier,
+        exit,
+        a.activo.mint,
+        amount,
     )?;
     pay(&a.mesa, &a.vault, &a.mint, &a.destination, &a.token_program, amount)
 }
@@ -219,8 +224,17 @@ pub fn cambiar(ctx: Context<Cambiar>, index: u8, min_out: u64) -> Result<()> {
     require!(amount <= a.activo.free(&a.vault), CanjeError::NotEnoughFree);
     a.usdc_activo.release(usdc_out(value, terms.vender_bps).ok_or(CanjeError::MathOverflow)?)?;
     settle(
-        &mut a.mesa, &mut a.recibo, ctx.bumps.recibo, &a.owner, &a.asset, &a.collection, &a.system_program,
-        voucher.tier, Exit::Cambiar, a.activo.mint, amount,
+        &mut a.mesa,
+        &mut a.recibo,
+        ctx.bumps.recibo,
+        &a.owner,
+        &a.asset,
+        &a.collection,
+        &a.system_program,
+        voucher.tier,
+        Exit::Cambiar,
+        a.activo.mint,
+        amount,
     )?;
     pay(&a.mesa, &a.vault, &a.mint, &a.destination, &a.token_program, amount)?;
     a.activo.require_backed(&mut a.vault)

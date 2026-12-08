@@ -5,8 +5,7 @@ use anchor_spl::token_interface::{self, Mint, TokenAccount, TokenInterface, Tran
 
 use crate::{
     errors::CanjeError,
-    gacha,
-    mint,
+    gacha, mint,
     price::{usdc_out, MAX_DECIMALS, MIN_EXPO, USDC_DECIMALS},
     state::*,
 };
@@ -235,9 +234,7 @@ pub fn armar<'info>(ctx: Context<'info, Armar<'info>>) -> Result<()> {
         tier.cap = cap;
         promised.push(match tier.kind {
             TierKind::Unset => return err!(CanjeError::TierNotConfigured),
-            TierKind::Physical { value } => {
-                (usdc_mint, usdc_out(value, vender_bps).ok_or(CanjeError::MathOverflow)?, cap)
-            }
+            TierKind::Physical { value } => (usdc_mint, usdc_out(value, vender_bps).ok_or(CanjeError::MathOverflow)?, cap),
             TierKind::Fungible { mint, amount } => (mint, amount, cap),
         });
     }

@@ -109,7 +109,14 @@ pub type UsdcAccounts = (Pubkey, Pubkey, Pubkey, Pubkey);
 pub fn buy(player: &Pubkey, machine: &Pubkey, seller: &Pubkey, nonce: u64, count: u8, usdc: Option<UsdcAccounts>) -> Instruction {
     let mut d = vec![usdc.is_some() as u8, count];
     d.extend(u64::MAX.to_le_bytes());
-    let mut a = vec![s(*player), w(*machine), w(player_state(machine, player)), w(pull(machine, player, nonce)), w(*seller), r(SYSTEM_ID)];
+    let mut a = vec![
+        s(*player),
+        w(*machine),
+        w(player_state(machine, player)),
+        w(pull(machine, player, nonce)),
+        w(*seller),
+        r(SYSTEM_ID),
+    ];
     match usdc {
         Some((from, to, mint, program)) => a.extend([w(from), w(to), r(mint), r(program)]),
         None => a.extend((0..4).map(|_| r(GACHA_ID))),
@@ -121,8 +128,16 @@ pub fn claim(payer: &Pubkey, player: &Pubkey, machine: &Pubkey, pull: &Pubkey, i
     ix(
         "claim",
         vec![
-            s(*payer), w(*player), w(*machine), w(player_state(machine, player)), w(*pull), w(asset(pull, index)),
-            w(collection(machine)), r(pda(&[b"authority"])), r(CORE_ID), r(SYSTEM_ID),
+            s(*payer),
+            w(*player),
+            w(*machine),
+            w(player_state(machine, player)),
+            w(*pull),
+            w(asset(pull, index)),
+            w(collection(machine)),
+            r(pda(&[b"authority"])),
+            r(CORE_ID),
+            r(SYSTEM_ID),
         ],
         &[],
     )
@@ -133,7 +148,14 @@ pub fn redeem(owner: &Pubkey, machine: &Pubkey, pull: &Pubkey, index: u8) -> Ins
     ix(
         "redeem",
         vec![
-            s(*owner), r(*machine), r(*pull), w(a), w(collection(machine)), w(pda(&[b"redemption", a.as_ref()])), r(CORE_ID), r(SYSTEM_ID),
+            s(*owner),
+            r(*machine),
+            r(*pull),
+            w(a),
+            w(collection(machine)),
+            w(pda(&[b"redemption", a.as_ref()])),
+            r(CORE_ID),
+            r(SYSTEM_ID),
         ],
         &[index],
     )
@@ -143,7 +165,15 @@ pub fn redeem(owner: &Pubkey, machine: &Pubkey, pull: &Pubkey, index: u8) -> Ins
 pub fn transfer_asset(asset: &Pubkey, collection: &Pubkey, owner: &Pubkey, to: &Pubkey) -> Instruction {
     Instruction {
         program_id: CORE_ID,
-        accounts: vec![w(*asset), r(*collection), s(*owner), AccountMeta::new_readonly(*owner, true), r(*to), r(CORE_ID), r(CORE_ID)],
+        accounts: vec![
+            w(*asset),
+            r(*collection),
+            s(*owner),
+            AccountMeta::new_readonly(*owner, true),
+            r(*to),
+            r(CORE_ID),
+            r(CORE_ID),
+        ],
         data: vec![14, 0],
     }
 }

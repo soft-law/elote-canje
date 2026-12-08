@@ -204,7 +204,11 @@ fn the_desk_of_another_machine_refuses_the_voucher() {
     let (first, first_mesa) = (env.machine, env.mesa);
     env.machine = gacha::machine(&me, 5);
     env.mesa = mesa_of(&env.machine);
-    let ixs = [gacha::init_machine(&me, 5, &env.seller, &env.usdc.mint, 1, 0), gacha::set_tiers(&me, &env.machine, &[1]), gacha::open(&me, &env.machine)];
+    let ixs = [
+        gacha::init_machine(&me, 5, &env.seller, &env.usdc.mint, 1, 0),
+        gacha::set_tiers(&me, &env.machine, &[1]),
+        gacha::open(&me, &env.machine),
+    ];
     env.admin_send(&ixs).unwrap();
     env.admin_send(&[env.init_mesa_ix(&me), env.registrar_ix(&meme, limits())]).unwrap();
     env.admin_send(&[env.set_tier_ix(0, TierKind::Fungible { mint: meme.mint, amount: 9 })]).unwrap();
@@ -293,7 +297,14 @@ fn cambiar_never_touches_the_reserve_and_a_donation_only_adds_free_inventory() {
     for (amount, enough) in [(1_157_894_736_841, false), (1, true)] {
         env.mint_to(&meme, &me, amount);
         let i = anchor_spl::token_2022::spl_token_2022::instruction::transfer_checked(
-            &TOKEN, &ata(&me, &meme), &meme.mint, &env.vault(&meme), &me, &[], amount, meme.decimals,
+            &TOKEN,
+            &ata(&me, &meme),
+            &meme.mint,
+            &env.vault(&meme),
+            &me,
+            &[],
+            amount,
+            meme.decimals,
         )
         .unwrap();
         env.admin_send(&[i]).unwrap();
@@ -328,7 +339,13 @@ fn tokens_seized_by_the_issuer_stop_cambiar_and_retirar_but_not_cobrar() {
     env.issuer_took = true;
     let me = env.admin.pubkey();
     let i = anchor_spl::token_2022::spl_token_2022::instruction::burn_checked(
-        &TOKEN_2022, &env.vault(&stock), &stock.mint, &me, &[], STOCK_AMOUNT, stock.decimals,
+        &TOKEN_2022,
+        &env.vault(&stock),
+        &stock.mint,
+        &me,
+        &[],
+        STOCK_AMOUNT,
+        stock.decimals,
     )
     .unwrap();
     env.admin_send(&[i]).unwrap();

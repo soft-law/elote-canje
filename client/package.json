@@ -1,0 +1,31 @@
+{
+  "name": "elote-canje-client",
+  "version": "0.1.0",
+  "description": "TypeScript client of elote_canje for @solana/kit",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "exports": "./src/index.ts",
+  "scripts": {
+    "generate": "node codama.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "peerDependencies": {
+    "@solana/kit": "^8.5.0"
+  },
+  "dependencies": {
+    "@solana-program/token": "^0.17.0",
+    "@solana/program-client-core": "^8.5.0"
+  },
+  "devDependencies": {
+    "@codama/nodes-from-anchor": "^1.5.6",
+    "@codama/renderers-js": "^2.7.0",
+    "@solana-program/compute-budget": "^0.20.0",
+    "@solana/kit": "^8.5.0",
+    "@types/node": "^22.20.5",
+    "codama": "^1.11.0",
+    "tsx": "^4.23.13",
+    "typescript": "^5.7.3"
+  }
+}

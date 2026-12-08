@@ -60,7 +60,11 @@ fn mints_with_rules_the_desk_cannot_honour_are_refused() {
         refused(env.admin_send(&[env.registrar_ix(&coin, limits())]), E::MintNotAllowed);
     }
     let coin = env.new_mint(TOKEN, 5, &[]);
-    for bad in [Limits { min_price: 0, ..limits() }, Limits { min_price: 2, max_price: 1, ..limits() }, Limits { max_jump_bps: 0, ..limits() }] {
+    for bad in [
+        Limits { min_price: 0, ..limits() },
+        Limits { min_price: 2, max_price: 1, ..limits() },
+        Limits { max_jump_bps: 0, ..limits() },
+    ] {
         refused(env.admin_send(&[env.registrar_ix(&coin, bad)]), E::InvalidConfig);
     }
     for bad in [Terms { vender_bps: 10_001, ..TERMS }, Terms { cambiar_bps: 0, ..TERMS }, Terms { window_secs: 0, ..TERMS }] {
