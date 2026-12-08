@@ -1,0 +1,68 @@
+/**
+ * Machine #4, every number in one place. Before opening: change a number, then run
+ * `montar mesa --recotizar` and `montar fondear` again. After opening, tiers, rates and window are frozen.
+ */
+const USDC = 1_000_000n;
+
+/** Until the art is approved. Same length as a real Pinata URI, so the rent figures hold. */
+export const URI_PENDIENTE = "https://gateway.pinata.cloud/ipfs/PENDIENTE-00000000000000000000000000000000000000000000000";
+
+export type Premio = { nombre: string; uri: string; piezas: number; valor: bigint; vale?: string };
+export type Ficha = {
+  semilla: string; nombre: string; simbolo: string; imita: string; decimales: number; token2022?: boolean;
+  /** What vouchers and `cambiar` pay with. Absent for USDC. */
+  precio?: { activo: string; maxJumpBps: number; minBps: bigint; maxBps: bigint; libreUsd: bigint };
+};
+
+export const MAQUINA = {
+  id: 4,
+  coleccion: "Elote, máquina 4 (devnet, prueba)",
+  coleccionUri: URI_PENDIENTE,
+  precioUsdc: 15n * USDC,
+  precioLamports: 0n, // 0: SOL is not accepted
+  /** MagicBlock's devnet-as validator, for a screen that spins in the rollup. These scripts use the base layer. */
+  validador: "MAS1Dt9qreoRMQ14YQuhg8UTZMMzDdKhmkZMECCzk57",
+
+  /** Odds are the remaining pieces, so a large machine keeps them and cannot run out during judging. */
+  multiplicarPiezas: 100,
+  premios: [
+    { nombre: "Vale de BONK (prueba)", piezas: 40, valor: 5n * USDC, vale: "bonk", uri: URI_PENDIENTE },
+    { nombre: "Vale de WIF (prueba)", piezas: 25, valor: 8n * USDC, vale: "wif", uri: URI_PENDIENTE },
+    { nombre: "Tequila blanco", piezas: 15, valor: 15n * USDC, uri: URI_PENDIENTE },
+    { nombre: "Mezcal espadín", piezas: 10, valor: 25n * USDC, uri: URI_PENDIENTE },
+    { nombre: "Vale de NVIDIA (prueba)", piezas: 6, valor: 40n * USDC, vale: "nvda", uri: URI_PENDIENTE },
+    { nombre: "Tequila extra añejo", piezas: 3, valor: 75n * USDC, uri: URI_PENDIENTE },
+  ] as Premio[],
+
+  terminos: { venderBps: 8_500, cambiarBps: 8_800, windowSecs: 30 * 86_400 },
+  edadMaxPrecioSecs: 3_600,
+  /** Enough for about 10,000 price posts: three tokens every 10 minutes for 23 days. */
+  solAlimentador: 50_000_000n,
+
+  /**
+   * The mints. Their addresses derive from the authority and `semilla`, so there is no key to store.
+   *
+   * Bounds (`minBps`, `maxBps`, of the price when registered). A leaked feeder key can walk the price down to
+   * the minimum, where `cambiar` overpays by 1/minBps: 1.67x for a memecoin, 1.25x for the stock. Tighter bounds
+   * would stop `cambiar` on a real move. These are about 2.5 standard deviations over the two weeks of judging,
+   * taking 100% yearly volatility for the memecoins and 45% for NVIDIA. Past them, `montar mesa --recotizar`.
+   *
+   * Free inventory (`libreUsd`): the most a leaked key can take. 1,000 USD each is 15 exchanges of the dearest
+   * bottle (66 USD) or 45 of the average one (22 USD), about 5% of what is reserved. `montar fondear` refills it.
+   */
+  fichas: [
+    { semilla: "elote-m4-usdc", nombre: "Test USDC, no value", simbolo: "tUSDC", imita: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", decimales: 6 },
+    {
+      semilla: "elote-m4-bonk", nombre: "Test BONK, no value", simbolo: "tBONK", imita: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", decimales: 5,
+      precio: { activo: "BONK", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 1_000n * USDC },
+    },
+    {
+      semilla: "elote-m4-wif", nombre: "Test WIF, no value", simbolo: "tWIF", imita: "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm", decimales: 6,
+      precio: { activo: "WIF", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 1_000n * USDC },
+    },
+    {
+      semilla: "elote-m4-nvda", nombre: "Test NVIDIA, no value", simbolo: "tNVDA", imita: "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh", decimales: 8, token2022: true,
+      precio: { activo: "NVDAx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 1_000n * USDC },
+    },
+  ] as Ficha[],
+};

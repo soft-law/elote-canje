@@ -5,7 +5,7 @@ import { fetchMesa, findMesaPda, leerActivos, type Activo, type EstadoActivo, ty
 import activosJson from "./precios/activos.json";
 import type { Red } from "./red.ts";
 
-/** MAQUINA, or the machine written by `montar abrir` in despliegues/<network>.json. */
+/** MAQUINA, or the machine written by `montar mesa` in despliegues/<network>.json. */
 export function maquina(red: Pick<Red, "nombre">, env = process.env): Address {
   if (env.MAQUINA) return address(env.MAQUINA);
   try {

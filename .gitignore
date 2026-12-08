@@ -8,3 +8,4 @@ dist/
 *-keypair.json
 keys/
 *.so
+despliegues/local.json
