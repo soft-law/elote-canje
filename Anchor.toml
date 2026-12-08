@@ -1,0 +1,15 @@
+[toolchain]
+package_manager = "npm"
+anchor_version = "1.2.1"
+solana_version = "4.1.2"
+
+[features]
+resolution = true
+skip-lint = false
+
+[programs.localnet]
+elote_canje = "EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm"
+
+[provider]
+cluster = "localnet"
+wallet = "~/.config/solana/id.json"
