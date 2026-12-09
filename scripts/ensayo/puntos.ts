@@ -8,6 +8,11 @@
  *   3. A player: faucet, a pack of 5, `vender` each prize, `acreditar`, the boost, a pack of 1 paid with points
  *      (`tirar_con_puntos` calling the gacha's `buy_pull`), its draw and claim, and the boosted credit.
  *   4. After each step: USDC reserved = what the unsettled vouchers are owed + the points' backing (by deltas).
+ *   5. The other old exits on the new binary, sent by the DEPLOYED client (`git archive d307d27`, its own
+ *      scripts/jugar.ts and generated instructions): `cobrar` of a tNVDA voucher (Token-2022, scaled UI amount),
+ *      `cambiar` of a product into tNVDA and into tBONK (classic SPL). After each: USDC reserved = owed + backing,
+ *      the token's own reserve moved by exactly the voucher (cobrar) or not at all (cambiar), and every vault covers
+ *      its reserve. Then the new client credits the two `cambiar` receipts.
  *
  * Faked, because a local network cannot do it: the oracle's answer (the pull's status, time and tiers are written
  * by cheatcode, the tiers chosen here), the rent sysvar copied from devnet, and the player's SOL (airdrop).
@@ -17,11 +22,12 @@
  */
 import { TOKEN_PROGRAM_ADDRESS, findAssociatedTokenPda } from "@solana-program/token";
 import { fetchEncodedAccount, generateKeyPairSigner, getAddressDecoder, type Address } from "@solana/kit";
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
+import { mkdirSync, mkdtempSync, readFileSync, rmSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  ELOTE_CANJE_PROGRAM_ADDRESS, decodeActivo, decodePuntos, decodePuntosMesa, findActivoPda, findMesaPda, findPuntosMesaPda, findPuntosPda,
+  ELOTE_CANJE_PROGRAM_ADDRESS, decodeActivo, decodeMesa, decodePuntos, decodePuntosMesa, findActivoPda, findMesaPda, findPuntosMesaPda, findPuntosPda,
 } from "../../client/src/index.ts";
 import { findJugador, findTiro, leerJugador, leerMachine, leerTiro } from "../gacha.ts";
 import { conectar, enSol, leerLlave } from "../red.ts";
@@ -36,7 +42,8 @@ const RENTA = "SysvarRent111111111111111111111111111111111";
 const MAQUINA4 = "HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf" as Address;
 const PROGRAMA = ELOTE_CANJE_PROGRAM_ADDRESS;
 // Machine #4's tiers: 0 BONK, 1 WIF, 2 blanco (15), 3 espadín (25), 4 NVIDIA, 5 extra añejo (75).
-const BLANCO = 2, ESPADIN = 3, ANEJO = 5;
+const BONK = 0, BLANCO = 2, ESPADIN = 3, NVIDIA = 4, ANEJO = 5;
+const DESPLEGADO = "d307d27"; // the source of the deployed program and of the client the web runs today
 
 async function rpc(url: string, method: string, params: unknown[] = []): Promise<any> {
   const r: any = await (await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ jsonrpc: "2.0", id: 1, method, params }) })).json();
@@ -53,9 +60,9 @@ const autoridadRuta = process.env.AUTORIDAD_KEYPAIR;
 if (!autoridadRuta) throw new Error("set AUTORIDAD_KEYPAIR to the machine's authority (also the program's upgrade authority)");
 const env: Record<string, string> = { ...(process.env as Record<string, string>), RED_LOCAL: "1", SOLANA_RPC_URL: URL_LOCAL, MAQUINA: MAQUINA4, MONTAJE: "" };
 
-async function correr(orden: string[], falla?: string): Promise<string> {
-  console.log(`\n$ ${orden.join(" ")}`);
-  const p = Bun.spawn(orden, { cwd: RAIZ, env, stdout: "pipe", stderr: "pipe" });
+async function correr(orden: string[], falla?: string, cwd = RAIZ): Promise<string> {
+  console.log(`\n$ ${cwd === RAIZ ? "" : `(in ${cwd}) `}${orden.join(" ")}`);
+  const p = Bun.spawn(orden, { cwd, env, stdout: "pipe", stderr: "pipe" });
   const [a, b, salida] = await Promise.all([new Response(p.stdout).text(), new Response(p.stderr).text(), p.exited]);
   const texto = (a + b).trimEnd();
   console.log(texto.replace(/^/gm, "  "));
@@ -222,6 +229,76 @@ async function ensayo() {
   const pm = decodePuntosMesa(await fetchEncodedAccount(red.rpc, puntosMesa) as any).data;
   console.log(`  desk: emitidos ${pm.emitidos}, gastados ${pm.gastados}, respaldo ${pm.respaldo}`);
   igual("backing = points held x 0.05", pm.respaldo, (pm.emitidos - pm.gastados) * 50_000n);
+
+  console.log(`\n== 5. cobrar and cambiar on the new binary, sent by the deployed client (${DESPLEGADO})`);
+  const viejo = join(hilo, DESPLEGADO);
+  mkdirSync(viejo);
+  execFileSync("sh", ["-c", `git -C '${RAIZ}' archive ${DESPLEGADO} | tar -x -C '${viejo}'`]);
+  symlinkSync(join(RAIZ, "node_modules"), join(viejo, "node_modules"));
+  symlinkSync(join(RAIZ, "client/node_modules"), join(viejo, "client/node_modules"));
+  for (const f of ["cobrar", "vender", "cambiar"]) {
+    const ruta = `client/src/generated/instructions/${f}.ts`;
+    igual(`${f}'s encoding is the deployed client's`, readFileSync(join(viejo, ruta), "utf8") === readFileSync(join(RAIZ, ruta), "utf8"), true);
+  }
+  const viejoJugar = (orden: string, falla?: string) => correr(["bun", "scripts/jugar.ts", ...orden.split(" ")], falla, viejo);
+  const mesaDatos = decodeMesa(await fetchEncodedAccount(red.rpc, mesa, { commitment: "confirmed" }) as any).data;
+  const tierToken = (t: number) => {
+    const k = mesaDatos.tiers[t]!.kind as any;
+    if (k.__kind !== "Fungible") throw new Error(`tier ${t} is not a token`);
+    return { mint: k.mint as Address, amount: k.amount as bigint };
+  };
+  const nvda = tierToken(NVIDIA), bonk = tierToken(BONK);
+  const ficha = async (mint: Address) => {
+    const cuenta = await fetchEncodedAccount(red.rpc, mint, { commitment: "confirmed" });
+    const [activo] = await findActivoPda({ mesa, mint });
+    const a = decodeActivo(await fetchEncodedAccount(red.rpc, activo, { commitment: "confirmed" }) as any).data;
+    const v = await fetchEncodedAccount(red.rpc, a.vault, { commitment: "confirmed" });
+    const [suya] = await findAssociatedTokenPda({ owner: ana.address, mint, tokenProgram: cuenta.exists ? cuenta.programAddress : TOKEN_PROGRAM_ADDRESS });
+    const s = await fetchEncodedAccount(red.rpc, suya, { commitment: "confirmed" });
+    return {
+      programa: cuenta.exists ? cuenta.programAddress : "none", reservado: a.reserved, boveda: v.exists ? Buffer.from(v.data).readBigUInt64LE(64) : 0n,
+      suyo: s.exists ? Buffer.from(s.data).readBigUInt64LE(64) : 0n,
+    };
+  };
+  const cubre = async (que: string, mint: Address) => {
+    const f = await ficha(mint);
+    igual(`${que}: the vault covers its reserve (${f.boveda} >= ${f.reservado})`, f.boveda >= f.reservado, true);
+    return f;
+  };
+  const n0 = await ficha(nvda.mint), b0 = await ficha(bonk.mint);
+  console.log(`  tNVDA ${nvda.mint}: owner program ${n0.programa}; tBONK ${bonk.mint}: owner program ${b0.programa}`);
+  igual("tNVDA is a Token-2022 mint", n0.programa, "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb");
+  igual("tBONK is a classic SPL Token mint", b0.programa, TOKEN_PROGRAM_ADDRESS);
+  await Promise.all([oraculo(ana.address, [NVIDIA, BLANCO, ESPADIN]), viejoJugar("tirar 3")]);
+  await viejoJugar("estado"); // the posted prices' age, before swapping
+
+  await viejoJugar("cobrar 1"); // the tNVDA voucher
+  const n1 = await cubre("after cobrar, tNVDA", nvda.mint);
+  igual("cobrar: tNVDA reserved fell by the voucher's amount", n0.reservado - n1.reservado, nvda.amount);
+  igual("cobrar: she received the voucher's raw amount of tNVDA", n1.suyo - n0.suyo, nvda.amount);
+  await invariante("after cobrar (USDC untouched)");
+
+  await viejoJugar("cambiar 1 NVDAx"); // the blanco, into Token-2022 with a multiplier
+  liberado += 12_750_000n; // its vender reserve: 15 x 85%
+  const n2 = await cubre("after cambiar into tNVDA", nvda.mint);
+  igual("cambiar into tNVDA: its reserve did not move", n2.reservado, n1.reservado);
+  igual("cambiar into tNVDA: paid out of free inventory", n1.boveda - n2.boveda, n2.suyo - n1.suyo);
+  console.log(`  received ${n2.suyo - n1.suyo} raw tNVDA for a 15 USDC blanco`);
+  await invariante("after cambiar into tNVDA (Token-2022)");
+
+  await viejoJugar("cambiar 1 BONK"); // the espadín, into classic SPL
+  liberado += 21_250_000n; // 25 x 85%
+  const b1 = await cubre("after cambiar into tBONK", bonk.mint);
+  igual("cambiar into tBONK: its reserve did not move", b1.reservado, b0.reservado);
+  igual("cambiar into tBONK: paid out of free inventory", b0.boveda - b1.boveda, b1.suyo - b0.suyo);
+  console.log(`  received ${b1.suyo - b0.suyo} raw tBONK for a 25 USDC espadín`);
+  await invariante("after cambiar into tBONK (classic SPL)");
+
+  await bun("scripts/jugar.ts acreditar"); // the new client credits both swaps
+  igual("points: 65 + 15 x 0.8 + 25 x 0.8", (await puntos())!.saldo, 65n + 12n + 20n);
+  await invariante("after crediting the two swaps");
+  await cubre("at the end, tNVDA", nvda.mint);
+  await cubre("at the end, tBONK", bonk.mint);
   console.log("\nPOINTS REHEARSAL PASSED");
 }
 
