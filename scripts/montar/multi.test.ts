@@ -1,0 +1,55 @@
+import { expect, test } from "bun:test";
+import { MAQUINA } from "./maquina4.ts";
+import { MULTI, MULTI_PRUEBA, MULTI_5, MULTI_50, PUNTOS_MULTI, retorno } from "./multi.ts";
+import { pendientes, reservaUsdc } from "./plan.ts";
+import { PRUEBA } from "./prueba.ts";
+
+const bytes = (s: string) => new TextEncoder().encode(s).length;
+const USDC = 1_000_000n;
+
+test("six value levels at 0.7x, 1x, 1.3x, 2x, 2.5x and 3x the ticket; odds 40 / 36 / 20 / 2.5 / 1 / 0.5 %", () => {
+  for (const m of [MULTI, MULTI_PRUEBA, MULTI_5, MULTI_50]) {
+    expect(m.premios.map((p) => (p.valor * 10n) / m.precioUsdc)).toEqual([7n, 10n, 13n, 20n, 25n, 30n]);
+    expect(m.premios.map((p) => p.piezas)).toEqual([80, 72, 40, 5, 2, 1]);
+    expect(m.premios.every((p) => !p.vale)).toBe(true); // every tier is a value voucher (Physical)
+    expect(pendientes(m)).toEqual([]);
+    for (const p of m.premios) expect(bytes(p.nombre)).toBeLessThanOrEqual(32);
+    expect(m.coleccion).not.toMatch(/\d|Galeón|máquina/i); // no machine numbers for players
+  }
+  expect(MULTI.premios.map((p) => p.valor)).toEqual([10_500_000n, 15n * USDC, 19_500_000n, 30n * USDC, 37_500_000n, 45n * USDC]);
+});
+
+test("expected return per 15 USDC ticket: face 0.99x, 0.9405x sold at 95%, 0.9603x exchanged at 97%", () => {
+  const r = retorno(MULTI);
+  expect(r.valorEsperado).toBe(14_850_000n);
+  expect(r.vendiendo).toBe(14_107_500n);
+  expect(r.cambiando).toBe(14_404_500n);
+  expect(r.margenVendiendo).toBe(892_500n); // 5.95% of the ticket
+  expect(r.margenCambiando).toBe(595_500n); // 3.97%
+});
+
+test("the approved rates for this desk only: sell 95%, exchange 97%, 30 days; machine #4 keeps 85 / 88", () => {
+  expect(MULTI.terminos).toEqual({ venderBps: 9_500, cambiarBps: 9_700, windowSecs: 30 * 86_400 });
+  expect(MAQUINA.terminos).toEqual({ venderBps: 8_500, cambiarBps: 8_800, windowSecs: 30 * 86_400 });
+});
+
+test("its own test USDC (the reserve must be minted before the faucet takes the mint); exchange tokens shared with machine #4", () => {
+  const usdc = (m: typeof MAQUINA) => m.fichas.find((f) => !f.precio)!.semilla;
+  expect(new Set([MULTI, MULTI_PRUEBA, MULTI_5, MULTI_50, MAQUINA, PRUEBA].map(usdc)).size).toBe(6);
+  expect(MULTI.fichas.filter((f) => f.precio)).toEqual(MAQUINA.fichas.filter((f) => f.precio));
+  expect(new Set([MULTI, MULTI_PRUEBA, MULTI_5, MULTI_50, MAQUINA, PRUEBA].map((m) => m.id)).size).toBe(6);
+});
+
+test("the reserve: 95% of every voucher, 2,000 pulls", () => {
+  expect(MULTI.premios.reduce((s, p) => s + p.piezas, 0) * MULTI.multiplicarPiezas).toBe(2_000);
+  expect(reservaUsdc(MULTI)).toBe(28_215_000_000n); // 2000 x 14.85 x 95%
+  expect(MULTI.usdcLibre).toBe(3_000n * USDC); // backs the points budget
+});
+
+test("points at a third of the spread at most: 166 bps sold (spread 500), 100 exchanged (spread 300); a pull is the ticket", () => {
+  const { config, usdcPorPunto } = PUNTOS_MULTI(MULTI);
+  expect(config.venderBps * 3).toBeLessThanOrEqual(10_000 - MULTI.terminos.venderBps);
+  expect(config.cambiarBps * 3).toBeLessThanOrEqual(10_000 - MULTI.terminos.cambiarBps);
+  expect([config.venderBps, config.cambiarBps]).toEqual([166, 100]);
+  for (const m of [MULTI, MULTI_5, MULTI_50]) expect(BigInt(PUNTOS_MULTI(m).config.puntosPorTiro) * usdcPorPunto).toBe(m.precioUsdc);
+});

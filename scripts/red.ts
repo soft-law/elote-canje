@@ -1,6 +1,7 @@
 /** Network, keys and sending, shared by every script. Devnet or a local network; anything else is refused. */
 import {
-  appendTransactionMessageInstructions, compileTransaction, createKeyPairSignerFromBytes, createSolanaRpc, createTransactionMessage,
+  appendTransactionMessageInstructions, compileTransaction, createDefaultRpcTransport, createKeyPairSignerFromBytes, createSolanaRpc,
+  createSolanaRpcFromTransport, createTransactionMessage, type RpcTransport,
   getBase64EncodedWireTransaction, getSignatureFromTransaction, pipe, setTransactionMessageConfig, setTransactionMessageFeePayerSigner,
   setTransactionMessageLifetimeUsingBlockhash, signTransactionMessageWithSigners,
   type Address, type Base64EncodedWireTransaction, type Instruction, type KeyPairSigner, type Signature,
@@ -26,9 +27,24 @@ export function clasificarRed(url: string, genesis: string, local: boolean): "de
 export type Rpc = ReturnType<typeof createSolanaRpc>;
 export type Red = { rpc: Rpc; url: string; nombre: "devnet" | "local" };
 
+/** Waits and repeats a request the RPC refused with 429: every request here is a read, a simulation or a resend of a signed transaction. */
+export function conReintentos(base: RpcTransport, esperar = (ms: number) => Bun.sleep(ms), intentos = 7): RpcTransport {
+  return (async (config: Parameters<RpcTransport>[0]) => {
+    for (let i = 1; ; i++) {
+      try {
+        return await base(config);
+      } catch (e) {
+        const codigo = (e as { context?: { statusCode?: number } })?.context?.statusCode;
+        if (i >= intentos || !(codigo === 429 || /\b429\b/.test(String((e as Error)?.message)))) throw e;
+        await esperar(Math.min(500 * 2 ** i, 15_000));
+      }
+    }
+  }) as RpcTransport;
+}
+
 export async function conectar(env = process.env): Promise<Red> {
   const url = env.SOLANA_RPC_URL || "https://api.devnet.solana.com";
-  const rpc = createSolanaRpc(url);
+  const rpc = createSolanaRpcFromTransport(conReintentos(createDefaultRpcTransport({ url }))) as Rpc;
   return { rpc, url, nombre: clasificarRed(url, await rpc.getGenesisHash().send(), env.RED_LOCAL === "1") };
 }
 

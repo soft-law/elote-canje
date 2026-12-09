@@ -26,6 +26,7 @@ import { conectar, enSol, enlace, enviar, leerLlave, reloj, simular, type Red } 
 import { despliegue } from "../mesa.ts";
 import { MAQUINA, type Ficha } from "./maquina4.ts";
 import { PRUEBA } from "./prueba.ts";
+import { MULTI, MULTI_5, MULTI_50, MULTI_PRUEBA, PUNTOS_MULTI } from "./multi.ts";
 import { cantidadDelVale, faltante, pendientes, reservaUsdc } from "./plan.ts";
 
 const AYUDA = `bun scripts/montar/montar.ts <step> [--dry-run]
@@ -45,10 +46,17 @@ const AYUDA = `bun scripts/montar/montar.ts <step> [--dry-run]
 Steps already done are skipped, so a step that failed halfway can be run again.
 env: AUTORIDAD_KEYPAIR (pays, and is the authority of everything), ALIMENTADOR (the feeder's address), VENDEDOR (gets the
      tickets' test USDC; default: the authority), SOLANA_RPC_URL (default: devnet), RED_LOCAL=1 for a local network,
-     MONTAJE=prueba for the trial machine of prueba.ts instead of machine #4`;
+     MONTAJE: empty for machine #4, prueba for its trial (prueba.ts), multi for the multiplier machine (multi.ts),
+     multi-prueba for its trial, multi-5 and multi-50 for the multiplier with those tickets`;
 
-if (process.env.MONTAJE && process.env.MONTAJE !== "prueba") throw new Error("MONTAJE is empty (machine #4) or prueba (the trial)");
-const M = process.env.MONTAJE ? PRUEBA : MAQUINA;
+const MONTAJES = { "": MAQUINA, prueba: PRUEBA, multi: MULTI, "multi-prueba": MULTI_PRUEBA, "multi-5": MULTI_5, "multi-50": MULTI_50 } as const;
+const montaje = (process.env.MONTAJE ?? "") as keyof typeof MONTAJES;
+if (!(montaje in MONTAJES)) throw new Error(`MONTAJE is one of: ${Object.keys(MONTAJES).map((k) => k || "(empty)").join(", ")}`);
+const M = MONTAJES[montaje];
+/** The multiplier desks earn points at a third of their spread; machine #4 and its trial at the approved numbers. */
+const PUNTOS = montaje.startsWith("multi") ? PUNTOS_MULTI(M) : { config: PUNTOS_APROBADOS, usdcPorPunto: USDC_POR_PUNTO };
+/** Registrations per transaction: each creates two accounts. Measured with --dry-run. */
+const REGISTROS_POR_TX = 4;
 
 type Paso = { titulo: string; detalle: string[]; ixs: Instruction[] };
 type Ctx = { red: Red; yo: KeyPairSigner; machine: Address; mesa: Address; recotizar: boolean };
@@ -207,15 +215,20 @@ async function pasosMesa(c: Ctx): Promise<Paso[]> {
 
   const armada = t.desk?.armed ?? false;
   const precios = await preciosVivos();
+  const registros: { detalle: string; ix: Instruction }[] = [];
   for (const x of t.fichas) {
     const vivo = precios.get(x.f.semilla);
     const expo = x.estado?.expo ?? (x.f.precio ? activosJson.find((a) => a.simbolo === x.f.precio!.activo)!.expo : -6);
     const limits = limites(x.f, vivo && aCadena(por(vivo, escala(x.datosMint)), expo));
-    if (!x.estado) ixs.push(await getRegistrarActivoInstructionAsync({ authority: yo, mesa, mint: x.mint, tokenProgram: programaDe(x.f), mirrors: address(x.f.imita), expo, limits }));
+    let ix: Instruction;
+    if (!x.estado) ix = await getRegistrarActivoInstructionAsync({ authority: yo, mesa, mint: x.mint, tokenProgram: programaDe(x.f), mirrors: address(x.f.imita), expo, limits });
     else if ((c.recotizar && vivo) || x.estado.limits.maxJumpBps !== limits.maxJumpBps || x.estado.limits.maxAgeSecs !== limits.maxAgeSecs)
-      ixs.push(getConfigurarActivoInstruction({ authority: yo, mesa, activo: x.activo, limits }));
+      ix = getConfigurarActivoInstruction({ authority: yo, mesa, activo: x.activo, limits });
     else continue;
-    detalle.push(`${x.f.simbolo}: ${vivo ? `price ${aDecimal(vivo)} USD, accepted from ${limits.minPrice} to ${limits.maxPrice} (expo ${expo})` : "no price"}${x.estado ? "; post a price again" : ""}`);
+    const linea = `${x.estado ? "CHANGE" : "register"} ${x.f.simbolo}: ${vivo ? `price ${aDecimal(vivo)} USD, accepted from ${limits.minPrice} to ${limits.maxPrice} (expo ${expo})` : "no price"}${x.estado ? "; drops its price: post one again" : ""}`;
+    // USDC goes with the desk: the tiers and `abrir` need it.
+    if (x.f === USDC) ixs.push(ix), detalle.push(linea);
+    else registros.push({ detalle: linea, ix });
   }
 
   M.premios.forEach((p, index) => {
@@ -233,7 +246,12 @@ async function pasosMesa(c: Ctx): Promise<Paso[]> {
     ixs.push(getSetTierInstruction({ authority: yo, mesa, index, kind }));
     detalle.push(`tier ${index} ${p.nombre}: ${x ? `${ver((kind as { amount: bigint }).amount, x.f)}, worth` : "worth"} ${ver(p.valor, USDC)}`);
   });
-  return ixs.length ? [{ titulo: "machine and desk", detalle, ixs }] : [];
+  const pasos: Paso[] = ixs.length ? [{ titulo: "machine and desk", detalle, ixs }] : [];
+  for (let i = 0; i < registros.length; i += REGISTROS_POR_TX) {
+    const parte = registros.slice(i, i + REGISTROS_POR_TX);
+    pasos.push({ titulo: `assets ${i + 1} to ${i + parte.length} of ${registros.length}`, detalle: parte.map((r) => r.detalle), ixs: parte.map((r) => r.ix) });
+  }
+  return pasos;
 }
 
 function limites(f: Ficha, precio?: bigint): LimitsArgs {
@@ -262,19 +280,14 @@ async function pasosFondear(c: Ctx): Promise<Paso[]> {
   const pasos: Paso[] = [];
   for (const { f, mint, activo, vault, estado, boveda, datosMint } of t.fichas) {
     const promesa = reserva(t, f, mint, estado!);
-    const libre = f.precio ? cantidadDelVale(f.precio.libreUsd, precios.get(f.semilla)!, f.decimales, escala(datosMint)) : 0n;
+    const libre = f.precio ? cantidadDelVale(f.precio.libreUsd, precios.get(f.semilla)!, f.decimales, escala(datosMint)) : M.usdcLibre;
     const amount = faltante({ reserva: promesa, libre, boveda });
     if (!amount) continue;
-    const tokenProgram = programaDe(f);
-    const [ata] = await findAssociatedTokenPda({ owner: yo.address, mint, tokenProgram });
+    // Minted straight into the vault: no token account of the authority, no rent. Free inventory is computed.
     pasos.push({
       titulo: `fund ${f.simbolo}`,
-      detalle: [`mint ${ver(amount, f)} and deposit it in vault ${vault}`, `promised to vouchers ${ver(promesa, f)}; free for cambiar ${ver(libre, f)}`],
-      ixs: [
-        getCreateAssociatedTokenIdempotentInstruction({ payer: yo, ata, owner: yo.address, mint, tokenProgram }),
-        getMintToCheckedInstruction({ mint, token: ata, mintAuthority: yo, amount, decimals: f.decimales }, { programAddress: tokenProgram }),
-        getFondearInstruction({ funder: yo, activo, mint, source: ata, vault, tokenProgram, amount }),
-      ],
+      detalle: [`mint ${ver(amount, f)} into vault ${vault} (${activo})`, `promised to vouchers ${ver(promesa, f)}; free ${f === USDC ? "for points" : "for cambiar"} ${ver(libre, f)}`],
+      ixs: [getMintToCheckedInstruction({ mint, token: vault, mintAuthority: yo, amount, decimals: f.decimales }, { programAddress: programaDe(f) })],
     });
   }
   const { value: tiene } = await red.rpc.getBalance(t.desk.feeder).send();
@@ -363,19 +376,19 @@ async function pasosPuntos(c: Ctx): Promise<Paso[]> {
   const pasos: Paso[] = [];
   const [puntosMesa] = await findPuntosMesaPda({ mesa });
   const [cuenta, origen] = await fetchEncodedAccounts(red.rpc, [puntosMesa, (await findAssociatedTokenPda({ owner: yo.address, mint: usdc.mint, tokenProgram: TOKEN_PROGRAM_ADDRESS }))[0]]);
-  const config = PUNTOS_APROBADOS;
+  const { config, usdcPorPunto } = PUNTOS;
   const pm = cuenta!.exists ? decodePuntosMesa(cuenta!).data : null;
   if (!pm) {
     pasos.push({
       titulo: "open points",
       detalle: [
         `points ${puntosMesa} of desk ${mesa}`,
-        `1 point = ${ver(USDC_POR_PUNTO, USDC)} of backing, fixed for good`,
-        `earn ${config.venderBps} bps of the prize's value with vender (1 point per USDC), ${config.cambiarBps} with cambiar (0.8)`,
+        `1 point = ${ver(usdcPorPunto, USDC)} of backing, fixed for good`,
+        `earn ${config.venderBps} bps of the prize's value with vender, ${config.cambiarBps} with cambiar`,
         `a pull ${config.puntosPorTiro} points, the boost ${config.costoBoost}, budget ${ver(BigInt(config.topeRespaldo), USDC)}`,
         "only swaps settled from now on earn",
       ],
-      ixs: [await initPuntos(yo, machine, config)],
+      ixs: [await initPuntos(yo, machine, config, usdcPorPunto)],
     });
   }
   const libre = usdc.boveda - usdc.estado!.reserved;
@@ -388,7 +401,7 @@ async function pasosPuntos(c: Ctx): Promise<Paso[]> {
       titulo: "back points with test USDC",
       detalle: [
         `free test USDC in vault ${usdc.vault}: ${ver(libre, USDC)}; target ${ver(objetivo, USDC)}`,
-        `deposit ${ver(monto, USDC)} of the authority's ${ver(tiene, USDC)}: room for ${(libre + monto) / USDC_POR_PUNTO} more points`,
+        `deposit ${ver(monto, USDC)} of the authority's ${ver(tiene, USDC)}: room for ${(libre + monto) / usdcPorPunto} more points`,
         ...(monto < falta ? [`${ver(falta - monto, USDC)} short of the target: the faucet holds the mint, so only tickets refill the authority`] : []),
       ],
       ixs: [getFondearInstruction({ funder: yo, activo: usdc.activo, mint: usdc.mint, source: address(origen!.address), vault: usdc.vault, tokenProgram: TOKEN_PROGRAM_ADDRESS, amount: monto })],

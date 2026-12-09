@@ -5,9 +5,9 @@ import { ACTIVO_DISCRIMINATOR, ELOTE_CANJE_PROGRAM_ADDRESS, fetchMesa, findMesaP
 import activosJson from "./precios/activos.json";
 import type { Red } from "./red.ts";
 
-/** Where a network's addresses are kept. MONTAJE=prueba: those of the trial machine. */
+/** Where a network's addresses are kept. MONTAJE=prueba: those of the trial machine; multi: the multiplier's, and so on. */
 export const despliegue = (red: Pick<Red, "nombre">, env: Record<string, string | undefined> = process.env) =>
-  new URL(`../despliegues/${red.nombre}${env.MONTAJE === "prueba" ? "-prueba" : ""}.json`, import.meta.url);
+  new URL(`../despliegues/${red.nombre}${env.MONTAJE ? `-${env.MONTAJE}` : ""}.json`, import.meta.url);
 
 /** MAQUINA, or the machine written by `montar mesa` in despliegues/<network>.json. */
 export function maquina(red: Pick<Red, "nombre">, env: Record<string, string | undefined> = process.env): Address {

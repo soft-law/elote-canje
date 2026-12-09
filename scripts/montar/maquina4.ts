@@ -70,6 +70,8 @@ export const MAQUINA = {
 
   terminos: { venderBps: 8_500, cambiarBps: 8_800, windowSecs: 30 * 86_400 },
   edadMaxPrecioSecs: 3_600,
+  /** Test USDC to mint into the vault beyond the reserve, for points. 0: machine #4 backs points from the authority's balance. */
+  usdcLibre: 0n as bigint,
   /** Enough for about 10,000 price posts: six tokens every 10 minutes for about 11 days. */
   solAlimentador: 50_000_000n,
 

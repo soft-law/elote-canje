@@ -26,3 +26,19 @@ test("a refusal shows the program's own message, or the raw error", () => {
   expect(motivo({ InstructionError: [0, { Custom: 1n }] }, ["Allocate: account Address already in use"])).toContain("already in use");
   expect(motivo("AccountNotFound", [])).toContain("AccountNotFound");
 });
+
+import { conReintentos } from "./red.ts";
+test("a 429 from the RPC is waited out and repeated; other errors are not", async () => {
+  let n = 0;
+  const esperas: number[] = [];
+  const base = (async () => {
+    if (++n < 3) throw Object.assign(new Error("HTTP error (429): Too Many Requests"), { context: { statusCode: 429 } });
+    return { ok: n };
+  }) as never;
+  expect((await conReintentos(base, async (ms) => void esperas.push(ms))({} as never)) as unknown).toEqual({ ok: 3 });
+  expect(esperas).toEqual([1000, 2000]);
+  let m = 0;
+  const otro = (async () => { m++; throw new Error("HTTP error (500)"); }) as never;
+  await expect(conReintentos(otro, async () => {})({} as never)).rejects.toThrow("500");
+  expect(m).toBe(1);
+});
