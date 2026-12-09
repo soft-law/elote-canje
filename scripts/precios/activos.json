@@ -8,7 +8,9 @@
   { "simbolo": "PNUT", "id": "peanut-the-squirrel", "tipo": "memecoin", "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump", "decimales": 6, "expo": -15, "alimentar": false },
   { "simbolo": "POPCAT", "id": "popcat", "tipo": "memecoin", "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr", "decimales": 9, "expo": -15, "alimentar": false },
   { "simbolo": "NVDAx", "id": "nvidia-xstock", "rwaId": "nvidia", "tipo": "accion", "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh", "decimales": 8, "expo": -12, "alimentar": true },
-  { "simbolo": "TSLAx", "id": "tesla-xstock", "rwaId": "tesla", "tipo": "accion", "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB", "decimales": 8, "expo": -12, "alimentar": false },
+  { "simbolo": "TSLAx", "id": "tesla-xstock", "rwaId": "tesla", "tipo": "accion", "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB", "decimales": 8, "expo": -12, "alimentar": true },
+  { "simbolo": "SPYx", "id": "sp500-xstock", "tipo": "accion", "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W", "decimales": 8, "expo": -12, "alimentar": true },
   { "simbolo": "AAPLx", "id": "apple-xstock", "rwaId": "apple", "tipo": "accion", "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp", "decimales": 8, "expo": -12, "alimentar": false },
-  { "simbolo": "GOOGLx", "id": "alphabet-xstock", "rwaId": "alphabet-class-a", "tipo": "accion", "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN", "decimales": 8, "expo": -12, "alimentar": false }
+  { "simbolo": "GOOGLx", "id": "alphabet-xstock", "rwaId": "alphabet-class-a", "tipo": "accion", "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN", "decimales": 8, "expo": -12, "alimentar": false },
+  { "simbolo": "XAUt0", "id": "tether-gold-tokens", "tipo": "materia", "mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P", "decimales": 6, "expo": -12, "alimentar": true }
 ]

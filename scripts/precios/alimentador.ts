@@ -10,7 +10,7 @@ import { leerFichas, maquina, type Ficha } from "../mesa.ts";
 import { conectar, enSol, enlace, enviar, leerLlave, reloj, simular } from "../red.ts";
 
 export type Activo = {
-  simbolo: string; id: string; tipo: "memecoin" | "accion"; mint: string; decimales: number; alimentar: boolean; rwaId?: string;
+  simbolo: string; id: string; tipo: "memecoin" | "accion" | "materia"; mint: string; decimales: number; alimentar: boolean; rwaId?: string;
   /** What `montar` registers the asset with. Once registered, the account's own value is used. */
   expo: number;
 };
@@ -45,7 +45,7 @@ export const SALIDA = { bien: 0, parcial: 1, nada: 2, config: 3, lectura: 4, pub
 export const EDAD_MAX_S = 600;
 const FUTURO_MAX_S = 60; // same as the program
 /** What `montar` registers as `max_jump_bps`. */
-export const SALTO_MAX_BPS = { memecoin: 3_000n, accion: 1_500n } as const;
+export const SALTO_MAX_BPS = { memecoin: 3_000n, accion: 1_500n, materia: 1_500n } as const;
 
 /**
  * Returns the reason to refuse, or null. With `mesa` these are the program's own checks: bounds, age, and the

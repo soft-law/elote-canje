@@ -1,7 +1,7 @@
 /** Reads a desk from the chain: the machine's address is all a script needs to know. */
-import { address, fetchEncodedAccounts, type Address } from "@solana/kit";
+import { address, fetchEncodedAccounts, getBase58Decoder, type Address } from "@solana/kit";
 import { readFileSync } from "node:fs";
-import { fetchMesa, findMesaPda, leerActivos, type Activo, type EstadoActivo, type Mesa } from "../client/src/index.ts";
+import { ACTIVO_DISCRIMINATOR, ELOTE_CANJE_PROGRAM_ADDRESS, fetchMesa, findMesaPda, leerActivos, type Activo, type EstadoActivo, type Mesa } from "../client/src/index.ts";
 import activosJson from "./precios/activos.json";
 import type { Red } from "./red.ts";
 
@@ -21,11 +21,37 @@ export function maquina(red: Pick<Red, "nombre">, env: Record<string, string | u
 
 export type Ficha = EstadoActivo & { simbolo: string; mint: Address; tokenProgram: Address };
 
-/** The tokens promised by the desk's tiers, each with its account. */
+/**
+ * The tokens `cambiar` can pay with: those the tiers promise, in tier order (scripts count on it), then the
+ * ones registered only for exchange, by address. USDC is not one.
+ */
+export function mintsDeLaMesa(deLosNiveles: Address[], registrados: Address[], usdc: Address): Address[] {
+  const primero = [...new Set(deLosNiveles)];
+  const resto = [...new Set(registrados)].filter((m) => m !== usdc && !primero.includes(m)).sort();
+  return [...primero, ...resto];
+}
+
+/** Every mint registered at the desk: its `Activo` accounts, found by discriminator and desk. */
+async function registrados(red: Red, mesa: Address): Promise<Address[]> {
+  const b58 = getBase58Decoder();
+  const cuentas = await red.rpc
+    .getProgramAccounts(ELOTE_CANJE_PROGRAM_ADDRESS, {
+      encoding: "base64", commitment: "confirmed", dataSlice: { offset: 40, length: 32 },
+      filters: [
+        { memcmp: { offset: 0n, bytes: b58.decode(ACTIVO_DISCRIMINATOR) as never, encoding: "base58" } },
+        { memcmp: { offset: 8n, bytes: mesa as never, encoding: "base58" } },
+      ],
+    })
+    .send();
+  return cuentas.map((c) => b58.decode(Buffer.from(c.account.data[0], "base64")) as Address);
+}
+
+/** The tokens of the desk (see `mintsDeLaMesa`), each with its account. */
 export async function leerFichas(red: Red, machine: Address, now: bigint): Promise<{ mesa: Mesa; fichas: Ficha[] }> {
   const [pda] = await findMesaPda({ machine });
   const mesa = (await fetchMesa(red.rpc, pda)).data;
-  const mints = [...new Set(mesa.tiers.flatMap((t) => (t.kind.__kind === "Fungible" ? [t.kind.mint] : [])))];
+  const deLosNiveles = mesa.tiers.flatMap((t) => (t.kind.__kind === "Fungible" ? [t.kind.mint] : []));
+  const mints = mintsDeLaMesa(deLosNiveles, await registrados(red, pda), mesa.usdcMint);
   const [estados, cuentas] = await Promise.all([leerActivos(red.rpc, machine, mints, now), fetchEncodedAccounts(red.rpc, mints)]);
   const fichas = estados.map((e, i) => {
     const c = cuentas[i]!;

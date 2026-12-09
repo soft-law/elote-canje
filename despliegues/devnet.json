@@ -21,6 +21,18 @@
     "tNVDA": {
       "mint": "5BzC2ygsHMbhv32bcju1Hm3U8TGGC5Y2CRz1hxoz1TE5",
       "mirrors": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+    },
+    "tXAUT": {
+      "mint": "6n2PhVWRqiscKgEnzfgwqxLfECLVXfNYDhxbo6SnDev3",
+      "mirrors": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P"
+    },
+    "tSPY": {
+      "mint": "CJytXVa43VPp1Smk5966xhPMgdbW2yuxYZfx4rvitwAK",
+      "mirrors": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"
+    },
+    "tTSLA": {
+      "mint": "B1npuRMyNmtyUF4dAWZ8hLeAVJ7WnoYpvUzUUdZpz8QS",
+      "mirrors": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
     }
   }
 }

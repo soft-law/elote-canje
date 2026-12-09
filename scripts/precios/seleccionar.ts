@@ -13,6 +13,8 @@ import { leerMints } from "./solana.ts";
 export const UMBRALES = {
   memecoin: { liquidez: 1_000_000, volumen24h: 3_000_000, dias: 180, top10: 60 },
   accion: { liquidez: 500_000, volumen24h: 1_000_000, dias: 180, top10: null },
+  /** A commodity token (gold): screened like a stock. */
+  materia: { liquidez: 500_000, volumen24h: 1_000_000, dias: 180, top10: null },
 } as const;
 const PESOS = { liquidez: 30, volumen: 25, edad: 15, duenos: 20, autoridad: 10 };
 

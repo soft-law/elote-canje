@@ -36,7 +36,7 @@ export const MAQUINA = {
 
   terminos: { venderBps: 8_500, cambiarBps: 8_800, windowSecs: 30 * 86_400 },
   edadMaxPrecioSecs: 3_600,
-  /** Enough for about 10,000 price posts: three tokens every 10 minutes for 23 days. */
+  /** Enough for about 10,000 price posts: six tokens every 10 minutes for about 11 days. */
   solAlimentador: 50_000_000n,
 
   /**
@@ -64,6 +64,20 @@ export const MAQUINA = {
     {
       semilla: "elote-m4-nvda", nombre: "Test NVIDIA, no value", simbolo: "tNVDA", imita: "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh", decimales: 8, token2022: true,
       precio: { activo: "NVDAx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
+    },
+    // For `cambiar` only: no tier pays them. Registered on the armed desk (registrar_activo does not need a draft),
+    // so the machine's prizes, odds and reserve do not change. Bounds as for NVIDIA; gold and the index move less.
+    {
+      semilla: "elote-m4-xaut", nombre: "Test Gold, no value", simbolo: "tXAUT", imita: "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P", decimales: 6,
+      precio: { activo: "XAUt0", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
+    },
+    {
+      semilla: "elote-m4-spy", nombre: "Test S&P 500, no value", simbolo: "tSPY", imita: "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W", decimales: 8, token2022: true,
+      precio: { activo: "SPYx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
+    },
+    {
+      semilla: "elote-m4-tsla", nombre: "Test Tesla, no value", simbolo: "tTSLA", imita: "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB", decimales: 8, token2022: true,
+      precio: { activo: "TSLAx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
     },
   ] as Ficha[],
 };

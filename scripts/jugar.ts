@@ -18,7 +18,8 @@ const AYUDA = `bun scripts/jugar.ts <command>
   cobrar <n>            token voucher n for its tokens
                         (never use the gacha's own "redeem" on a token voucher: it burns it and pays nothing)
   vender <n>            product voucher n for test USDC
-  cambiar <n> <token>   product voucher n for BONK, WIF or NVDAx (the test ones) at the posted price
+  cambiar <n> <token>   product voucher n for BONK, WIF, NVDAx, XAUt0 (gold), SPYx (S&P 500)
+                        or TSLAx (the test ones) at the posted price
 env: JUGADOR_KEYPAIR (default keys/jugador.json), MAQUINA (default despliegues/devnet.json), SOLANA_RPC_URL, RED_LOCAL`;
 
 const RUTA = process.env.JUGADOR_KEYPAIR || new URL("../keys/jugador.json", import.meta.url).pathname;

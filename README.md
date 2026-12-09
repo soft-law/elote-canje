@@ -10,7 +10,9 @@ The exchange desk of a gacha machine, on Solana. A prize is a voucher: a Metaple
 
 Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` on a BONK, WIF or NVIDIA voucher: it burns the voucher and pays nothing.** Those are for `cobrar`.
 
-**The program is not audited.** It runs on devnet: program [`EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm`](https://explorer.solana.com/address/EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm?cluster=devnet), machine #4 [`HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf`](https://explorer.solana.com/address/HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf?cluster=devnet); every address is in `despliegues/devnet.json`. Devnet only, with test tokens we mint ourselves: tUSDC, tBONK, tWIF and tNVDA have no value, and are not issued or backed by Circle, Bonk, dogwifhat, NVIDIA or xStocks. Only their prices are real. No bottles are shipped. MIT.
+`cambiar` pays with any token registered at the desk, not only those a tier promises. Machine #4 also pays test versions of tokenized gold (XAUt0), the S&P 500 (SPYx) and Tesla (TSLAx). They were registered after arming, since `registrar_activo` does not need a draft, so the prizes, odds and reserve did not change. Scripts find them by the desk's `Activo` accounts.
+
+**The program is not audited.** It runs on devnet: program [`EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm`](https://explorer.solana.com/address/EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm?cluster=devnet), machine #4 [`HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf`](https://explorer.solana.com/address/HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf?cluster=devnet); every address is in `despliegues/devnet.json`. Devnet only, with test tokens we mint ourselves: tUSDC, tBONK, tWIF, tNVDA, tXAUT, tSPY and tTSLA have no value, and are not issued or backed by Circle, Bonk, dogwifhat, NVIDIA, Tether, Tesla or xStocks. Only their prices are real. No bottles are shipped. MIT.
 
 ## Play it
 
@@ -25,7 +27,7 @@ bun scripts/jugar.ts tirar 5            # 5 pulls for 75 test USDC: pay, draw, c
 bun scripts/jugar.ts estado             # balances, posted prices, your vouchers numbered
 bun scripts/jugar.ts cobrar 1           # a token voucher for its tokens
 bun scripts/jugar.ts vender 1           # a product voucher for test USDC
-bun scripts/jugar.ts cambiar 1 NVDAx    # a product voucher for BONK, WIF or NVDAx (test) at the posted price
+bun scripts/jugar.ts cambiar 1 NVDAx    # a product voucher for BONK, WIF, NVDAx, XAUt0, SPYx or TSLAx (test) at the posted price
 ```
 
 Each command prints its signature and your new balances. Vouchers renumber as you use them, so check `estado`. 28 of every 99 prizes are products; if you got none, pull again. If `tirar` stops halfway, run it again: it continues the same pack.
@@ -139,7 +141,7 @@ Mints with transfer fees, an active transfer hook, interest, a close authority o
 Every number is in [scripts/montar/maquina4.ts](scripts/montar/maquina4.ts), with the reasons for the price bounds. Copy [.env.example](.env.example) to `.env` and fill in the keys. Each step takes `--dry-run`, which simulates and prints network, payer, accounts, amounts and cost. Steps already done are skipped.
 
 ```sh
-bun scripts/montar/montar.ts mints      # four test tokens
+bun scripts/montar/montar.ts mints      # the test tokens
 bun scripts/montar/montar.ts mesa       # machine (draft), desk, assets, tiers
 bun scripts/montar/montar.ts fondear    # what the vouchers promise, free inventory, SOL for the feeder
 bun scripts/precios/alimentador.ts --once

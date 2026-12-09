@@ -9,7 +9,7 @@ import {
   getPostInitializeInstructionsForMintExtensions, getPreInitializeInstructionsForMintExtensions,
 } from "@solana-program/token-2022";
 import {
-  AccountRole, address, addEncoderSizePrefix, createAddressWithSeed, fetchEncodedAccount, getAddressEncoder, getProgramDerivedAddress, getU32Encoder, getUtf8Encoder,
+  AccountRole, address, addEncoderSizePrefix, createAddressWithSeed, fetchEncodedAccount, fetchEncodedAccounts, getAddressEncoder, getProgramDerivedAddress, getU32Encoder, getUtf8Encoder,
   some, type Address, type Instruction, type KeyPairSigner,
 } from "@solana/kit";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -29,7 +29,7 @@ import { PRUEBA } from "./prueba.ts";
 import { cantidadDelVale, faltante, pendientes, reservaUsdc } from "./plan.ts";
 
 const AYUDA = `bun scripts/montar/montar.ts <step> [--dry-run]
-  mints     creates the four test tokens
+  mints     creates the test tokens
   mesa      creates the machine (draft), the desk, its assets and tiers; run again to apply changes of maquina4.ts
             --recotizar  voucher amounts and price bounds from today's CoinGecko price
   fondear   mints and deposits what the vouchers promise plus the free inventory; gives the feeder SOL for fees
@@ -117,19 +117,23 @@ async function pasosMints({ red, yo }: Ctx): Promise<Paso[]> {
 // ---------- 2. machine and desk ----------
 
 async function leerTodo({ red, yo, machine, mesa }: Ctx) {
-  const [cm, cd] = await Promise.all([fetchEncodedAccount(red.rpc, machine), fetchEncodedAccount(red.rpc, mesa)]);
-  const fichas = await Promise.all(M.fichas.map(async (f) => {
+  const dirs = await Promise.all(M.fichas.map(async (f) => {
     const mint = await mintDe(yo.address, f);
     const [activo] = await findActivoPda({ mesa, mint });
     const [vault] = await findVaultPda({ activo });
-    const [m, a, v] = await Promise.all([mint, activo, vault].map((x) => fetchEncodedAccount(red.rpc, x)));
+    return { f, mint, activo, vault };
+  }));
+  // One request: the public RPC answers many parallel reads with 429.
+  const [cm, cd, ...resto] = await fetchEncodedAccounts(red.rpc, [machine, mesa, ...dirs.flatMap((d) => [d.mint, d.activo, d.vault])]);
+  const fichas = dirs.map(({ f, mint, activo, vault }, i) => {
+    const [m, a, v] = resto.slice(i * 3, i * 3 + 3);
     if (!m!.exists) throw new Error(`${f.simbolo} does not exist: run "mints" first`);
     return {
       f, mint, activo, vault, datosMint: m!.data as Uint8Array, estado: a!.exists ? decodeActivo(a!).data : null,
       boveda: v!.exists ? Buffer.from(v!.data as Uint8Array).readBigUInt64LE(64) : 0n,
     };
-  }));
-  return { maquina: cm.exists ? leerMachine(cm.data) : null, desk: cd.exists ? decodeMesa(cd).data : null, fichas };
+  });
+  return { maquina: cm!.exists ? leerMachine(cm!.data) : null, desk: cd!.exists ? decodeMesa(cd!).data : null, fichas };
 }
 type Todo = Awaited<ReturnType<typeof leerTodo>>;
 

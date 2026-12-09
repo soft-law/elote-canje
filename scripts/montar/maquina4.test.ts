@@ -29,7 +29,7 @@ test("every token says it is a test, and matches activos.json", () => {
     if (!f.precio) continue;
     const a = activos.find((x) => x.simbolo === f.precio!.activo)!;
     expect({ mint: a.mint, decimales: a.decimales }).toEqual({ mint: f.imita, decimales: f.decimales });
-    expect(BigInt(f.precio.maxJumpBps)).toBe(SALTO_MAX_BPS[a.tipo as "memecoin" | "accion"]);
+    expect(BigInt(f.precio.maxJumpBps)).toBe(SALTO_MAX_BPS[a.tipo as keyof typeof SALTO_MAX_BPS]);
   }
   for (const p of MAQUINA.premios) if (p.vale) expect(MAQUINA.fichas.some((f) => f.semilla.endsWith(`-${p.vale}`))).toBe(true);
 });
@@ -57,4 +57,19 @@ test("placeholder art is found anywhere", () => {
   expect(pendientes(listo)).toEqual([]);
   expect(pendientes({ ...listo, coleccionUri: URI_PENDIENTE })).toEqual(["collection"]);
   expect(pendientes({ ...listo, premios: [{ ...listo.premios[0]!, uri: URI_PENDIENTE }] })).toEqual([listo.premios[0]!.nombre]);
+});
+
+test("gold, the S&P 500 and Tesla are for exchange only: mirrored like the real tokens, never a prize", () => {
+  const solo = MAQUINA.fichas.filter((f) => ["XAUt0", "SPYx", "TSLAx"].includes(f.precio?.activo ?? ""));
+  expect(solo.map((f) => [f.simbolo, f.imita, f.decimales, !!f.token2022])).toEqual([
+    ["tXAUT", "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P", 6, false], // Tether Gold on Solana: classic SPL Token
+    ["tSPY", "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W", 8, true], // xStocks: Token-2022
+    ["tTSLA", "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB", 8, true],
+  ]);
+  for (const f of solo) {
+    expect(MAQUINA.premios.some((p) => p.vale && f.semilla.endsWith(`-${p.vale}`))).toBe(false);
+    expect(f.precio!.libreUsd).toBe(100_000n * 1_000_000n);
+    expect(new TextEncoder().encode(f.semilla).length).toBeLessThanOrEqual(32);
+    expect(activos.find((a) => a.simbolo === f.precio!.activo)!.alimentar).toBe(true);
+  }
 });
