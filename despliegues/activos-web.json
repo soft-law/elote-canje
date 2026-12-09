@@ -17,8 +17,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
       "testMint": {
         "devnet": "XdouT3t2ebzkFntM2jALo8FRJcjs9BnJrfQLnYBT9GY",
+        "devnet-multi-50": "XdouT3t2ebzkFntM2jALo8FRJcjs9BnJrfQLnYBT9GY",
         "devnet-prueba": "3ZGn5y4KTUCHaQ8q7ccb9u28u3tjcpMcMaR8ScUjhN7d",
-        "devnet-multi": "XdouT3t2ebzkFntM2jALo8FRJcjs9BnJrfQLnYBT9GY"
+        "devnet-multi": "XdouT3t2ebzkFntM2jALo8FRJcjs9BnJrfQLnYBT9GY",
+        "devnet-multi-5": "XdouT3t2ebzkFntM2jALo8FRJcjs9BnJrfQLnYBT9GY"
       }
     },
     {
@@ -36,8 +38,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428",
       "testMint": {
         "devnet": "4qbyK1P1jsBUWAX9UR43ASNT2tGgaPFa4mzz4mArxrpu",
+        "devnet-multi-50": "4qbyK1P1jsBUWAX9UR43ASNT2tGgaPFa4mzz4mArxrpu",
         "devnet-prueba": "DTXxN6bduEr1jgtK1sBdN2uaggB9owyr9oRxnpdebtNY",
-        "devnet-multi": "4qbyK1P1jsBUWAX9UR43ASNT2tGgaPFa4mzz4mArxrpu"
+        "devnet-multi": "4qbyK1P1jsBUWAX9UR43ASNT2tGgaPFa4mzz4mArxrpu",
+        "devnet-multi-5": "4qbyK1P1jsBUWAX9UR43ASNT2tGgaPFa4mzz4mArxrpu"
       }
     },
     {
@@ -55,8 +59,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/55633/large/Ticker_NVDA__Company_Name_NVIDIA_Corp__size_200x200_2x.png?1746862704",
       "testMint": {
         "devnet": "5BzC2ygsHMbhv32bcju1Hm3U8TGGC5Y2CRz1hxoz1TE5",
+        "devnet-multi-50": "5BzC2ygsHMbhv32bcju1Hm3U8TGGC5Y2CRz1hxoz1TE5",
         "devnet-prueba": "5U2o6NVdLHKnt1tVasHA54UUrS6fFYdAvYbLcMSjR82",
-        "devnet-multi": "5BzC2ygsHMbhv32bcju1Hm3U8TGGC5Y2CRz1hxoz1TE5"
+        "devnet-multi": "5BzC2ygsHMbhv32bcju1Hm3U8TGGC5Y2CRz1hxoz1TE5",
+        "devnet-multi-5": "5BzC2ygsHMbhv32bcju1Hm3U8TGGC5Y2CRz1hxoz1TE5"
       }
     },
     {
@@ -74,8 +80,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/55638/large/Ticker_TSLA__Company_Name_Tesla_Inc.__size_200x200_2x.png?1746863299",
       "testMint": {
         "devnet": "B1npuRMyNmtyUF4dAWZ8hLeAVJ7WnoYpvUzUUdZpz8QS",
+        "devnet-multi-50": "B1npuRMyNmtyUF4dAWZ8hLeAVJ7WnoYpvUzUUdZpz8QS",
         "devnet-prueba": "GDUXFarWbFM4yeg3vMbVzq3xAosLgqcsZ74Aagapx37f",
-        "devnet-multi": "B1npuRMyNmtyUF4dAWZ8hLeAVJ7WnoYpvUzUUdZpz8QS"
+        "devnet-multi": "B1npuRMyNmtyUF4dAWZ8hLeAVJ7WnoYpvUzUUdZpz8QS",
+        "devnet-multi-5": "B1npuRMyNmtyUF4dAWZ8hLeAVJ7WnoYpvUzUUdZpz8QS"
       }
     },
     {
@@ -93,8 +101,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/66695/large/Ticker_SPX__Company_Name_SP500__size_200x200_2x.png?1750266819",
       "testMint": {
         "devnet": "CJytXVa43VPp1Smk5966xhPMgdbW2yuxYZfx4rvitwAK",
+        "devnet-multi-50": "CJytXVa43VPp1Smk5966xhPMgdbW2yuxYZfx4rvitwAK",
         "devnet-prueba": "7bYKneLvnLsw81K5S54K2BfDr7mHe9PF73dKAS6HeBdS",
-        "devnet-multi": "CJytXVa43VPp1Smk5966xhPMgdbW2yuxYZfx4rvitwAK"
+        "devnet-multi": "CJytXVa43VPp1Smk5966xhPMgdbW2yuxYZfx4rvitwAK",
+        "devnet-multi-5": "CJytXVa43VPp1Smk5966xhPMgdbW2yuxYZfx4rvitwAK"
       }
     },
     {
@@ -112,8 +122,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/66560/large/XAUt0_Token_Icon_Gold.png?1749747942",
       "testMint": {
         "devnet": "6n2PhVWRqiscKgEnzfgwqxLfECLVXfNYDhxbo6SnDev3",
+        "devnet-multi-50": "6n2PhVWRqiscKgEnzfgwqxLfECLVXfNYDhxbo6SnDev3",
         "devnet-prueba": "HivcxNYEeZKQwv6Za5aH1rXNPc1URRCLBXm4k5mbir1y",
-        "devnet-multi": "6n2PhVWRqiscKgEnzfgwqxLfECLVXfNYDhxbo6SnDev3"
+        "devnet-multi": "6n2PhVWRqiscKgEnzfgwqxLfECLVXfNYDhxbo6SnDev3",
+        "devnet-multi-5": "6n2PhVWRqiscKgEnzfgwqxLfECLVXfNYDhxbo6SnDev3"
       }
     },
     {
@@ -131,8 +143,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/52622/large/PUDGY_PENGUINS_PENGU_PFP.png?1733809110",
       "testMint": {
         "devnet": "Gi1JhkjPQqdTY6h56aC5W2dRwCE1kUtW19GLsF4SJFHG",
+        "devnet-multi-50": "Gi1JhkjPQqdTY6h56aC5W2dRwCE1kUtW19GLsF4SJFHG",
         "devnet-prueba": "Gi1JhkjPQqdTY6h56aC5W2dRwCE1kUtW19GLsF4SJFHG",
-        "devnet-multi": "Gi1JhkjPQqdTY6h56aC5W2dRwCE1kUtW19GLsF4SJFHG"
+        "devnet-multi": "Gi1JhkjPQqdTY6h56aC5W2dRwCE1kUtW19GLsF4SJFHG",
+        "devnet-multi-5": "Gi1JhkjPQqdTY6h56aC5W2dRwCE1kUtW19GLsF4SJFHG"
       }
     },
     {
@@ -150,8 +164,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/55684/large/coingeckoupdate.png?1755203747",
       "testMint": {
         "devnet": "DdXw3yc7ffnaxp6dQPkmbCvnLdnwzNwk9wnmGLozS5ad",
+        "devnet-multi-50": "DdXw3yc7ffnaxp6dQPkmbCvnLdnwzNwk9wnmGLozS5ad",
         "devnet-prueba": "DdXw3yc7ffnaxp6dQPkmbCvnLdnwzNwk9wnmGLozS5ad",
-        "devnet-multi": "DdXw3yc7ffnaxp6dQPkmbCvnLdnwzNwk9wnmGLozS5ad"
+        "devnet-multi": "DdXw3yc7ffnaxp6dQPkmbCvnLdnwzNwk9wnmGLozS5ad",
+        "devnet-multi-5": "DdXw3yc7ffnaxp6dQPkmbCvnLdnwzNwk9wnmGLozS5ad"
       }
     },
     {
@@ -169,8 +185,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/50891/large/fart.jpg?1729503972",
       "testMint": {
         "devnet": "9vNU62X8V8QVZ9o5GBJAFnu8P4zQGQC3Z6SzQ8iour31",
+        "devnet-multi-50": "9vNU62X8V8QVZ9o5GBJAFnu8P4zQGQC3Z6SzQ8iour31",
         "devnet-prueba": "9vNU62X8V8QVZ9o5GBJAFnu8P4zQGQC3Z6SzQ8iour31",
-        "devnet-multi": "9vNU62X8V8QVZ9o5GBJAFnu8P4zQGQC3Z6SzQ8iour31"
+        "devnet-multi": "9vNU62X8V8QVZ9o5GBJAFnu8P4zQGQC3Z6SzQ8iour31",
+        "devnet-multi-5": "9vNU62X8V8QVZ9o5GBJAFnu8P4zQGQC3Z6SzQ8iour31"
       }
     },
     {
@@ -188,8 +206,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/50264/large/MOODENG.jpg?1726726975",
       "testMint": {
         "devnet": "73HA9ANSFC4VPz35G8PjESVKJx4g1VyphkVad4sHKDg9",
+        "devnet-multi-50": "73HA9ANSFC4VPz35G8PjESVKJx4g1VyphkVad4sHKDg9",
         "devnet-prueba": "73HA9ANSFC4VPz35G8PjESVKJx4g1VyphkVad4sHKDg9",
-        "devnet-multi": "73HA9ANSFC4VPz35G8PjESVKJx4g1VyphkVad4sHKDg9"
+        "devnet-multi": "73HA9ANSFC4VPz35G8PjESVKJx4g1VyphkVad4sHKDg9",
+        "devnet-multi-5": "73HA9ANSFC4VPz35G8PjESVKJx4g1VyphkVad4sHKDg9"
       }
     },
     {
@@ -207,8 +227,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/33760/large/image.jpg?1702964227",
       "testMint": {
         "devnet": "CciiLLgQytgHUUJf6oEbKWCHpqaJ2VHnzUDKk6E3Yw1d",
+        "devnet-multi-50": "CciiLLgQytgHUUJf6oEbKWCHpqaJ2VHnzUDKk6E3Yw1d",
         "devnet-prueba": "CciiLLgQytgHUUJf6oEbKWCHpqaJ2VHnzUDKk6E3Yw1d",
-        "devnet-multi": "CciiLLgQytgHUUJf6oEbKWCHpqaJ2VHnzUDKk6E3Yw1d"
+        "devnet-multi": "CciiLLgQytgHUUJf6oEbKWCHpqaJ2VHnzUDKk6E3Yw1d",
+        "devnet-multi-5": "CciiLLgQytgHUUJf6oEbKWCHpqaJ2VHnzUDKk6E3Yw1d"
       }
     },
     {
@@ -226,8 +248,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/66918/large/CRCLx.png?1751052233",
       "testMint": {
         "devnet": "4DbH7DeXaDhMBUd264EMfKy7WLt8kcyyoKzm5JfAbte8",
+        "devnet-multi-50": "4DbH7DeXaDhMBUd264EMfKy7WLt8kcyyoKzm5JfAbte8",
         "devnet-prueba": "4DbH7DeXaDhMBUd264EMfKy7WLt8kcyyoKzm5JfAbte8",
-        "devnet-multi": "4DbH7DeXaDhMBUd264EMfKy7WLt8kcyyoKzm5JfAbte8"
+        "devnet-multi": "4DbH7DeXaDhMBUd264EMfKy7WLt8kcyyoKzm5JfAbte8",
+        "devnet-multi-5": "4DbH7DeXaDhMBUd264EMfKy7WLt8kcyyoKzm5JfAbte8"
       }
     },
     {
@@ -245,8 +269,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/55631/large/Ticker_MSTR__Company_Name_MicroStrategy__size_200x200_2x.png?1746862528",
       "testMint": {
         "devnet": "3QpgaSUnCtPMdVWaxE1GSYtYduGGesgXzrE8tUD8HApp",
+        "devnet-multi-50": "3QpgaSUnCtPMdVWaxE1GSYtYduGGesgXzrE8tUD8HApp",
         "devnet-prueba": "3QpgaSUnCtPMdVWaxE1GSYtYduGGesgXzrE8tUD8HApp",
-        "devnet-multi": "3QpgaSUnCtPMdVWaxE1GSYtYduGGesgXzrE8tUD8HApp"
+        "devnet-multi": "3QpgaSUnCtPMdVWaxE1GSYtYduGGesgXzrE8tUD8HApp",
+        "devnet-multi-5": "3QpgaSUnCtPMdVWaxE1GSYtYduGGesgXzrE8tUD8HApp"
       }
     },
     {
@@ -264,8 +290,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/66696/large/QQQx.png?1750266952",
       "testMint": {
         "devnet": "4Z2pX7BkZWVJbma98JgbzeGRVXXqYZhp1nLb3gRcNss3",
+        "devnet-multi-50": "4Z2pX7BkZWVJbma98JgbzeGRVXXqYZhp1nLb3gRcNss3",
         "devnet-prueba": "4Z2pX7BkZWVJbma98JgbzeGRVXXqYZhp1nLb3gRcNss3",
-        "devnet-multi": "4Z2pX7BkZWVJbma98JgbzeGRVXXqYZhp1nLb3gRcNss3"
+        "devnet-multi": "4Z2pX7BkZWVJbma98JgbzeGRVXXqYZhp1nLb3gRcNss3",
+        "devnet-multi-5": "4Z2pX7BkZWVJbma98JgbzeGRVXXqYZhp1nLb3gRcNss3"
       }
     },
     {
@@ -283,8 +311,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/55610/large/Ticker_GOOG__Company_Name_Alphabet_Inc.__size_200x200_2x.png?1746858803",
       "testMint": {
         "devnet": "23CQawy9B1xaqkTZvCkHUxkd5dBuW4Sg3psRWNM4aANX",
+        "devnet-multi-50": "23CQawy9B1xaqkTZvCkHUxkd5dBuW4Sg3psRWNM4aANX",
         "devnet-prueba": "23CQawy9B1xaqkTZvCkHUxkd5dBuW4Sg3psRWNM4aANX",
-        "devnet-multi": "23CQawy9B1xaqkTZvCkHUxkd5dBuW4Sg3psRWNM4aANX"
+        "devnet-multi": "23CQawy9B1xaqkTZvCkHUxkd5dBuW4Sg3psRWNM4aANX",
+        "devnet-multi-5": "23CQawy9B1xaqkTZvCkHUxkd5dBuW4Sg3psRWNM4aANX"
       }
     },
     {
@@ -302,8 +332,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/55602/large/Ticker_COIN__Company_Name_Coinbase__size_200x200_2x.png?1746858187",
       "testMint": {
         "devnet": "DUHJw93CVSQP2YWpooi7CRG41A9cGQm1xTRmdjpk2yn3",
+        "devnet-multi-50": "DUHJw93CVSQP2YWpooi7CRG41A9cGQm1xTRmdjpk2yn3",
         "devnet-prueba": "DUHJw93CVSQP2YWpooi7CRG41A9cGQm1xTRmdjpk2yn3",
-        "devnet-multi": "DUHJw93CVSQP2YWpooi7CRG41A9cGQm1xTRmdjpk2yn3"
+        "devnet-multi": "DUHJw93CVSQP2YWpooi7CRG41A9cGQm1xTRmdjpk2yn3",
+        "devnet-multi-5": "DUHJw93CVSQP2YWpooi7CRG41A9cGQm1xTRmdjpk2yn3"
       }
     },
     {
@@ -321,8 +353,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/55628/large/Ticker_META__Company_Name_Meta_Platforms_Inc.__size_200x200_2x.png?1746862467",
       "testMint": {
         "devnet": "4gEBxn5M7ZwGfJS4uiLtif66Z15iq9N6zY765G2cEcb1",
+        "devnet-multi-50": "4gEBxn5M7ZwGfJS4uiLtif66Z15iq9N6zY765G2cEcb1",
         "devnet-prueba": "4gEBxn5M7ZwGfJS4uiLtif66Z15iq9N6zY765G2cEcb1",
-        "devnet-multi": "4gEBxn5M7ZwGfJS4uiLtif66Z15iq9N6zY765G2cEcb1"
+        "devnet-multi": "4gEBxn5M7ZwGfJS4uiLtif66Z15iq9N6zY765G2cEcb1",
+        "devnet-multi-5": "4gEBxn5M7ZwGfJS4uiLtif66Z15iq9N6zY765G2cEcb1"
       }
     },
     {
@@ -340,8 +374,10 @@
       "logo": "https://coin-images.coingecko.com/coins/images/55613/large/Ticker_HOOD__Company_Name_Robinhood__size_200x200_2x.png?1746858880",
       "testMint": {
         "devnet": "DShEQFzDJEncLbYXJAJKos2Q4sJWFY3GtU2RKZTrSFoQ",
+        "devnet-multi-50": "DShEQFzDJEncLbYXJAJKos2Q4sJWFY3GtU2RKZTrSFoQ",
         "devnet-prueba": "DShEQFzDJEncLbYXJAJKos2Q4sJWFY3GtU2RKZTrSFoQ",
-        "devnet-multi": "DShEQFzDJEncLbYXJAJKos2Q4sJWFY3GtU2RKZTrSFoQ"
+        "devnet-multi": "DShEQFzDJEncLbYXJAJKos2Q4sJWFY3GtU2RKZTrSFoQ",
+        "devnet-multi-5": "DShEQFzDJEncLbYXJAJKos2Q4sJWFY3GtU2RKZTrSFoQ"
       }
     }
   ],
@@ -350,6 +386,11 @@
       "machine": "HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf",
       "mesa": "3fW2Ybs9pke3rz3xi5w9aa1h73d6oxb5JNmTr64XXQNh",
       "usdcMint": "BhKspFfFDPz1bZctK4R6ggpar8JCJRE8JLXb1gzBFDxp"
+    },
+    "devnet-multi-50": {
+      "machine": "5XdHG9QZaxHRU6g8k6NeQaVMiqgiuHiFMBD7iL628tBW",
+      "mesa": "C1LJ4873NWnZkSRuLdWKgwxMfo9nHmnGV82ksuoKdWnY",
+      "usdcMint": "J5147PEEGMSobkuUENA1hgHnsovgTkbRZ9H6Zvugpaoi"
     },
     "devnet-prueba": {
       "machine": "3zCgEwLE4Y5VGUPUnL8419KxSuaqSmYS9taGZGZmTFTC",
@@ -360,6 +401,11 @@
       "machine": "HfaxNJ8PQqjXTXfD5Us5gfSbm9c9koqntEPdxQDygXET",
       "mesa": "B5Nftqz57q4Hpy7TKpN3AifdHbtCH8bnVK63qofiRpt8",
       "usdcMint": "62aBE64Sxb45M3w999mZPmXhGxL8ZnLuvExYLqCudxiL"
+    },
+    "devnet-multi-5": {
+      "machine": "DLaZUqdPi62FrjcfnBWGzQExvN1rZdvbTpqwjneEgcyt",
+      "mesa": "4N9euXJxegTrCkQgNDAi98ah2SjZDbdeUkS7NSAL4i9x",
+      "usdcMint": "3SeVzZjnfR5D4NbktSCw9RtVEAgcsvzVNc4gfoTADWmy"
     }
   }
 }
