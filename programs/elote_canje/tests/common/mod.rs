@@ -16,7 +16,7 @@ use anchor_spl::{
     },
 };
 #[allow(unused_imports)] // each test file uses its own part
-pub use elote_canje::{self as desk, errors::CanjeError as E, Exit, Limits, Price, Terms, TierKind};
+pub use elote_canje::{self as desk, errors::CanjeError as E, ConfigPuntos, Exit, Limits, Price, Terms, TierKind};
 pub use litesvm::{
     types::{FailedTransactionMetadata, TransactionMetadata},
     LiteSVM,
@@ -79,7 +79,21 @@ pub struct Env {
     pub stock: Coin,
     /// The issuer emptied a vault: it may hold less than its reserve.
     pub issuer_took: bool,
+    /// Every player whose points an instruction built here touched: `check_reserves` adds them up.
+    pub con_puntos: std::cell::RefCell<Vec<Pubkey>>,
 }
+
+/// The approved numbers: 0.05 USDC a point, 1 point per USDC with `vender`, 0.8 with `cambiar`, 300
+/// a pull, 10 the boost, 3,000 USDC of budget.
+pub const USDC_POR_PUNTO: u64 = 50_000;
+pub const PUNTOS: ConfigPuntos = ConfigPuntos {
+    vender_bps: 500,
+    cambiar_bps: 400,
+    puntos_por_tiro: 300,
+    costo_boost: 10,
+    tope_respaldo: 3_000 * USD,
+    activo: true,
+};
 
 pub fn pda(seeds: &[&[u8]]) -> Pubkey {
     Pubkey::find_program_address(seeds, &desk::ID).0
@@ -153,6 +167,7 @@ impl Env {
             meme: none,
             stock: none,
             issuer_took: false,
+            con_puntos: Default::default(),
         };
         env.usdc = env.new_mint(TOKEN, 6, &[]);
         env.meme = env.new_mint(TOKEN, 5, &[]);
@@ -228,9 +243,19 @@ impl Env {
         self.send(ixs, &[&admin])
     }
 
-    /// Every vault covers its reserve, and the reserve is exactly what the unsettled units are owed.
+    /// Every vault covers its reserve, and the reserve is exactly what the unsettled units are owed,
+    /// plus, for USDC, what backs the points held. The points held add up to that backing.
     pub fn check_reserves(&self) {
         let Some(mesa) = self.read::<desk::Mesa>(&self.mesa) else { return };
+        let respaldo = match self.read::<desk::PuntosMesa>(&self.puntos_mesa()) {
+            None => 0,
+            Some(pm) => {
+                let saldos: u64 = self.con_puntos.borrow().iter().filter_map(|p| self.puntos(p)).map(|p| p.saldo).sum();
+                assert_eq!(pm.emitidos - pm.gastados, saldos, "points held are points credited minus spent");
+                assert_eq!(pm.respaldo, saldos * pm.usdc_por_punto, "every point held is backed");
+                pm.respaldo
+            }
+        };
         for coin in [self.usdc, self.meme, self.stock] {
             let Some(activo) = self.read::<desk::Activo>(&self.activo(&coin)) else { continue };
             let owed: u64 = mesa
@@ -244,7 +269,8 @@ impl Env {
                     _ => 0,
                 })
                 .sum();
-            assert_eq!(activo.reserved, if mesa.armed { owed } else { 0 }, "reserved is what is owed");
+            let points = if coin.mint == mesa.usdc_mint { respaldo } else { 0 };
+            assert_eq!(activo.reserved, if mesa.armed { owed } else { 0 } + points, "reserved is what is owed");
             assert!(self.issuer_took || self.balance(&activo.vault) >= activo.reserved, "the vault covers its reserve");
         }
     }
@@ -557,5 +583,133 @@ impl Env {
     pub fn cambiar(&mut self, p: &Keypair, v: &Vale, c: &Coin, min_out: u64) -> Sent {
         let i = self.cambiar_ix(&p.pubkey(), v, c, min_out);
         self.exit(p, c, i)
+    }
+
+    // ---------- points ----------
+
+    pub fn puntos_mesa(&self) -> Pubkey {
+        pda(&[b"puntos", self.mesa.as_ref()])
+    }
+    pub fn puntos_de(&self, player: &Pubkey) -> Pubkey {
+        pda(&[b"puntos", self.mesa.as_ref(), player.as_ref()])
+    }
+    pub fn puntos(&self, player: &Pubkey) -> Option<desk::Puntos> {
+        self.read(&self.puntos_de(player))
+    }
+    pub fn saldo(&self, player: &Pubkey) -> u64 {
+        self.puntos(player).map_or(0, |p| p.saldo)
+    }
+    pub fn pm(&self) -> desk::PuntosMesa {
+        self.read(&self.puntos_mesa()).unwrap()
+    }
+    fn anota(&self, player: &Pubkey) {
+        let mut v = self.con_puntos.borrow_mut();
+        if !v.contains(player) {
+            v.push(*player);
+        }
+    }
+    pub fn init_puntos_ix(&self, authority: &Pubkey, config: ConfigPuntos) -> Instruction {
+        ix(
+            desk::accounts::InitPuntos {
+                authority: *authority,
+                mesa: self.mesa,
+                puntos_mesa: self.puntos_mesa(),
+                system_program: gacha::SYSTEM_ID,
+            },
+            desk::instruction::InitPuntos { usdc_por_punto: USDC_POR_PUNTO, config },
+        )
+    }
+    pub fn configurar_puntos_ix(&self, authority: &Pubkey, config: ConfigPuntos) -> Instruction {
+        ix(
+            desk::accounts::ConfigurarPuntos { authority: *authority, mesa: self.mesa, puntos_mesa: self.puntos_mesa() },
+            desk::instruction::ConfigurarPuntos { config },
+        )
+    }
+    /// Points with `config` and `libre` of free USDC to back them.
+    pub fn con_puntos(&mut self, config: ConfigPuntos, libre: u64) {
+        let me = self.admin.pubkey();
+        self.admin_send(&[self.init_puntos_ix(&me, config)]).unwrap();
+        if libre > 0 {
+            self.fund(&self.usdc.clone(), libre);
+        }
+    }
+    /// Credits the receipt of `v`, whose owner is `owner`, paid by `payer`.
+    pub fn acreditar_ix(&self, payer: &Pubkey, owner: &Pubkey, v: &Vale) -> Instruction {
+        self.anota(owner);
+        let recibo = recibo_of(&v.asset);
+        ix(
+            desk::accounts::Acreditar {
+                payer: *payer,
+                mesa: self.mesa,
+                puntos_mesa: self.puntos_mesa(),
+                recibo,
+                acreditado: pda(&[b"acreditado", recibo.as_ref()]),
+                puntos: self.puntos_de(owner),
+                usdc_activo: self.activo(&self.usdc),
+                vault: self.vault(&self.usdc),
+                system_program: gacha::SYSTEM_ID,
+            },
+            desk::instruction::Acreditar {},
+        )
+    }
+    pub fn acreditar(&mut self, p: &Keypair, v: &Vale) -> Sent {
+        let i = self.acreditar_ix(&p.pubkey(), &p.pubkey(), v);
+        self.send(&[i], &[p])
+    }
+    pub fn boost_ix(&self, player: &Pubkey) -> Instruction {
+        self.anota(player);
+        ix(
+            desk::accounts::ComprarBoost {
+                player: *player,
+                mesa: self.mesa,
+                puntos_mesa: self.puntos_mesa(),
+                puntos: self.puntos_de(player),
+                usdc_activo: self.activo(&self.usdc),
+            },
+            desk::instruction::ComprarBoost {},
+        )
+    }
+    pub fn next_nonce(&self, player: &Pubkey) -> u64 {
+        self.svm
+            .get_account(&gacha::player_state(&self.machine, player))
+            .map_or(0, |a| u64::from_le_bytes(a.data[8..16].try_into().unwrap()))
+    }
+    /// The seller's USDC account, created if needed.
+    pub fn seller_usdc(&mut self) -> Pubkey {
+        let (me, seller, usdc) = (self.admin.pubkey(), self.seller, self.usdc);
+        self.admin_send(&[create_ata(&me, &seller, &usdc)]).unwrap();
+        ata(&seller, &usdc)
+    }
+    pub fn tirar_accounts(&self, player: &Pubkey) -> desk::accounts::TirarConPuntos {
+        self.anota(player);
+        let nonce = self.next_nonce(player);
+        desk::accounts::TirarConPuntos {
+            player: *player,
+            mesa: self.mesa,
+            puntos_mesa: self.puntos_mesa(),
+            puntos: self.puntos_de(player),
+            usdc_activo: self.activo(&self.usdc),
+            mint: self.usdc.mint,
+            vault: self.vault(&self.usdc),
+            player_usdc: ata(player, &self.usdc),
+            machine: self.machine,
+            player_state: gacha::player_state(&self.machine, player),
+            pull: gacha::pull(&self.machine, player, nonce),
+            seller: self.seller,
+            seller_usdc: ata(&self.seller, &self.usdc),
+            gacha_program: gacha::GACHA_ID,
+            token_program: TOKEN,
+            system_program: gacha::SYSTEM_ID,
+        }
+    }
+    pub fn tirar_ix(&self, player: &Pubkey, count: u8) -> Instruction {
+        ix(self.tirar_accounts(player), desk::instruction::TirarConPuntos { count })
+    }
+    /// A pack paid with points, her USDC account created first, as a client sends it.
+    pub fn tirar(&mut self, p: &Keypair, count: u8) -> Sent {
+        self.seller_usdc();
+        let (k, usdc) = (p.pubkey(), self.usdc);
+        let i = self.tirar_ix(&k, count);
+        self.send(&[create_ata(&k, &k, &usdc), i], &[p])
     }
 }

@@ -5,6 +5,9 @@
 //! - `vender`: a product voucher for USDC, within a window.
 //! - `cambiar`: a product voucher for a token of the free inventory, at the posted price.
 //!
+//! A product swapped with `vender` or `cambiar` earns points (`acreditar`), spent on pulls of the same
+//! machine (`tirar_con_puntos`) or on a boost. See `instructions::puntos`.
+//!
 //! After every instruction of this program each vault holds at least its `Activo::reserved`, unless
 //! the token's issuer took tokens from it.
 
@@ -68,6 +71,21 @@ pub mod elote_canje {
     }
     pub fn cambiar(ctx: Context<Cambiar>, index: u8, min_out: u64) -> Result<()> {
         instructions::exits::cambiar(ctx, index, min_out)
+    }
+    pub fn init_puntos(ctx: Context<InitPuntos>, usdc_por_punto: u64, config: ConfigPuntos) -> Result<()> {
+        instructions::puntos::init_puntos(ctx, usdc_por_punto, config)
+    }
+    pub fn configurar_puntos(ctx: Context<ConfigurarPuntos>, config: ConfigPuntos) -> Result<()> {
+        instructions::puntos::configurar_puntos(ctx, config)
+    }
+    pub fn acreditar(ctx: Context<Acreditar>) -> Result<()> {
+        instructions::puntos::acreditar(ctx)
+    }
+    pub fn comprar_boost(ctx: Context<ComprarBoost>) -> Result<()> {
+        instructions::puntos::comprar_boost(ctx)
+    }
+    pub fn tirar_con_puntos(ctx: Context<TirarConPuntos>, count: u8) -> Result<()> {
+        instructions::puntos::tirar_con_puntos(ctx, count)
     }
     #[cfg(feature = "devnet-grifo")]
     pub fn grifo(ctx: Context<Grifo>) -> Result<()> {

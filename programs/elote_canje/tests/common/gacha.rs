@@ -99,6 +99,11 @@ pub fn set_tiers(authority: &Pubkey, machine: &Pubkey, caps: &[u32]) -> Instruct
     }
     ix("set_tiers", vec![s(*authority), w(*machine)], &d)
 }
+pub fn set_prices(authority: &Pubkey, machine: &Pubkey, lamports: u64, usdc: u64) -> Instruction {
+    let mut d = lamports.to_le_bytes().to_vec();
+    d.extend(usdc.to_le_bytes());
+    ix("set_prices", vec![s(*authority), w(*machine)], &d)
+}
 pub fn open(authority: &Pubkey, machine: &Pubkey) -> Instruction {
     ix("open", vec![s(*authority), w(*machine)], &[])
 }

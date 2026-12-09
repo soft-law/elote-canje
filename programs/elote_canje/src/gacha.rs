@@ -1,7 +1,9 @@
-//! The gacha's accounts, read at fixed offsets. The gacha is GPL-3.0 and this program is MIT: none
-//! of its code is used here. `tests/layout.rs` pins every offset against its IDL and its binary.
+//! The gacha's accounts, read at fixed offsets, and its `buy_pull`, called with bytes laid out from
+//! its IDL. The gacha is GPL-3.0 and this program is MIT: none of its code is used here.
+//! `tests/layout.rs` pins every offset and byte against its IDL and its binary.
 
 use anchor_lang::prelude::*;
+use anchor_lang::solana_program::{instruction::Instruction, program::invoke};
 
 use crate::{errors::CanjeError, state::MAX_TIERS};
 
@@ -92,4 +94,64 @@ pub fn read_voucher(pull: &AccountInfo, machine: &Pubkey, asset: &Pubkey, index:
     let expected = Pubkey::find_program_address(&[ASSET_SEED, pull.key.as_ref(), &[index]], &GACHA_ID).0;
     require_keys_eq!(*asset, expected, CanjeError::WrongAsset);
     Ok(Voucher { tier: d[PULL_TIERS + usize::from(index)], fulfilled_at: i64::from_le_bytes(bytes(&d, PULL_FULFILLED_AT)) })
+}
+
+/// `global:buy_pull`.
+pub const BUY_PULL_DISCRIMINATOR: [u8; 8] = [134, 171, 16, 12, 172, 154, 134, 164];
+/// `Currency::Usdc`.
+pub const CURRENCY_USDC: u8 = 1;
+pub const PACK_COUNTS: [u8; 3] = [1, 3, 5];
+
+/// The accounts of `buy_pull`, in the IDL's order.
+pub struct BuyPull<'a, 'info> {
+    pub player: &'a AccountInfo<'info>,
+    pub machine: &'a AccountInfo<'info>,
+    pub player_state: &'a AccountInfo<'info>,
+    pub pull: &'a AccountInfo<'info>,
+    pub seller: &'a AccountInfo<'info>,
+    pub system_program: &'a AccountInfo<'info>,
+    pub player_usdc: &'a AccountInfo<'info>,
+    pub seller_usdc: &'a AccountInfo<'info>,
+    pub usdc_mint: &'a AccountInfo<'info>,
+    pub token_program: &'a AccountInfo<'info>,
+}
+
+/// The gacha's own `buy_pull(Usdc, count, max_price_total)`, with the player's signature passed
+/// through: she pays the ticket from `player_usdc` and the rent, and the pull is hers.
+pub fn buy_pull(a: BuyPull, count: u8, max_price_total: u64) -> Result<()> {
+    let mut data = BUY_PULL_DISCRIMINATOR.to_vec();
+    data.extend_from_slice(&[CURRENCY_USDC, count]);
+    data.extend_from_slice(&max_price_total.to_le_bytes());
+    let ix = Instruction {
+        program_id: GACHA_ID,
+        accounts: vec![
+            AccountMeta::new(*a.player.key, true),
+            AccountMeta::new(*a.machine.key, false),
+            AccountMeta::new(*a.player_state.key, false),
+            AccountMeta::new(*a.pull.key, false),
+            AccountMeta::new(*a.seller.key, false),
+            AccountMeta::new_readonly(*a.system_program.key, false),
+            AccountMeta::new(*a.player_usdc.key, false),
+            AccountMeta::new(*a.seller_usdc.key, false),
+            AccountMeta::new_readonly(*a.usdc_mint.key, false),
+            AccountMeta::new_readonly(*a.token_program.key, false),
+        ],
+        data,
+    };
+    invoke(
+        &ix,
+        &[
+            a.player.clone(),
+            a.machine.clone(),
+            a.player_state.clone(),
+            a.pull.clone(),
+            a.seller.clone(),
+            a.system_program.clone(),
+            a.player_usdc.clone(),
+            a.seller_usdc.clone(),
+            a.usdc_mint.clone(),
+            a.token_program.clone(),
+        ],
+    )?;
+    Ok(())
 }

@@ -72,4 +72,21 @@ pub enum CanjeError {
     MathOverflow,
     #[msg("The faucet already served this wallet: try again later")]
     FaucetCooldown,
+    // Points. New codes go last: existing clients decode the ones above by number.
+    #[msg("Points are switched off at this desk")]
+    PuntosApagados,
+    #[msg("Not enough points")]
+    PuntosInsuficientes,
+    #[msg("Only a product swapped with vender or cambiar earns points")]
+    NoAcredita,
+    #[msg("The swap is older than the points")]
+    AntesDePuntos,
+    #[msg("The points' budget is spent")]
+    TopeRespaldo,
+    #[msg("A boost is already waiting for the next swap")]
+    BoostActivo,
+    #[msg("A pack is 1, 3 or 5")]
+    TiroInvalido,
+    #[msg("The pull did not cost exactly what the points paid")]
+    TiroNoPagado,
 }

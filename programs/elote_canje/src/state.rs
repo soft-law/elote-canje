@@ -174,3 +174,84 @@ pub struct Withdrawn {
     pub mint: Pubkey,
     pub amount: u64,
 }
+
+// ---------- points ----------
+
+#[constant]
+pub const PUNTOS_SEED: &[u8] = b"puntos";
+#[constant]
+pub const ACREDITADO_SEED: &[u8] = b"acreditado";
+/// A boost pays at most this share of a swap's spread: points stay a part of what the desk keeps.
+pub const BOOST_TOPE_NUM: u64 = 2;
+pub const BOOST_TOPE_DEN: u64 = 3;
+
+/// What the authority may change after `init_puntos`. Never the value of a point.
+#[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, PartialEq, Eq, InitSpace, Debug)]
+pub struct ConfigPuntos {
+    /// Points earned, in basis points of the prize's value, then divided by `usdc_por_punto`.
+    pub vender_bps: u16,
+    pub cambiar_bps: u16,
+    /// Points one pull costs. Times `usdc_por_punto`, it must be the machine's ticket.
+    pub puntos_por_tiro: u64,
+    /// Points the boost "double points on the next credited swap" costs.
+    pub costo_boost: u64,
+    /// The most tUSDC that may back points at once.
+    pub tope_respaldo: u64,
+    /// Off: nothing is credited, bought or spent.
+    pub activo: bool,
+}
+
+/// The points of one desk: `["puntos", mesa]`. Every point is backed by `usdc_por_punto` of the USDC
+/// vault, counted in that `Activo::reserved`, from when it is credited until it is spent.
+#[account]
+#[derive(InitSpace)]
+pub struct PuntosMesa {
+    pub mesa: Pubkey,
+    /// USDC base units behind one point. Fixed at init.
+    pub usdc_por_punto: u64,
+    pub config: ConfigPuntos,
+    /// USDC reserved for points held now: (emitidos - gastados) x usdc_por_punto.
+    pub respaldo: u64,
+    pub emitidos: u64,
+    pub gastados: u64,
+    /// Only receipts settled at or after this time earn.
+    pub desde: i64,
+    pub bump: u8,
+}
+
+/// One player's points at a desk: `["puntos", mesa, player]`.
+#[account]
+#[derive(InitSpace)]
+pub struct Puntos {
+    pub mesa: Pubkey,
+    pub player: Pubkey,
+    pub saldo: u64,
+    pub ganados: u64,
+    pub gastados: u64,
+    /// 1: the next credited swap pays double.
+    pub boost: u8,
+    pub bump: u8,
+}
+
+/// A receipt that earned its points: `["acreditado", recibo]`. Never closed, so a receipt earns once.
+#[account]
+#[derive(InitSpace)]
+pub struct Acreditado {}
+
+#[event]
+pub struct PuntosAcreditados {
+    pub mesa: Pubkey,
+    pub player: Pubkey,
+    pub recibo: Pubkey,
+    pub puntos: u64,
+    pub boost: bool,
+}
+
+#[event]
+pub struct PuntosGastados {
+    pub mesa: Pubkey,
+    pub player: Pubkey,
+    pub puntos: u64,
+    /// Pulls bought; 0 for the boost.
+    pub tiros: u8,
+}
