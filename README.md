@@ -160,14 +160,18 @@ bun scripts/montar/montar.ts mesa       # machine (draft), desk, assets, tiers
 bun scripts/montar/montar.ts fondear    # what the vouchers promise, free inventory, SOL for the feeder
 bun scripts/precios/alimentador.ts --once
 bun scripts/montar/montar.ts abrir      # one transaction: open, arm, hand the test USDC to the faucet
-bun scripts/precios/alimentador.ts --intervalo=600    # keep it running
+COINGECKO_API_KEY=... bun scripts/precios/alimentador.ts --intervalo=1200 --despliegues=devnet,devnet-prueba,devnet-multi    # keep it running: every desk, one transaction each
 bun scripts/precios/alimentador.ts --estado           # the daily check
 bun scripts/montar/montar.ts puntos     # opens points and backs them with the authority's test USDC (PUNTOS_FONDEO)
 ```
 
 The scripts refuse any network but devnet or a local one, and refuse devnet while the art is a placeholder.
 
-`MONTAJE=prueba` in front of any command uses a small trial machine instead ([prueba.ts](scripts/montar/prueba.ts)): same prizes, 99 pieces, its own mints.
+`MONTAJE=prueba` in front of any command uses a small trial machine instead ([prueba.ts](scripts/montar/prueba.ts)): same prizes, 99 pieces, its own mints. `MONTAJE=multi` (and `multi-prueba`, `multi-5`, `multi-50`) sets up a multiplier machine ([multi.ts](scripts/montar/multi.ts)): six value vouchers at 0.7x, 1x, 1.3x, 2x, 2.5x and 3x the ticket, sold at 95% or exchanged at 97%, with its own test USDC. Addresses go to `despliegues/devnet[-MONTAJE].json`.
+
+**Exchange assets** come from a screening of CoinGecko's own lists: `bun scripts/precios/seleccionar.ts` (with the Analyst key) writes `scripts/precios/seleccion/<date>-pro.json`; `bun scripts/precios/catalogo.ts` turns its choice into `catalogo.json` and `activos.json`; `montar mints`, `mesa` and `fondear` then create one shared test mint per asset (classic or Token-2022, as the real one), register it at the desk and fund it; `bun scripts/montar/exportar.ts` writes `despliegues/activos-web.json` for the web.
+
+**The suggested asset** of a value voucher is `activoSugerido` in the client: sha256(the pull's randomness ‖ "elote-sugerido" ‖ the voucher's index) mod the desk's exchange assets with a fresh price, ordered by the mainnet mint they mirror. It depends on which prices are fresh when it is computed. **Never use the gacha's `redeem` on a value voucher**: it burns it and pays nothing.
 
 `bun scripts/ensayo/ensayo.ts` rehearses all of this on a local [surfpool](https://docs.surfpool.run) network that forks devnet read-only. The header of that file lists what it fakes. `bun scripts/ensayo/puntos.ts` rehearses the points upgrade against machine #4 as it is on devnet: extend, buffer and upgrade with the authority's own forked balance, then `montar puntos` and a player who earns, boosts and spends points.
 

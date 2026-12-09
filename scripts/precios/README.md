@@ -57,7 +57,9 @@ ALIMENTADOR_KEYPAIR=feeder.json bun alimentador.ts --intervalo=600    # posts ev
 bun alimentador.ts --estado                                           # daily check, no key needed
 ```
 
-It reads each token's `Activo` account and applies the program's own rules before posting: exponent, price bounds, maximum age, and the band around the hourly anchor. Tokens are matched by the mainnet mint stored on-chain. Each post is its own transaction, so a refused one does not stop the others.
+It reads each token's `Activo` account and applies the program's own rules before posting: exponent, price bounds, maximum age, and the band around the hourly anchor. Tokens are matched by the mainnet mint stored on-chain. Posts that pass go in batches (up to 24 a transaction, sized from a simulation: about 9,000 CU and 120 bytes each); a refused batch is sent again one post per transaction, so a refused post does not stop the others. `--despliegues=devnet,devnet-prueba,...` feeds several desks with one CoinGecko call per round.
+
+**Interval.** The program counts a price's age from CoinGecko's `last_updated_at`, not from the post, and refuses it after an hour. Use `--intervalo=1200` to `1800` (the maximum). The feeder starts the next cycle earlier when a posted price would otherwise be within 10 minutes of expiring, and 2 minutes after a failed read or publish.
 
 - **A fall past the band** is refused until the band widens enough. It widens every hour.
 - **A rise past the band or `max_price`** posts the highest price allowed and logs `LIMITED`, if that raises a price still in use. Otherwise it waits too.
