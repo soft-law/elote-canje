@@ -53,3 +53,17 @@ test("points at a third of the spread at most: 166 bps sold (spread 500), 100 ex
   expect([config.venderBps, config.cambiarBps]).toEqual([166, 100]);
   for (const m of [MULTI, MULTI_5, MULTI_50]) expect(BigInt(PUNTOS_MULTI(m).config.puntosPorTiro) * usdcPorPunto).toBe(m.precioUsdc);
 });
+
+import { puntosDe } from "../../client/src/index.ts";
+test("which vouchers earn no points (acreditar refuses 0): only an exchanged x0.7 on the 5 USDC machine", () => {
+  const ceros: string[] = [];
+  for (const [nombre, m] of [["multi", MULTI], ["multi-5", MULTI_5], ["multi-50", MULTI_50]] as const) {
+    const { config, usdcPorPunto } = PUNTOS_MULTI(m);
+    for (const p of m.premios) {
+      if (puntosDe(p.valor, m.terminos.venderBps, config.venderBps, usdcPorPunto) === 0n) ceros.push(`${nombre} ${p.nombre} vender`);
+      if (puntosDe(p.valor, m.terminos.cambiarBps, config.cambiarBps, usdcPorPunto) === 0n) ceros.push(`${nombre} ${p.nombre} cambiar`);
+    }
+  }
+  // The web must not add `acreditar` to that swap's transaction: it would revert the whole exchange.
+  expect(ceros).toEqual(["multi-5 Vale ×0.7 cambiar"]);
+});

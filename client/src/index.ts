@@ -266,4 +266,4 @@ export async function publicarPrecio(feeder: TransactionSigner, machine: Address
   const [activo] = await findActivoPda({ mesa, mint });
   return getPostPriceInstruction({ feeder, mesa, activo, mint, price });
 }
-export * from "./sugerido.ts";
+export * from "./sugerido";
