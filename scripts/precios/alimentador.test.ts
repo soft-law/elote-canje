@@ -170,3 +170,68 @@ test("a fall past the band still waits for it to widen", async () => {
 });
 
 test("--estado", () => expect(leerArgs(["--estado"])).toMatchObject({ estado: true }));
+
+// ---------- batches ----------
+
+import { conMemoria, proximaEspera, publicarEnLotes, tamanoDeLote } from "./alimentador.ts";
+
+test("posts go in batches; a refused batch is sent again one post per transaction", async () => {
+  const p = (simbolo: string) => ({ simbolo }) as Publicacion;
+  const lotes: string[][] = [];
+  const unos: string[] = [];
+  const enviarLote = async (xs: Publicacion[]) => {
+    lotes.push(xs.map((x) => x.simbolo));
+    if (xs.some((x) => x.simbolo === "WIF")) throw new Error("PriceJump");
+  };
+  const enviarUno = async (x: Publicacion) => {
+    unos.push(x.simbolo);
+    if (x.simbolo === "WIF") throw new Error("PriceJump");
+  };
+  const todos = ["BONK", "WIF", "NVDAx", "TSLAx", "SPYx"].map(p);
+  await expect(publicarEnLotes(todos, 2, enviarLote, enviarUno)).rejects.toThrow("WIF: PriceJump");
+  expect(lotes).toEqual([["BONK", "WIF"], ["NVDAx", "TSLAx"], ["SPYx"]]);
+  expect(unos).toEqual(["BONK", "WIF"]); // only the refused batch, one by one; a batch of one is not sent twice
+  lotes.length = 0;
+  unos.length = 0;
+  await publicarEnLotes(todos.filter((x) => x.simbolo !== "WIF"), 3, enviarLote, enviarUno);
+  expect([lotes.length, unos.length]).toEqual([2, 0]);
+});
+
+test("batch size from a dry run: compute and the 4,096 bytes of a v1 transaction, with margin", () => {
+  // one post 300 bytes and 9,000 CU; two posts 420 bytes and 17,000 CU: 120 bytes and 8,000 CU each
+  expect(tamanoDeLote({ cu: 9_000, bytes: 300 }, { cu: 17_000, bytes: 420 })).toBe(24); // capped
+  expect(tamanoDeLote({ cu: 9_000, bytes: 600 }, { cu: 17_000, bytes: 1_100 })).toBe(7); // (3,686 - 100) / 500
+  expect(tamanoDeLote({ cu: 200_000, bytes: 300 }, { cu: 400_000, bytes: 420 })).toBe(5); // 1.12M CU / 200k
+  expect(tamanoDeLote({ cu: 9_000, bytes: 300 }, null)).toBe(1); // no second measure: one by one
+});
+
+test("the next cycle comes before any posted price would expire, and soon after a failure", () => {
+  const ahora = 10_000;
+  // 30 minutes, prices observed 5 minutes ago, max age 1 hour, margin 10 minutes: 30 minutes
+  expect(proximaEspera({ intervalo: 1_800, observados: [ahora - 300], maxAge: 3_600, ahora, fallo: false })).toBe(1_800);
+  // a price already 40 minutes old (CoinGecko had nothing newer): due within 10 minutes of expiring
+  expect(proximaEspera({ intervalo: 1_800, observados: [ahora - 300, ahora - 2_400], maxAge: 3_600, ahora, fallo: false })).toBe(600);
+  // never below 60 s, even with a price near expiry or already stale
+  expect(proximaEspera({ intervalo: 1_800, observados: [ahora - 3_590], maxAge: 3_600, ahora, fallo: false })).toBe(60);
+  // an expired price is not waited for: only CoinGecko can renew it, at the usual pace
+  expect(proximaEspera({ intervalo: 1_800, observados: [ahora - 300, ahora - 4_000], maxAge: 3_600, ahora, fallo: false })).toBe(1_800);
+  // a failed cycle (read or publish) is retried after 2 minutes
+  expect(proximaEspera({ intervalo: 1_800, observados: [ahora - 300], maxAge: 3_600, ahora, fallo: true })).toBe(120);
+});
+
+test("the interval: 30 s to 30 minutes; several desks", () => {
+  expect(leerArgs(["--intervalo=1800"]).intervalo).toBe(1_800);
+  expect(() => leerArgs(["--intervalo=1801"])).toThrow();
+  expect(leerArgs(["--despliegues=devnet,devnet-prueba,devnet-multi"]).despliegues).toEqual(["devnet", "devnet-prueba", "devnet-multi"]);
+});
+
+test("one CoinGecko call per round for every desk", async () => {
+  let llamadas = 0;
+  const f = conMemoria(async (ids: string[]) => (llamadas++, new Map(ids.map((i) => [i, i.length]))));
+  const a = await f(["bonk", "wif"]);
+  const b = await f(["bonk"]);
+  expect([a.get("wif"), b.get("bonk"), llamadas]).toEqual([3, 4, 1]);
+  f.olvidar();
+  await f(["bonk"]);
+  expect(llamadas).toBe(2);
+});

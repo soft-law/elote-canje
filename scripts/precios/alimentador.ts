@@ -1,13 +1,13 @@
 /** Price feeder: CoinGecko -> checks -> posts -> `publicar`. Run with --help for usage. */
-import { fetchEncodedAccounts } from "@solana/kit";
+import { fetchEncodedAccounts, type Address, type KeyPairSigner } from "@solana/kit";
 import activosJson from "./activos.json";
 import { CoinGecko, ErrorConfig, configDesdeEnv, type Observacion, type Referencia } from "./coingecko.ts";
 import { aCadena, aDecimal, leerPrecio, por } from "./precio.ts";
 import { primaBps } from "./cotizar.ts";
 import { dentroDeBanda, precioTope, publicarPrecio, type Activo as ActivoEnCadena } from "../../client/src/index.ts";
 import { leerMachine } from "../gacha.ts";
-import { leerFichas, maquina, type Ficha } from "../mesa.ts";
-import { conectar, enSol, enlace, enviar, leerLlave, reloj, simular } from "../red.ts";
+import { leerFichas, maquina, maquinaDe, type Ficha } from "../mesa.ts";
+import { conectar, enSol, enlace, enviar, leerLlave, reloj, simular, type Red } from "../red.ts";
 
 export type Activo = {
   simbolo: string; id: string; tipo: "memecoin" | "accion" | "materia"; mint: string; decimales: number; alimentar: boolean; rwaId?: string;
@@ -44,6 +44,8 @@ export const SALIDA = { bien: 0, parcial: 1, nada: 2, config: 3, lectura: 4, pub
 /** Without a desk (a dry run with no MAQUINA). With one, its account decides. */
 export const EDAD_MAX_S = 600;
 const FUTURO_MAX_S = 60; // same as the program
+/** What `montar` registers as `max_age_secs`: the next cycle is planned against it. */
+const EDAD_PRECIO_S = 3_600;
 /** What `montar` registers as `max_jump_bps`. */
 export const SALTO_MAX_BPS = { memecoin: 3_000n, accion: 1_500n, materia: 1_500n } as const;
 
@@ -90,10 +92,74 @@ export async function publicarUnoPorUno(ps: Publicacion[], enviarUno: (p: Public
   if (fallas.length) throw new Error(`not posted: ${fallas.join("; ")}`);
 }
 
-export type Resultado = { salida: number; publicaciones: Publicacion[]; sinCambio: string[]; rechazos: { simbolo: string; razon: string }[]; error?: string };
+/**
+ * Posts in batches of `n` (one transaction each, so one refusal drops its batch), and a refused batch again one post
+ * per transaction, so a bad post does not stop the others. Throws at the end if any single post failed.
+ */
+export async function publicarEnLotes(
+  ps: Publicacion[], n: number, enviarLote: (ps: Publicacion[]) => Promise<void>, enviarUno: (p: Publicacion) => Promise<void>,
+): Promise<void> {
+  const fallas: string[] = [];
+  for (let i = 0; i < ps.length; i += Math.max(1, n)) {
+    const lote = ps.slice(i, i + Math.max(1, n));
+    try {
+      await enviarLote(lote);
+    } catch (e) {
+      if (lote.length === 1) fallas.push(`${lote[0]!.simbolo}: ${mensaje(e)}`);
+      else await publicarUnoPorUno(lote, enviarUno).catch((x) => void fallas.push(mensaje(x).replace(/^not posted: /, "")));
+    }
+  }
+  if (fallas.length) throw new Error(`not posted: ${fallas.join("; ")}`);
+}
+
+/** A v1 transaction holds 4,096 bytes; 90% of it and 80% of 1.4M CU, at most 24 posts. */
+const TOPE_LOTE = 24;
+export type Medida = { cu: number; bytes: number };
+/** Posts per transaction from the simulation of one post and of two: what one more post adds. */
+export function tamanoDeLote(uno: Medida, dos: Medida | null): number {
+  if (!dos) return 1;
+  const bytes = Math.max(1, dos.bytes - uno.bytes), cu = Math.max(1, dos.cu - uno.cu);
+  const fijo = uno.bytes - bytes;
+  return Math.max(1, Math.min(TOPE_LOTE, Math.floor((4_096 * 0.9 - fijo) / bytes), Math.floor((1_400_000 * 0.8) / cu)));
+}
+
+/** Seconds before the next cycle. */
+const MARGEN_S = 600;
+const ESPERA_MIN_S = 60;
+const REINTENTO_S = 120;
+/**
+ * The interval, but early enough that no posted price outlives `maxAge` (the program's age counts from CoinGecko's
+ * observation, not from our post), with 10 minutes' margin. A price already expired is not waited for: only a newer
+ * CoinGecko observation renews it. After a failed read or publish, 2 minutes.
+ */
+export function proximaEspera(o: { intervalo: number; observados: number[]; maxAge: number; ahora: number; fallo: boolean }): number {
+  let espera = o.fallo ? Math.min(o.intervalo, REINTENTO_S) : o.intervalo;
+  for (const en of o.observados) {
+    const vence = en + o.maxAge - o.ahora;
+    if (vence > 0) espera = Math.min(espera, vence - MARGEN_S);
+  }
+  return Math.max(ESPERA_MIN_S, espera);
+}
+
+/** Prices for every desk with one CoinGecko call per round: ids already fetched are served again until `olvidar`. */
+export function conMemoria<T>(pedir: (ids: string[]) => Promise<Map<string, T>>) {
+  let memoria = new Map<string, T>();
+  const f = async (ids: string[]) => {
+    const faltan = ids.filter((i) => !memoria.has(i));
+    if (faltan.length) for (const [k, v] of await pedir(faltan)) memoria.set(k, v);
+    return new Map(ids.map((i) => [i, memoria.get(i) as T]));
+  };
+  return Object.assign(f, { olvidar: () => void (memoria = new Map()) });
+}
+
+export type Resultado = {
+  salida: number; publicaciones: Publicacion[]; sinCambio: string[]; rechazos: { simbolo: string; razon: string }[]; error?: string;
+  /** CoinGecko's observation time of each price in force after the cycle: posted now, or already on chain. */
+  observados: number[];
+};
 
 export async function ciclo(activos: Activo[], deps: Deps): Promise<Resultado> {
-  const r: Resultado = { salida: SALIDA.bien, publicaciones: [], sinCambio: [], rechazos: [] };
+  const r: Resultado = { salida: SALIDA.bien, publicaciones: [], sinCambio: [], rechazos: [], observados: [] };
   let precios: Map<string, Observacion | null>, cadena: Map<string, EnCadena>;
   try {
     [precios, cadena] = await Promise.all([deps.precios(activos.map((a) => a.id)), deps.enCadena()]);
@@ -130,6 +196,12 @@ export async function ciclo(activos: Activo[], deps: Deps): Promise<Resultado> {
       r.rechazos.push({ simbolo: a.simbolo, razon: mensaje(e) });
     }
   }
+  const enCadena = (s: string) => cadena.get(s)?.ultimo;
+  r.observados = activos.flatMap((a) => {
+    const p = r.publicaciones.find((x) => x.simbolo === a.simbolo);
+    const u = enCadena(a.simbolo);
+    return p ? [p.observedAt] : u && u.precio > 0n ? [u.observadoEn] : [];
+  });
   if (r.publicaciones.length) {
     try {
       await deps.publicar(r.publicaciones);
@@ -144,18 +216,21 @@ export async function ciclo(activos: Activo[], deps: Deps): Promise<Resultado> {
 const mensaje = (e: unknown) => (e instanceof Error ? e.message : String(e));
 const bitsF64 = (texto: string) => new BigUint64Array(new Float64Array([Number(texto)]).buffer)[0]!;
 
-const AYUDA = `bun alimentador.ts [--dry-run] [--once] [--activos=BONK,WIF] [--intervalo=60]
+const AYUDA = `bun alimentador.ts [--dry-run] [--once] [--activos=BONK,WIF] [--intervalo=60] [--despliegues=devnet,devnet-prueba]
   --estado     price ages, free inventory, machine stock and the feeder's SOL, then exit. Needs no key
   --dry-run    print what would be posted; nothing is sent. With a desk, each post is simulated
   --once       one cycle, then exit with its code (for cron)
   --activos    symbols from activos.json (default: those with "alimentar": true)
-  --intervalo  seconds between cycles, 30 or more (default 60)
+  --intervalo  seconds between cycles, 30 to 1800 (default 60). A cycle comes earlier if a posted price would
+               otherwise expire (the program counts its age from CoinGecko's observation), and 2 minutes after a failure
+  --despliegues  desks to feed, by their file in despliegues/ (default: MAQUINA, or despliegues/<network>.json).
+               One CoinGecko call per round serves them all; posts go in batches sized from a simulation
 env: ALIMENTADOR_KEYPAIR (the desk's feeder), MAQUINA (default: despliegues/<network>.json), SOLANA_RPC_URL (default: devnet),
      RED_LOCAL=1 for a local network. A dry run without ALIMENTADOR_KEYPAIR does not read the chain
 exit codes: 0 all posted or unchanged, 1 some refused or limited, 2 all refused, 3 configuration, 4 read failed, 5 publish failed`;
 
 export function leerArgs(args: string[]) {
-  const o = { estado: false, simular: false, una: false, ayuda: false, activos: undefined as string[] | undefined, intervalo: 60 };
+  const o = { estado: false, simular: false, una: false, ayuda: false, activos: undefined as string[] | undefined, intervalo: 60, despliegues: undefined as string[] | undefined };
   for (const a of args) {
     const [k, v = ""] = a.split("=", 2);
     if (a === "--dry-run") o.simular = true;
@@ -163,19 +238,18 @@ export function leerArgs(args: string[]) {
     else if (a === "--once") o.una = true;
     else if (a === "--help") o.ayuda = true;
     else if (k === "--activos" && v) o.activos = v.split(",");
-    else if (k === "--intervalo" && Number(v) >= 30) o.intervalo = Number(v);
+    else if (k === "--intervalo" && Number(v) >= 30 && Number(v) <= 1_800) o.intervalo = Number(v);
+    else if (k === "--despliegues" && /^[a-z0-9,-]+$/.test(v)) o.despliegues = v.split(",");
     else throw new ErrorConfig(`bad argument: ${a}`);
   }
   return o;
 }
 
-/** The desk this feeder posts to. Refuses one that names another feeder or lacks an asset. */
-async function abrirMesa(activos: Activo[], soloSimular: boolean) {
-  const red = await conectar();
-  const machine = maquina(red);
-  const llave = await leerLlave(process.env.ALIMENTADOR_KEYPAIR, "ALIMENTADOR_KEYPAIR");
+/** A desk this feeder posts to. Refuses one that names another feeder or lacks an asset. */
+async function abrirMesa(red: Red, machine: Address, llave: KeyPairSigner, activos: Activo[], soloSimular: boolean) {
   const hechos = new Map<string, string>();
   let fichas = new Map<string, Ficha>();
+  let lote = 0; // posts per transaction; measured on the first cycle with two posts
   const leer = async () => {
     const hora = await reloj(red);
     const r = await leerFichas(red, machine, hora);
@@ -183,7 +257,7 @@ async function abrirMesa(activos: Activo[], soloSimular: boolean) {
     // Matched by the mainnet mint each test token stands for, as stored in its account.
     fichas = new Map(activos.map((a) => {
       const f = r.fichas.find((x) => x.activo.mirrors === a.mint);
-      if (!f) throw new Error(`the desk has no token that mirrors ${a.simbolo}`);
+      if (!f) throw new Error(`the desk of ${machine} has no token that mirrors ${a.simbolo}`);
       return [a.simbolo, f];
     }));
     const estado = new Map<string, EnCadena>([...fichas].map(([s, { activo, multiplier }]) => [
@@ -191,13 +265,24 @@ async function abrirMesa(activos: Activo[], soloSimular: boolean) {
     ]));
     return { hora: Number(hora), estado };
   };
-  const publicar = (ps: Publicacion[]) => {
+  const ix = (p: Publicacion) => publicarPrecio(llave, machine, fichas.get(p.simbolo)!.mint, { ...p, observedAt: BigInt(p.observedAt) });
+  const enviarLote = async (ps: Publicacion[]) => {
+    const ixs = await Promise.all(ps.map(ix));
+    for (const p of ps) hechos.set(p.simbolo, "; REFUSED by the program");
+    const s = await simular(red, llave, ixs); // throws on a refusal: nothing is sent
+    const firma = soloSimular ? null : await enviar(red, llave, ixs);
+    for (const p of ps)
+      hechos.set(p.simbolo, `; ${firma ? `posted ${enlace(red, firma)}` : "simulated"} in a batch of ${ps.length} (${s.cu} CU, ${s.bytes} bytes)`);
+  };
+  const publicar = async (ps: Publicacion[]) => {
     hechos.clear();
-    return publicarUnoPorUno(ps, async (p) => {
-      const ix = await publicarPrecio(llave, machine, fichas.get(p.simbolo)!.mint, { ...p, observedAt: BigInt(p.observedAt) });
-      hechos.set(p.simbolo, "; REFUSED by the program");
-      hechos.set(p.simbolo, soloSimular ? `; simulated, ${(await simular(red, llave, [ix])).cu} CU` : `; posted ${enlace(red, await enviar(red, llave, [ix]))}`);
-    });
+    if (!lote && ps.length >= 2) {
+      const medir = async (xs: Publicacion[]) => simular(red, llave, await Promise.all(xs.map(ix))).catch(() => null);
+      const uno = await medir(ps.slice(0, 1));
+      lote = uno ? tamanoDeLote(uno, await medir(ps.slice(0, 2))) : 0;
+      if (lote) console.log(`  batch size ${lote}: one post ${uno!.cu} CU, ${uno!.bytes} bytes`);
+    }
+    return publicarEnLotes(ps, lote || 1, enviarLote, (p) => enviarLote([p]));
   };
   await leer();
   return { titulo: `${red.nombre} machine=${machine}`, leer, publicar, hechos };
@@ -250,12 +335,25 @@ async function main(): Promise<number> {
   const cg = new CoinGecko(configDesdeEnv(process.env));
   const conMesa = !!process.env.ALIMENTADOR_KEYPAIR;
   if (!args.simular && !conMesa) throw new ErrorConfig("set ALIMENTADOR_KEYPAIR, or use --dry-run");
-  const mesa = conMesa ? await abrirMesa(activos, args.simular).catch((e) => { throw new ErrorConfig(mensaje(e)); }) : null;
+  type Mesa = Awaited<ReturnType<typeof abrirMesa>>;
+  const mesas: (Mesa | null)[] = conMesa
+    ? await (async () => {
+        const red = await conectar();
+        const llave = await leerLlave(process.env.ALIMENTADOR_KEYPAIR, "ALIMENTADOR_KEYPAIR");
+        const maquinas = args.despliegues ? args.despliegues.map((d) => maquinaDe(d)) : [maquina(red)];
+        const r: Mesa[] = [];
+        for (const m of maquinas) r.push(await abrirMesa(red, m, llave, activos, args.simular));
+        return r;
+      })().catch((e) => { throw new ErrorConfig(mensaje(e)); })
+    : [null];
   let desfase = 0; // the chain's clock minus this machine's
   const ahora = () => Math.floor(Date.now() / 1000) + desfase;
-  const deps: Deps = {
-    precios: (ids) => cg.precios(ids),
-    referencia: (rwaId) => cg.referencia(rwaId, ahora()),
+  // One call per round for every desk: the first desk asks for all ids, the rest are served from memory.
+  const precios = conMemoria((ids: string[]) => cg.precios(ids));
+  const referencias = conMemoria(async (ids: string[]) => new Map([[ids[0]!, await cg.referencia(ids[0]!, ahora()).catch(() => null)]]));
+  const depsDe = (mesa: Mesa | null): Deps => ({
+    precios: (ids) => precios(ids),
+    referencia: async (rwaId) => (await referencias([rwaId])).get(rwaId) ?? null,
     liquidez: async (mints) => (cg.plan === "keyless" ? new Map() : cg.liquidez(mints)),
     enCadena: async () => {
       if (!mesa) return new Map();
@@ -265,24 +363,36 @@ async function main(): Promise<number> {
     },
     publicar: async (ps) => mesa?.publicar(ps),
     ahora,
-  };
+  });
   for (;;) {
-    const r = await ciclo(activos, deps);
-    const t = ahora();
-    console.log(`${new Date(t * 1000).toISOString()} plan=${cg.plan} ${mesa ? mesa.titulo : "no desk"}${args.simular ? " DRY RUN, nothing sent" : ""}`);
-    for (const p of r.publicaciones) {
-      const ver = (n: bigint) => aDecimal({ mantisa: n, exponente: p.expo });
-      console.log(`  ${args.simular ? "would post" : "post"} ${p.simbolo}: price ${p.price} (${ver(p.price)} USD, expo ${p.expo}), observed ${t - p.observedAt}s ago, mirrors ${p.mirrors}`);
-      console.log(`    liquidity_usd ${p.liquidityUsd || "0 (not available)"}; jump check ${p.saltoRevisado ? "passed" : "skipped, no last post"}${mesa?.hechos.get(p.simbolo) ?? ""}`);
-      if (p.precioReal) console.log(`    LIMITED: the market is at ${ver(p.precioReal)}, above what the program accepts. Posted the highest allowed; if this repeats, the authority must raise the bounds`);
-      if (activos.find((a) => a.simbolo === p.simbolo)?.rwaId)
-        console.log(p.reference ? `    reference ${ver(p.reference)} (median perpetual index, a proxy): ${primaBps({ mantisa: p.price, exponente: 0 }, { mantisa: p.reference, exponente: 0 })} bps` : "    reference 0 (not available)");
+    precios.olvidar();
+    referencias.olvidar();
+    let salida: number = SALIDA.bien;
+    const observados: number[] = [];
+    let fallo = false;
+    for (const mesa of mesas) {
+      const r = await ciclo(activos, depsDe(mesa));
+      const t = ahora();
+      observados.push(...r.observados);
+      if (r.salida === SALIDA.lectura || r.salida === SALIDA.publicacion) fallo = true;
+      salida = Math.max(salida, r.salida);
+      console.log(`${new Date(t * 1000).toISOString()} plan=${cg.plan} ${mesa ? mesa.titulo : "no desk"}${args.simular ? " DRY RUN, nothing sent" : ""}`);
+      for (const p of r.publicaciones) {
+        const ver = (n: bigint) => aDecimal({ mantisa: n, exponente: p.expo });
+        console.log(`  ${args.simular ? "would post" : "post"} ${p.simbolo}: price ${p.price} (${ver(p.price)} USD, expo ${p.expo}), observed ${t - p.observedAt}s ago, mirrors ${p.mirrors}`);
+        console.log(`    liquidity_usd ${p.liquidityUsd || "0 (not available)"}; jump check ${p.saltoRevisado ? "passed" : "skipped, no last post"}${mesa?.hechos.get(p.simbolo) ?? ""}`);
+        if (p.precioReal) console.log(`    LIMITED: the market is at ${ver(p.precioReal)}, above what the program accepts. Posted the highest allowed; if this repeats, the authority must raise the bounds`);
+        if (activos.find((a) => a.simbolo === p.simbolo)?.rwaId)
+          console.log(p.reference ? `    reference ${ver(p.reference)} (median perpetual index, a proxy): ${primaBps({ mantisa: p.price, exponente: 0 }, { mantisa: p.reference, exponente: 0 })} bps` : "    reference 0 (not available)");
+      }
+      for (const s of r.sinCambio) console.log(`  unchanged ${s}: CoinGecko has no newer price`);
+      for (const x of r.rechazos) console.log(`  REFUSED ${x.simbolo}: ${x.razon}`);
+      if (r.error) console.error(`  ERROR ${r.error}`);
     }
-    for (const s of r.sinCambio) console.log(`  unchanged ${s}: CoinGecko has no newer price`);
-    for (const x of r.rechazos) console.log(`  REFUSED ${x.simbolo}: ${x.razon}`);
-    if (r.error) console.error(`  ERROR ${r.error}`);
-    if (args.una) return r.salida;
-    await Bun.sleep(args.intervalo * 1000);
+    if (args.una) return salida;
+    const espera = proximaEspera({ intervalo: args.intervalo, observados, maxAge: EDAD_PRECIO_S, ahora: ahora(), fallo });
+    if (espera < args.intervalo) console.log(`  next cycle in ${espera}s${fallo ? " (retry after a failure)" : " (a price would expire before the usual interval)"}`);
+    await Bun.sleep(espera * 1000);
   }
 }
 

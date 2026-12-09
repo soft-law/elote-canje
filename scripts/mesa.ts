@@ -19,6 +19,10 @@ export function maquina(red: Pick<Red, "nombre">, env: Record<string, string | u
   }
 }
 
+/** The machine of a file in despliegues/, by its name: devnet, devnet-prueba, devnet-multi... */
+export const maquinaDe = (nombre: string): Address =>
+  address(JSON.parse(readFileSync(new URL(`../despliegues/${nombre}.json`, import.meta.url), "utf8")).machine);
+
 export type Ficha = EstadoActivo & { simbolo: string; mint: Address; tokenProgram: Address };
 
 /**
