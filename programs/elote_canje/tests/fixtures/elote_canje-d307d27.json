@@ -1,0 +1,1827 @@
+{
+  "address": "EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm",
+  "metadata": {
+    "name": "elote_canje",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Exchange desk for gacha vouchers"
+  },
+  "instructions": [
+    {
+      "name": "armar",
+      "discriminator": [
+        90,
+        230,
+        48,
+        56,
+        78,
+        159,
+        239,
+        126
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa",
+          "writable": true
+        },
+        {
+          "name": "machine",
+          "relations": [
+            "mesa"
+          ]
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "cambiar",
+      "discriminator": [
+        66,
+        148,
+        225,
+        99,
+        159,
+        174,
+        224,
+        26
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "docs": [
+            "The voucher's current owner, who need not be the player who won it."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mesa",
+          "writable": true,
+          "relations": [
+            "activo",
+            "usdc_activo"
+          ]
+        },
+        {
+          "name": "pull"
+        },
+        {
+          "name": "asset",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "recibo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  105,
+                  98,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "asset"
+              }
+            ]
+          }
+        },
+        {
+          "name": "activo",
+          "docs": [
+            "The token the owner asks for."
+          ]
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "usdc_activo",
+          "docs": [
+            "USDC, where the voucher's `vender` reserve is released."
+          ],
+          "writable": true
+        },
+        {
+          "name": "mpl_core_program",
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u8"
+        },
+        {
+          "name": "min_out",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "cobrar",
+      "discriminator": [
+        99,
+        103,
+        6,
+        178,
+        41,
+        159,
+        23,
+        205
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "docs": [
+            "The voucher's current owner, who need not be the player who won it."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mesa",
+          "writable": true,
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "pull"
+        },
+        {
+          "name": "asset",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "recibo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  105,
+                  98,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "asset"
+              }
+            ]
+          }
+        },
+        {
+          "name": "activo",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "mpl_core_program",
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u8"
+        }
+      ]
+    },
+    {
+      "name": "configurar_activo",
+      "discriminator": [
+        183,
+        18,
+        220,
+        238,
+        71,
+        30,
+        59,
+        231
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa",
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "activo",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "limits",
+          "type": {
+            "defined": {
+              "name": "Limits"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "configurar_mesa",
+      "discriminator": [
+        170,
+        174,
+        75,
+        70,
+        211,
+        223,
+        77,
+        190
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "feeder",
+          "type": {
+            "option": "pubkey"
+          }
+        },
+        {
+          "name": "terms",
+          "type": {
+            "option": {
+              "defined": {
+                "name": "Terms"
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "fondear",
+      "discriminator": [
+        105,
+        12,
+        172,
+        84,
+        243,
+        76,
+        19,
+        81
+      ],
+      "accounts": [
+        {
+          "name": "funder",
+          "signer": true
+        },
+        {
+          "name": "activo"
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "source",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "grifo",
+      "discriminator": [
+        171,
+        46,
+        80,
+        194,
+        73,
+        197,
+        128,
+        127
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "grifo",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  114,
+                  105,
+                  102,
+                  111
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "mint",
+          "docs": [
+            "Classic SPL Token: the gacha takes no other."
+          ],
+          "writable": true
+        },
+        {
+          "name": "uso",
+          "docs": [
+            "Reuse is the point: an existing record only ever adds the cooldown check."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  103,
+                  114,
+                  105,
+                  102,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "token_program",
+          "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
+      "name": "init_mesa",
+      "discriminator": [
+        174,
+        205,
+        114,
+        61,
+        182,
+        60,
+        167,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "machine"
+        },
+        {
+          "name": "usdc_mint"
+        },
+        {
+          "name": "mesa",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  109,
+                  101,
+                  115,
+                  97
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "machine"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "feeder",
+          "type": "pubkey"
+        },
+        {
+          "name": "terms",
+          "type": {
+            "defined": {
+              "name": "Terms"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "pausar",
+      "discriminator": [
+        207,
+        46,
+        7,
+        204,
+        165,
+        7,
+        203,
+        124
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "paused",
+          "type": "bool"
+        }
+      ]
+    },
+    {
+      "name": "post_price",
+      "discriminator": [
+        130,
+        245,
+        138,
+        141,
+        114,
+        50,
+        13,
+        48
+      ],
+      "accounts": [
+        {
+          "name": "feeder",
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa",
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "activo",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "activo"
+          ]
+        }
+      ],
+      "args": [
+        {
+          "name": "price",
+          "type": {
+            "defined": {
+              "name": "Price"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "registrar_activo",
+      "discriminator": [
+        198,
+        251,
+        157,
+        207,
+        183,
+        0,
+        124,
+        198
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa"
+        },
+        {
+          "name": "mint"
+        },
+        {
+          "name": "activo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  116,
+                  105,
+                  118,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              },
+              {
+                "kind": "account",
+                "path": "mint"
+              }
+            ]
+          }
+        },
+        {
+          "name": "vault",
+          "docs": [
+            "Anchor sizes it from the mint's extensions."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  118,
+                  97,
+                  117,
+                  108,
+                  116
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "activo"
+              }
+            ]
+          }
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "mirrors",
+          "type": "pubkey"
+        },
+        {
+          "name": "expo",
+          "type": "i8"
+        },
+        {
+          "name": "limits",
+          "type": {
+            "defined": {
+              "name": "Limits"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "retirar",
+      "discriminator": [
+        52,
+        235,
+        203,
+        198,
+        101,
+        201,
+        49,
+        117
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa",
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "activo"
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "token_program"
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_tier",
+      "discriminator": [
+        197,
+        250,
+        253,
+        88,
+        170,
+        70,
+        237,
+        66
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u8"
+        },
+        {
+          "name": "kind",
+          "type": {
+            "defined": {
+              "name": "TierKind"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "vender",
+      "discriminator": [
+        189,
+        77,
+        168,
+        17,
+        30,
+        7,
+        150,
+        26
+      ],
+      "accounts": [
+        {
+          "name": "owner",
+          "docs": [
+            "The voucher's current owner, who need not be the player who won it."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mesa",
+          "writable": true,
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "pull"
+        },
+        {
+          "name": "asset",
+          "writable": true
+        },
+        {
+          "name": "collection",
+          "writable": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "recibo",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  105,
+                  98,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "asset"
+              }
+            ]
+          }
+        },
+        {
+          "name": "activo",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "destination",
+          "writable": true
+        },
+        {
+          "name": "mpl_core_program",
+          "address": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u8"
+        },
+        {
+          "name": "min_out",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Activo",
+      "discriminator": [
+        129,
+        179,
+        170,
+        183,
+        209,
+        129,
+        181,
+        194
+      ]
+    },
+    {
+      "name": "GrifoUso",
+      "discriminator": [
+        1,
+        69,
+        13,
+        97,
+        135,
+        78,
+        112,
+        170
+      ]
+    },
+    {
+      "name": "Mesa",
+      "discriminator": [
+        99,
+        50,
+        158,
+        102,
+        152,
+        236,
+        215,
+        224
+      ]
+    },
+    {
+      "name": "Recibo",
+      "discriminator": [
+        214,
+        164,
+        106,
+        101,
+        10,
+        108,
+        140,
+        141
+      ]
+    }
+  ],
+  "events": [
+    {
+      "name": "Armed",
+      "discriminator": [
+        66,
+        224,
+        75,
+        177,
+        248,
+        11,
+        231,
+        67
+      ]
+    },
+    {
+      "name": "PauseSet",
+      "discriminator": [
+        175,
+        57,
+        198,
+        136,
+        192,
+        66,
+        204,
+        73
+      ]
+    },
+    {
+      "name": "PricePosted",
+      "discriminator": [
+        166,
+        13,
+        249,
+        195,
+        250,
+        145,
+        213,
+        229
+      ]
+    },
+    {
+      "name": "Settled",
+      "discriminator": [
+        232,
+        210,
+        40,
+        17,
+        142,
+        124,
+        145,
+        238
+      ]
+    },
+    {
+      "name": "Withdrawn",
+      "discriminator": [
+        20,
+        89,
+        223,
+        198,
+        194,
+        124,
+        219,
+        13
+      ]
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "NotAuthority",
+      "msg": "Not the machine's (or the desk's) authority"
+    },
+    {
+      "code": 6001,
+      "name": "NotFeeder",
+      "msg": "Not the desk's price feeder"
+    },
+    {
+      "code": 6002,
+      "name": "InvalidMachine",
+      "msg": "Not a machine of the gacha program, or not laid out as expected"
+    },
+    {
+      "code": 6003,
+      "name": "InvalidPull",
+      "msg": "Not a pull of the gacha program (a pull still delegated to the rollup is not)"
+    },
+    {
+      "code": 6004,
+      "name": "WrongMachine",
+      "msg": "The pull belongs to another machine"
+    },
+    {
+      "code": 6005,
+      "name": "NotClaimed",
+      "msg": "That prize of the pull has not been claimed"
+    },
+    {
+      "code": 6006,
+      "name": "WrongAsset",
+      "msg": "Not the voucher of that pull and index"
+    },
+    {
+      "code": 6007,
+      "name": "NotVoucherOwner",
+      "msg": "The signer does not own the voucher"
+    },
+    {
+      "code": 6008,
+      "name": "MachineIsDraft",
+      "msg": "The machine is still a draft: its tiers can change"
+    },
+    {
+      "code": 6009,
+      "name": "AlreadyArmed",
+      "msg": "The desk is armed: its tiers and rates are frozen"
+    },
+    {
+      "code": 6010,
+      "name": "NotArmed",
+      "msg": "The desk is not armed"
+    },
+    {
+      "code": 6011,
+      "name": "Paused",
+      "msg": "The desk is paused"
+    },
+    {
+      "code": 6012,
+      "name": "InvalidTier",
+      "msg": "Invalid tier"
+    },
+    {
+      "code": 6013,
+      "name": "TierNotConfigured",
+      "msg": "A tier of the machine has no terms"
+    },
+    {
+      "code": 6014,
+      "name": "WrongAssetList",
+      "msg": "A promised asset is missing, repeated or of another desk"
+    },
+    {
+      "code": 6015,
+      "name": "ReserveShort",
+      "msg": "The vault holds less than what is reserved"
+    },
+    {
+      "code": 6016,
+      "name": "WrongKind",
+      "msg": "This exit does not apply to this kind of voucher"
+    },
+    {
+      "code": 6017,
+      "name": "WrongMint",
+      "msg": "The asset is not the one this exit pays"
+    },
+    {
+      "code": 6018,
+      "name": "WindowClosed",
+      "msg": "The window to sell this voucher has closed"
+    },
+    {
+      "code": 6019,
+      "name": "TierSettled",
+      "msg": "Every unit of this tier is already settled"
+    },
+    {
+      "code": 6020,
+      "name": "InvalidConfig",
+      "msg": "Invalid rates, window, bounds or exponent"
+    },
+    {
+      "code": 6021,
+      "name": "MintNotAllowed",
+      "msg": "The mint has an extension or a setting the desk does not accept"
+    },
+    {
+      "code": 6022,
+      "name": "PriceOutOfBounds",
+      "msg": "The price is outside the asset's bounds"
+    },
+    {
+      "code": 6023,
+      "name": "PriceJump",
+      "msg": "The price moved more than the asset's largest jump"
+    },
+    {
+      "code": 6024,
+      "name": "PriceTime",
+      "msg": "The price's time is in the future, too old, or not after the last one"
+    },
+    {
+      "code": 6025,
+      "name": "StalePrice",
+      "msg": "The asset has no fresh price"
+    },
+    {
+      "code": 6026,
+      "name": "AssetInactive",
+      "msg": "The asset is not active"
+    },
+    {
+      "code": 6027,
+      "name": "MultiplierMismatch",
+      "msg": "The mint's multiplier is not the one the price was computed with"
+    },
+    {
+      "code": 6028,
+      "name": "LowLiquidity",
+      "msg": "The asset's market liquidity is below the floor"
+    },
+    {
+      "code": 6029,
+      "name": "PremiumTooHigh",
+      "msg": "The asset trades too far from its reference price"
+    },
+    {
+      "code": 6030,
+      "name": "NotEnoughFree",
+      "msg": "Not enough free inventory"
+    },
+    {
+      "code": 6031,
+      "name": "BelowMinOut",
+      "msg": "The exit pays less than min_out"
+    },
+    {
+      "code": 6032,
+      "name": "ZeroAmount",
+      "msg": "The amount is zero"
+    },
+    {
+      "code": 6033,
+      "name": "MathOverflow",
+      "msg": "Arithmetic overflow"
+    },
+    {
+      "code": 6034,
+      "name": "FaucetCooldown",
+      "msg": "The faucet already served this wallet: try again later"
+    }
+  ],
+  "types": [
+    {
+      "name": "Activo",
+      "docs": [
+        "A token of the desk, USDC included: `[\"activo\", mesa, mint]`. Its vault is `[\"vault\", activo]`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "mirrors",
+            "docs": [
+              "The mainnet mint this one stands for (itself on mainnet)."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "vault",
+            "type": "pubkey"
+          },
+          {
+            "name": "reserved",
+            "docs": [
+              "Raw units promised to vouchers. Free inventory is always `vault.amount - reserved`."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "decimals",
+            "type": "u8"
+          },
+          {
+            "name": "expo",
+            "docs": [
+              "The exponent of every price of this asset, fixed at registration (-15 to 0)."
+            ],
+            "type": "i8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "limits",
+            "type": {
+              "defined": {
+                "name": "Limits"
+              }
+            }
+          },
+          {
+            "name": "price",
+            "docs": [
+              "`price.price == 0`: none posted since the limits last changed."
+            ],
+            "type": {
+              "defined": {
+                "name": "Price"
+              }
+            }
+          },
+          {
+            "name": "anchor_price",
+            "docs": [
+              "The price the band is measured from, and the chain's time when it was set. Replaced by the",
+              "first post an hour later, so posting often does not walk the price any faster."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "anchor_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Armed",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "machine",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Exit",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Cobrar"
+          },
+          {
+            "name": "Vender"
+          },
+          {
+            "name": "Cambiar"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GrifoUso",
+      "docs": [
+        "When a wallet last used the faucet of a mint: `[\"grifo\", mint, player]`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "last_at",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Limits",
+      "docs": [
+        "The price limits of an asset. The authority may change them at any time; no promised payment",
+        "depends on them."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "active",
+            "docs": [
+              "Whether `cambiar` may pay with this asset."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "min_price",
+            "type": "u64"
+          },
+          {
+            "name": "max_price",
+            "type": "u64"
+          },
+          {
+            "name": "max_jump_bps",
+            "docs": [
+              "The largest move in an hour, in basis points of the price the band is anchored to. The band",
+              "widens by as much for every further hour without a post it accepts: `price::within_band`."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "max_age_secs",
+            "type": "u32"
+          },
+          {
+            "name": "min_liquidity_usd",
+            "docs": [
+              "The market liquidity, in whole USD, below which `cambiar` refuses. 0: no floor."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "max_premium_bps",
+            "docs": [
+              "The largest gap between price and reference price, in basis points. 0: not checked."
+            ],
+            "type": "u16"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Mesa",
+      "docs": [
+        "The desk of one gacha machine: `[\"mesa\", machine]`. Owns the vaults."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "docs": [
+              "The machine's authority."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "feeder",
+            "type": "pubkey"
+          },
+          {
+            "name": "machine",
+            "type": "pubkey"
+          },
+          {
+            "name": "collection",
+            "docs": [
+              "The machine's Core collection."
+            ],
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "terms",
+            "type": {
+              "defined": {
+                "name": "Terms"
+              }
+            }
+          },
+          {
+            "name": "armed",
+            "type": "bool"
+          },
+          {
+            "name": "paused",
+            "docs": [
+              "Stops `cambiar` only."
+            ],
+            "type": "bool"
+          },
+          {
+            "name": "tier_count",
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          },
+          {
+            "name": "tiers",
+            "type": {
+              "array": [
+                {
+                  "defined": {
+                    "name": "Tier"
+                  }
+                },
+                6
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "PauseSet",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "paused",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Price",
+      "docs": [
+        "What the feeder posts. Both prices are USD per 10^decimals RAW units, times 10^-expo: for a",
+        "scaled mint, the market price of one displayed token times the multiplier."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "price",
+            "type": "u64"
+          },
+          {
+            "name": "reference",
+            "docs": [
+              "A stock's own market price, same unit. 0: none."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "liquidity_usd",
+            "type": "u64"
+          },
+          {
+            "name": "observed_at",
+            "docs": [
+              "When the source observed the price (unix seconds)."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "multiplier_bits",
+            "docs": [
+              "The f64 bits of the mint's multiplier that `price` includes; those of 1.0 for a mint without one."
+            ],
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PricePosted",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "activo",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "price",
+            "type": {
+              "defined": {
+                "name": "Price"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "Recibo",
+      "docs": [
+        "One settled voucher: `[\"recibo\", asset]`. Never closed, so an asset settles once, ever."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          },
+          {
+            "name": "settled_at",
+            "type": "i64"
+          },
+          {
+            "name": "tier",
+            "type": "u8"
+          },
+          {
+            "name": "exit",
+            "type": {
+              "defined": {
+                "name": "Exit"
+              }
+            }
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Settled",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "tier",
+            "type": "u8"
+          },
+          {
+            "name": "exit",
+            "type": {
+              "defined": {
+                "name": "Exit"
+              }
+            }
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Terms",
+      "docs": [
+        "The rates and the sale window. Frozen by `armar`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vender_bps",
+            "type": "u16"
+          },
+          {
+            "name": "cambiar_bps",
+            "type": "u16"
+          },
+          {
+            "name": "window_secs",
+            "docs": [
+              "Seconds after `Pull.fulfilled_at` during which `vender` is open."
+            ],
+            "type": "u32"
+          }
+        ]
+      }
+    },
+    {
+      "name": "Tier",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "cap",
+            "docs": [
+              "The machine's cap for this tier, copied by `armar`."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "settled",
+            "docs": [
+              "Vouchers of this tier settled at the desk, by any exit."
+            ],
+            "type": "u32"
+          },
+          {
+            "name": "kind",
+            "type": {
+              "defined": {
+                "name": "TierKind"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "TierKind",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          {
+            "name": "Unset"
+          },
+          {
+            "name": "Physical",
+            "fields": [
+              {
+                "name": "value",
+                "type": "u64"
+              }
+            ]
+          },
+          {
+            "name": "Fungible",
+            "fields": [
+              {
+                "name": "mint",
+                "type": "pubkey"
+              },
+              {
+                "name": "amount",
+                "type": "u64"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "Withdrawn",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "constants": [
+    {
+      "name": "ACTIVO_SEED",
+      "type": "bytes",
+      "value": "[97, 99, 116, 105, 118, 111]"
+    },
+    {
+      "name": "GRIFO_AMOUNT",
+      "docs": [
+        "150 test USDC: ten pulls at 15."
+      ],
+      "type": "u64",
+      "value": "150000000"
+    },
+    {
+      "name": "GRIFO_COOLDOWN_SECS",
+      "type": "i64",
+      "value": "28800"
+    },
+    {
+      "name": "GRIFO_SEED",
+      "type": "bytes",
+      "value": "[103, 114, 105, 102, 111]"
+    },
+    {
+      "name": "MESA_SEED",
+      "type": "bytes",
+      "value": "[109, 101, 115, 97]"
+    },
+    {
+      "name": "RECIBO_SEED",
+      "type": "bytes",
+      "value": "[114, 101, 99, 105, 98, 111]"
+    },
+    {
+      "name": "VAULT_SEED",
+      "type": "bytes",
+      "value": "[118, 97, 117, 108, 116]"
+    }
+  ]
+}

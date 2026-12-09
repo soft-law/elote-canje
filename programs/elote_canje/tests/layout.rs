@@ -94,3 +94,41 @@ fn the_offsets_match_what_the_binary_writes() {
     let names: Vec<_> = vales[..2].iter().map(|v| gacha::asset_name(&env.svm.get_account(&v.asset).unwrap().data)).collect();
     assert_eq!(names, ["nivel-1 #1", "nivel-2 #1"], "claim read the tiers where the desk does");
 }
+
+/// `tirar_con_puntos` calls `buy_pull` with bytes laid out by hand: its discriminator, `Currency::Usdc`
+/// and its accounts' order and roles, against the IDL.
+#[test]
+fn buy_pull_is_called_as_the_gachas_idl_says() {
+    let idl: Value = serde_json::from_slice(&gacha::file("idl/tequila_gacha.json")).unwrap();
+    let ix = idl["instructions"].as_array().unwrap().iter().find(|i| i["name"] == "buy_pull").unwrap();
+    let disc: Vec<u8> = ix["discriminator"].as_array().unwrap().iter().map(|b| b.as_u64().unwrap() as u8).collect();
+    assert_eq!(disc, at::BUY_PULL_DISCRIMINATOR);
+    assert_eq!(gacha::disc("global", "buy_pull"), at::BUY_PULL_DISCRIMINATOR);
+    let args: Vec<_> = ix["args"].as_array().unwrap().iter().map(|a| (a["name"].as_str().unwrap(), a["type"].to_string())).collect();
+    assert_eq!(args, [("currency", r#"{"defined":{"name":"Currency"}}"#.into()), ("count", r#""u8""#.into()), ("max_price_total", r#""u64""#.into())]);
+    let currency = idl["types"].as_array().unwrap().iter().find(|t| t["name"] == "Currency").unwrap();
+    assert_eq!(currency["type"]["variants"][usize::from(at::CURRENCY_USDC)]["name"], "Usdc");
+    let accounts: Vec<_> = ix["accounts"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|a| (a["name"].as_str().unwrap(), a["writable"] == true, a["signer"] == true))
+        .collect();
+    assert_eq!(
+        accounts,
+        [
+            ("player", true, true),
+            ("machine", true, false),
+            ("player_state", true, false),
+            ("pull", true, false),
+            ("seller", true, false),
+            ("system_program", false, false),
+            ("player_usdc", true, false),
+            ("seller_usdc", true, false),
+            ("usdc_mint", false, false),
+            ("token_program", false, false),
+        ],
+        "the order and roles in gacha::buy_pull"
+    );
+    assert_eq!(at::PACK_COUNTS, [1, 3, 5]);
+}
