@@ -2,6 +2,9 @@
  * Machine #4, every number in one place. Before opening: change a number, then run
  * `montar mesa --recotizar` and `montar fondear` again. After opening, tiers, rates and window are frozen.
  */
+import catalogo from "../precios/catalogo.json";
+import { fichaDe, type ActivoCatalogo } from "../precios/catalogo.ts";
+
 const USDC = 1_000_000n;
 
 /** Until the art is approved. Same length as a real Pinata URI, so the rent figures hold. */
@@ -13,6 +16,37 @@ export type Ficha = {
   /** What vouchers and `cambiar` pay with. Absent for USDC. */
   precio?: { activo: string; maxJumpBps: number; minBps: bigint; maxBps: bigint; libreUsd: bigint };
 };
+
+/** The seven tokens machine #4 opened with. Their seeds give their mints: never change them. */
+const SIETE: Ficha[] = [
+  { semilla: "elote-m4-usdc", nombre: "Test USDC, no value", simbolo: "tUSDC", imita: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", decimales: 6 },
+  {
+    semilla: "elote-m4-bonk", nombre: "Test BONK, no value", simbolo: "tBONK", imita: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", decimales: 5,
+    precio: { activo: "BONK", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 100_000n * USDC },
+  },
+  {
+    semilla: "elote-m4-wif", nombre: "Test WIF, no value", simbolo: "tWIF", imita: "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm", decimales: 6,
+    precio: { activo: "WIF", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 100_000n * USDC },
+  },
+  {
+    semilla: "elote-m4-nvda", nombre: "Test NVIDIA, no value", simbolo: "tNVDA", imita: "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh", decimales: 8, token2022: true,
+    precio: { activo: "NVDAx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
+  },
+// For `cambiar` only: no tier pays them. Registered on the armed desk (registrar_activo does not need a draft),
+// so the machine's prizes, odds and reserve do not change. Bounds as for NVIDIA; gold and the index move less.
+  {
+    semilla: "elote-m4-xaut", nombre: "Test Gold, no value", simbolo: "tXAUT", imita: "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P", decimales: 6,
+    precio: { activo: "XAUt0", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
+  },
+  {
+    semilla: "elote-m4-spy", nombre: "Test S&P 500, no value", simbolo: "tSPY", imita: "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W", decimales: 8, token2022: true,
+    precio: { activo: "SPYx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
+  },
+  {
+    semilla: "elote-m4-tsla", nombre: "Test Tesla, no value", simbolo: "tTSLA", imita: "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB", decimales: 8, token2022: true,
+    precio: { activo: "TSLAx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
+  },
+];
 
 export const MAQUINA = {
   id: 4,
@@ -51,33 +85,6 @@ export const MAQUINA = {
    * many wallets, and an empty inventory would stop `cambiar` during judging. On mainnet it must be small: it is
    * the most a leaked feeder key can take. `montar fondear` refills it.
    */
-  fichas: [
-    { semilla: "elote-m4-usdc", nombre: "Test USDC, no value", simbolo: "tUSDC", imita: "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v", decimales: 6 },
-    {
-      semilla: "elote-m4-bonk", nombre: "Test BONK, no value", simbolo: "tBONK", imita: "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263", decimales: 5,
-      precio: { activo: "BONK", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 100_000n * USDC },
-    },
-    {
-      semilla: "elote-m4-wif", nombre: "Test WIF, no value", simbolo: "tWIF", imita: "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm", decimales: 6,
-      precio: { activo: "WIF", maxJumpBps: 3_000, minBps: 6_000n, maxBps: 16_700n, libreUsd: 100_000n * USDC },
-    },
-    {
-      semilla: "elote-m4-nvda", nombre: "Test NVIDIA, no value", simbolo: "tNVDA", imita: "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh", decimales: 8, token2022: true,
-      precio: { activo: "NVDAx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
-    },
-    // For `cambiar` only: no tier pays them. Registered on the armed desk (registrar_activo does not need a draft),
-    // so the machine's prizes, odds and reserve do not change. Bounds as for NVIDIA; gold and the index move less.
-    {
-      semilla: "elote-m4-xaut", nombre: "Test Gold, no value", simbolo: "tXAUT", imita: "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P", decimales: 6,
-      precio: { activo: "XAUt0", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
-    },
-    {
-      semilla: "elote-m4-spy", nombre: "Test S&P 500, no value", simbolo: "tSPY", imita: "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W", decimales: 8, token2022: true,
-      precio: { activo: "SPYx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
-    },
-    {
-      semilla: "elote-m4-tsla", nombre: "Test Tesla, no value", simbolo: "tTSLA", imita: "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB", decimales: 8, token2022: true,
-      precio: { activo: "TSLAx", maxJumpBps: 1_500, minBps: 8_000n, maxBps: 12_500n, libreUsd: 100_000n * USDC },
-    },
-  ] as Ficha[],
+  /** Machine #4's seven, then one per asset of the catalog (precios/catalogo.json), each a test mint shared by every desk. */
+  fichas: [...SIETE, ...(catalogo.activos as ActivoCatalogo[]).filter((a) => !SIETE.some((f) => f.imita === a.mint)).map(fichaDe)],
 };

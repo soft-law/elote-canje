@@ -4,7 +4,10 @@ export type Plan = "keyless" | "demo" | "pro";
 export type Config = { plan: Plan; clave?: string };
 export type Observacion = { usd: Precio; actualizadoEn: number };
 export type Referencia = { precio: Precio; mercados: number };
-export type Mercado = { volumen24h: number | null; capitalizacion: number | null; vistoDesde: string | null };
+export type Candidato = { id: string; simbolo: string; nombre: string; imagen: string | null };
+export type Rwa = { id: string; nombre: string; clase: string; imagen: string | null };
+export type TokenRwa = { id: string; simbolo: string; nombre: string; mint: string; emisor: string };
+export type Mercado = { volumen24h: number | null; capitalizacion: number | null; vistoDesde: string | null; nombre?: string; imagen?: string | null };
 
 export class ErrorConfig extends Error {}
 export class ErrorCoinGecko extends Error {
@@ -20,7 +23,8 @@ const CABECERA = { keyless: null, demo: "x-cg-demo-api-key", pro: "x-cg-pro-api-
 
 export function configDesdeEnv(env: Record<string, string | undefined>): Config {
   const clave = env.COINGECKO_API_KEY?.trim() || undefined;
-  const texto = env.COINGECKO_PLAN?.trim().toLowerCase() || (clave ? "" : "keyless");
+  // A key alone is the Analyst (pro) key: the restart command sets only COINGECKO_API_KEY.
+  const texto = env.COINGECKO_PLAN?.trim().toLowerCase() || (clave ? "pro" : "keyless");
   const plan = texto === "analyst" ? "pro" : texto;
   if (plan !== "keyless" && plan !== "demo" && plan !== "pro") throw new ErrorConfig("COINGECKO_PLAN must be keyless, demo or pro");
   if (plan === "keyless") return { plan };
@@ -54,7 +58,7 @@ export class CoinGecko {
     return new Map(
       r.map(objeto).map((m) => {
         const fechas = [m.ath_date, m.atl_date].filter((f): f is string => typeof f === "string" && !Number.isNaN(Date.parse(f)));
-        return [String(m.id), { volumen24h: numero(m.total_volume), capitalizacion: numero(m.market_cap), vistoDesde: fechas.sort()[0] ?? null }];
+        return [String(m.id), { volumen24h: numero(m.total_volume), capitalizacion: numero(m.market_cap), vistoDesde: fechas.sort()[0] ?? null, nombre: String(m.name), imagen: typeof m.image === "string" ? m.image : null }];
       }),
     );
   }
@@ -71,15 +75,39 @@ export class CoinGecko {
     );
   }
 
-  /** Needs a key. USD held in all pools on the token's own side. */
+  /** Needs a key. USD held in all pools on the token's own side. 30 mints per call, the API's limit. */
   async liquidez(mints: string[]): Promise<Map<string, number | null>> {
-    const r = objeto(await this.#pedir(`onchain/networks/solana/tokens/multi/${mints.join(",")}`));
-    return new Map(
-      lista(r.data ?? []).map((d) => {
+    const todo = new Map<string, number | null>();
+    for (let i = 0; i < mints.length; i += 30) {
+      const r = objeto(await this.#pedir(`onchain/networks/solana/tokens/multi/${mints.slice(i, i + 30).join(",")}`));
+      for (const d of lista(r.data ?? [])) {
         const a = objeto(objeto(d).attributes ?? {});
-        return [String(a.address), numero(a.total_reserve_in_usd)];
-      }),
-    );
+        todo.set(String(a.address), numero(a.total_reserve_in_usd));
+      }
+    }
+    return todo;
+  }
+
+  /** The largest coins of a category (e.g. solana-meme-coins), by market cap. */
+  async categoria(categoria: string, cuantos: number): Promise<Candidato[]> {
+    const r = lista(await this.#pedir("coins/markets", { vs_currency: "usd", category: categoria, order: "market_cap_desc", per_page: String(cuantos) }));
+    return r.map(objeto).map((m) => ({ id: String(m.id), simbolo: String(m.symbol), nombre: String(m.name), imagen: typeof m.image === "string" ? m.image : null }));
+  }
+
+  /** The largest tokenized assets (stocks, ETFs, commodities) by tokenized market cap. */
+  async rwas(cuantos: number): Promise<Rwa[]> {
+    const r = lista(await this.#pedir("rwas/markets", { per_page: String(cuantos) }));
+    return r.map(objeto).map((m) => ({ id: String(m.id), nombre: String(m.name), clase: String(m.asset_type), imagen: typeof m.image === "string" ? m.image : null }));
+  }
+
+  /** The tokens of one tokenized asset that have a Solana mint, with their issuer. */
+  async tokensSolana(rwaId: string): Promise<TokenRwa[]> {
+    const r = objeto(await this.#pedir(`rwas/${rwaId}`, { tokens: "true" }));
+    return lista(r.tokens ?? []).map(objeto).flatMap((t) => {
+      const mint = objeto(t.platforms ?? {}).solana;
+      if (typeof mint !== "string" || !mint) return [];
+      return [{ id: String(t.id), simbolo: String(t.symbol), nombre: String(t.name), mint, emisor: String(objeto(t.issuer_details ?? {}).id ?? "") }];
+    });
   }
 
   /** Needs a key. Percentage of supply in the top 10 wallets, exchanges and treasuries included. */

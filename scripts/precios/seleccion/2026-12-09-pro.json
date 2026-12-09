@@ -1,0 +1,5993 @@
+{
+  "generado": "2026-12-09T17:12:57.827Z",
+  "plan": "pro",
+  "umbrales": {
+    "memecoin": {
+      "liquidez": 1000000,
+      "volumen24h": 3000000,
+      "dias": 180,
+      "top10": 60
+    },
+    "accion": {
+      "liquidez": 500000,
+      "volumen24h": 1000000,
+      "dias": 180,
+      "top10": null
+    },
+    "materia": {
+      "liquidez": 500000,
+      "volumen24h": 1000000,
+      "dias": 180,
+      "top10": null
+    }
+  },
+  "pesos": {
+    "liquidez": 30,
+    "volumen": 25,
+    "edad": 15,
+    "duenos": 20,
+    "autoridad": 10
+  },
+  "avisos": [
+    "silver (commodity): no Solana token",
+    "cea-industries (stock): no Solana token",
+    "ishares-treasury-bond-0-1yr-ucits-etf (etf): no Solana token",
+    "axe-compute (stock): no Solana token"
+  ],
+  "eleccion": {
+    "elegidos": [
+      "bonk",
+      "dogwifcoin",
+      "nvidia-xstock",
+      "tesla-xstock",
+      "sp500-xstock",
+      "tether-gold-tokens",
+      "pudgy-penguins",
+      "useless-3",
+      "fartcoin",
+      "moo-deng",
+      "popcat",
+      "circle-xstock",
+      "microstrategy-xstock",
+      "nasdaq-xstock",
+      "alphabet-xstock",
+      "coinbase-xstock",
+      "meta-xstock",
+      "robinhood-xstock"
+    ],
+    "excluidos": [
+      {
+        "id": "official-trump",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "peanut-the-squirrel",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "apple-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "dog-go-to-the-moon-rune",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "comedian",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "melania-meme",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "baby-doge-coin",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "book-of-meme",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "cat-in-a-dogs-world",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "zerebro",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "troll-2",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "neet",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "moonbirds",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "super-inu-2",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "anonymous-cat",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "gigachad-2",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "theros",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "haroldonsol",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "act-i-the-ai-prophecy",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "fartboy",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "tdccp",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "catwifhat-2",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "goatseus-maximus",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "pippin",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "the-black-bull",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "jobcoin-2",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "bertram-the-pomeranian",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "pepecoin-2",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "vine",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "big-dog-fink",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "chill-guy",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "ponke",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "slerf",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "buttcoin-7",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "georgeplaysclashroyale",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "unicorn-fart-dust",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "mcdull",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "wen-4",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "aura-on-sol",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "bobo-coin-2",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "stairway-to-gold",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "would",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "dogwifjob",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "sosana",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "giveback",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "cartoon-money",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "crow-with-knife",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "knots",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "purple-pepe",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "pumpstop",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "official-fo",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "daddy-tate",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "fwog",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "barking-puppy",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "8-bit-coin",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "cryptocurrency-coin",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "rage-guy",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "tsuki",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "michi",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "tung-tung-tung-sahur-2",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "snap-kero",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "bluzo",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "pwease",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "scamcoin",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "the-last-play",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "richquack",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "gme",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "kori",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "manifesting",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "mori-coin",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "ben-pasternak",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "slothana",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "hodl-7",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "pois",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "spacex-xstocks",
+        "razon": "PROVISIONAL in the screen"
+      },
+      {
+        "id": "strategy-pp-variable-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "micron-technology-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "direxion-semiconductor-bull-3x-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "anthropic-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "intel-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "nebius-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "sandisk-corporation-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "amazon-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "tqqq-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "sk-hynix-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "ishares-0-3-month-treasury-bond-etf-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "gold-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "ishares-silver-trust-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "tsmc-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "microsoft-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "marvell-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "broadcom-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "hims-hers-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "bitmine-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "amd-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "oracle-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "storage-etf-roundhill-xstock",
+        "razon": "PROVISIONAL in the screen"
+      },
+      {
+        "id": "korea-3x-long-etf-xstock",
+        "razon": "PROVISIONAL in the screen"
+      },
+      {
+        "id": "gamestop-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "palantir-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "sndk-2x-long-etf-xstock",
+        "razon": "PROVISIONAL in the screen"
+      },
+      {
+        "id": "sofi-technologies-xstock",
+        "razon": "PROVISIONAL in the screen"
+      },
+      {
+        "id": "ishares-msci-south-korea-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "core-msci-emerging-markets-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "coherent-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "applied-optoelectronics-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "netflix-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "asml-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "iren-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "international-business-machines-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "cerebras-systems-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "take-two-interactive-software-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "mcdonald-s-xstock",
+        "razon": "FAIL in the screen"
+      },
+      {
+        "id": "qualcomm-xstock",
+        "razon": "PROVISIONAL in the screen"
+      },
+      {
+        "id": "applovin-xstock",
+        "razon": "FAIL in the screen"
+      }
+    ],
+    "avisos": [
+      "NVDAx (nvidia-xstock) is live and did not pass today (PROVISIONAL): kept, review it"
+    ]
+  },
+  "activos": [
+    {
+      "simbolo": "BONK",
+      "id": "bonk",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263",
+      "nombre": "Bonk",
+      "imagen": "https://coin-images.coingecko.com/coins/images/28600/large/bonk.jpg?1696527587",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 70,
+      "cobertura": 100,
+      "razones": [],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 17260329,
+        "capitalizacion": 170442594,
+        "vistoDesde": "2022-12-29T14:48:46.000Z",
+        "liquidez": 1321455.2008099707,
+        "top10": 40.9649,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "WIF",
+      "id": "dogwifcoin",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm",
+      "nombre": "dogwifhat",
+      "imagen": "https://coin-images.coingecko.com/coins/images/33566/large/dogwifhat.jpg?1702499428",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 75,
+      "cobertura": 100,
+      "razones": [],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 31034266,
+        "capitalizacion": 115056161,
+        "vistoDesde": "2023-12-12T23:13:50.000Z",
+        "liquidez": 2391889.333865371,
+        "top10": 44.9029,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "TRUMP",
+      "id": "official-trump",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN",
+      "nombre": "Official Trump",
+      "imagen": "https://coin-images.coingecko.com/coins/images/53746/large/trump.png?1737171561",
+      "politico": true,
+      "veredicto": "FAIL",
+      "puntaje": 78,
+      "cobertura": 100,
+      "razones": [
+        "top 10 wallets hold 87.6339%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 67017713,
+        "capitalizacion": 226085963,
+        "vistoDesde": "2025-01-19T03:50:34.000Z",
+        "liquidez": 4285371.93896253,
+        "top10": 87.6339,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "PENGU",
+      "id": "pudgy-penguins",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv",
+      "nombre": "Pudgy Penguins",
+      "imagen": "https://coin-images.coingecko.com/coins/images/52622/large/PUDGY_PENGUINS_PENGU_PFP.png?1733809110",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 75,
+      "cobertura": 100,
+      "razones": [],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 57445506,
+        "capitalizacion": 208392956,
+        "vistoDesde": "2024-12-17T05:05:22.000Z",
+        "liquidez": 2274770.6628766847,
+        "top10": 42.9827,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "FARTCOIN",
+      "id": "fartcoin",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump",
+      "nombre": "Fartcoin",
+      "imagen": "https://coin-images.coingecko.com/coins/images/50891/large/fart.jpg?1729503972",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 81,
+      "cobertura": 100,
+      "razones": [],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 10034237,
+        "capitalizacion": 56325901,
+        "vistoDesde": "2024-10-29T23:56:04.000Z",
+        "liquidez": 4250530.205682534,
+        "top10": 31.1612,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "USELESS",
+      "id": "useless-3",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk",
+      "nombre": "Useless Coin",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55684/large/coingeckoupdate.png?1755203747",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 64,
+      "cobertura": 100,
+      "razones": [],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 8408208,
+        "capitalizacion": 82826343,
+        "vistoDesde": "2025-06-05T03:05:59.000Z",
+        "liquidez": 2205927.721727903,
+        "top10": 39.447,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "PNUT",
+      "id": "peanut-the-squirrel",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "2qEHjDLDLbuBgRYvsxhc5D6uDWAivNFZGan56P1tpump",
+      "nombre": "Peanut the Squirrel",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51301/large/Peanut_the_Squirrel.png?1734941241",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 55,
+      "cobertura": 100,
+      "razones": [
+        "top 10 wallets hold 72.3254%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 8340328,
+        "capitalizacion": 23930375,
+        "vistoDesde": "2024-11-13T17:20:47.000Z",
+        "liquidez": 1784955.4566752268,
+        "top10": 72.3254,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "POPCAT",
+      "id": "popcat",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr",
+      "nombre": "Popcat",
+      "imagen": "https://coin-images.coingecko.com/coins/images/33760/large/image.jpg?1702964227",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 69,
+      "cobertura": 100,
+      "razones": [],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4629568,
+        "capitalizacion": 24642265,
+        "vistoDesde": "2024-01-05T07:34:24.000Z",
+        "liquidez": 4147143.692384752,
+        "top10": 41.6125,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "NVDAx",
+      "id": "nvidia-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh",
+      "rwaId": "nvidia",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "NVIDIA xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55633/large/Ticker_NVDA__Company_Name_NVIDIA_Corp__size_200x200_2x.png?1746862704",
+      "politico": false,
+      "veredicto": "PROVISIONAL",
+      "puntaje": 100,
+      "cobertura": 79,
+      "razones": [
+        "age not available (only 64 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 11522450,
+        "capitalizacion": 126736697,
+        "vistoDesde": "2026-10-06T15:01:30.000Z",
+        "liquidez": 4118730.3751165415,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0028200945446666"
+      }
+    },
+    {
+      "simbolo": "TSLAx",
+      "id": "tesla-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB",
+      "rwaId": "tesla",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Tesla xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55638/large/Ticker_TSLA__Company_Name_Tesla_Inc.__size_200x200_2x.png?1746863299",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 92,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 7248413,
+        "capitalizacion": 57209410,
+        "vistoDesde": "2025-07-07T06:00:30.000Z",
+        "liquidez": 2025691.2626115712,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "SPYx",
+      "id": "sp500-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W",
+      "rwaId": "spdr-s-p-500-etf-trust",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "SP500 xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/66695/large/Ticker_SPX__Company_Name_SP500__size_200x200_2x.png?1750266819",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 100,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 5035094,
+        "capitalizacion": 81953253,
+        "vistoDesde": "2025-07-02T15:29:47.000Z",
+        "liquidez": 2580174.386987798,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.007474126658766"
+      }
+    },
+    {
+      "simbolo": "AAPLx",
+      "id": "apple-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsbEhLAtcf6HdfpFZ5xEMdqW8nfAvcsP5bdudRLJzJp",
+      "rwaId": "apple",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Apple xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55586/large/Ticker_AAPL__Company_Name_Apple_Inc.__size_200x200_2x.png?1746807196",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 63,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $419k under $500k",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4760004,
+        "capitalizacion": 12759694,
+        "vistoDesde": "2025-08-01T09:18:47.000Z",
+        "liquidez": 419200.58768633555,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0038023030588032"
+      }
+    },
+    {
+      "simbolo": "GOOGLx",
+      "id": "alphabet-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN",
+      "rwaId": "alphabet-class-a",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Alphabet xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55610/large/Ticker_GOOG__Company_Name_Alphabet_Inc.__size_200x200_2x.png?1746858803",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 80,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 5357561,
+        "capitalizacion": 64411020,
+        "vistoDesde": "2025-07-02T03:04:28.000Z",
+        "liquidez": 1359634.9993398637,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0029181453141018"
+      }
+    },
+    {
+      "simbolo": "XAUt0",
+      "id": "tether-gold-tokens",
+      "tipo": "materia",
+      "clase": "commodity",
+      "mint": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P",
+      "rwaId": "gold",
+      "emisor": "tether-ecosystem",
+      "nombre": "Tether Gold Tokens",
+      "imagen": "https://coin-images.coingecko.com/coins/images/66560/large/XAUt0_Token_Icon_Gold.png?1749747942",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 47,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1496516,
+        "capitalizacion": 107866046,
+        "vistoDesde": "2025-07-29T06:43:24.000Z",
+        "liquidez": 892937.6905912582,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "DOG",
+      "id": "dog-go-to-the-moon-rune",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "dog1viwbb2vWDpER5FrJ4YFG6gq6XuyFohUe9TXN65u",
+      "nombre": "Dog (Bitcoin)",
+      "imagen": "https://coin-images.coingecko.com/coins/images/37352/large/DOGGOTOTHEMOON.png?1714096969",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 26,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $55k under $1.0M",
+        "24h volume $327k under $3.0M",
+        "top 10 wallets hold 97.6692%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 326857,
+        "capitalizacion": 65228657,
+        "vistoDesde": "2024-12-11T08:05:38.000Z",
+        "liquidez": 55192.82252833687,
+        "top10": 97.6692,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BAN",
+      "id": "comedian",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "9PR7nCP9DpcUotnDPVLUBUZKu5WAYkwrCUx9wDnSpump",
+      "nombre": "Comedian",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51100/large/ban.jpg?1730085215",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 54,
+      "cobertura": 100,
+      "razones": [
+        "top 10 wallets hold 60.9849%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 8819369,
+        "capitalizacion": 58598493,
+        "vistoDesde": "2024-10-28T20:34:36.000Z",
+        "liquidez": 1105202.0215806565,
+        "top10": 60.9849,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "MELANIA",
+      "id": "melania-meme",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "FUAfBo2jgks6gB4Z4LfZkqSZgzNucisEHqnNebaRxM1P",
+      "nombre": "Melania Meme",
+      "imagen": "https://coin-images.coingecko.com/coins/images/53775/large/melania-meme.png?1737329885",
+      "politico": true,
+      "veredicto": "FAIL",
+      "puntaje": 64,
+      "cobertura": 100,
+      "razones": [
+        "top 10 wallets hold 90.4043%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4478788,
+        "capitalizacion": 44735701,
+        "vistoDesde": "2025-01-19T23:00:55.000Z",
+        "liquidez": 5240447.998675006,
+        "top10": 90.4043,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BABYDOGE",
+      "id": "baby-doge-coin",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "7dUKUopcNWW6CcU4eRxCHh1uiMh32zDrmGf6ufqhxann",
+      "nombre": "Baby Doge Coin",
+      "imagen": "https://coin-images.coingecko.com/coins/images/16125/large/babydoge.jpg?1696515731",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 28,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $100k under $1.0M",
+        "24h volume $1.3M under $3.0M",
+        "top 10 wallets hold 99.6789%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1337978,
+        "capitalizacion": 40409067,
+        "vistoDesde": "2021-06-08T18:48:21.000Z",
+        "liquidez": 100265.41439468262,
+        "top10": 99.6789,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 1,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BOME",
+      "id": "book-of-meme",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "ukHH6c7mMyiWCf1b9pnWe25TSpkDDt3H5pQZgZ74J82",
+      "nombre": "BOOK OF MEME",
+      "imagen": "https://coin-images.coingecko.com/coins/images/36071/large/bome.png?1710407255",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 69,
+      "cobertura": 100,
+      "razones": [
+        "top 10 wallets hold 70.4129%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 7366403,
+        "capitalizacion": 28828531,
+        "vistoDesde": "2024-03-14T02:17:29.000Z",
+        "liquidez": 4266499.985969403,
+        "top10": 70.4129,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "MOODENG",
+      "id": "moo-deng",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY",
+      "nombre": "Moo Deng",
+      "imagen": "https://coin-images.coingecko.com/coins/images/50264/large/MOODENG.jpg?1726726975",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 49,
+      "cobertura": 100,
+      "razones": [],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4114495,
+        "capitalizacion": 26124104,
+        "vistoDesde": "2024-09-20T05:55:20.000Z",
+        "liquidez": 1460926.0152529306,
+        "top10": 58.5375,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "MEW",
+      "id": "cat-in-a-dogs-world",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "MEW1gQWJ3nEXg2qgERiKu7FAFj79PHvQVREQUzScPP5",
+      "nombre": "cat in a dogs world",
+      "imagen": "https://coin-images.coingecko.com/coins/images/36440/large/MEW.png?1711442286",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 50,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $1.4M under $3.0M",
+        "top 10 wallets hold 77.3999%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1385121,
+        "capitalizacion": 23412412,
+        "vistoDesde": "2024-11-17T08:03:04.000Z",
+        "liquidez": 3091054.372979635,
+        "top10": 77.3999,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "ZEREBRO",
+      "id": "zerebro",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "8x5VqbHA8D7NkD52uNuS5nnt3PwA8pLD34ymskeSo2Wn",
+      "nombre": "Zerebro",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51289/large/zerebro_2.png?1730588883",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 49,
+      "cobertura": 100,
+      "razones": [
+        "top 10 wallets hold 74.9499%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 5727540,
+        "capitalizacion": 22912927,
+        "vistoDesde": "2024-11-03T00:34:49.000Z",
+        "liquidez": 1507101.7714757137,
+        "top10": 74.9499,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "TROLL",
+      "id": "troll-2",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "5UUH9RTDiSpq6HKS6bp4NdU9PNJpXRXuiw6ShBTBhgH2",
+      "nombre": "TROLL",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55282/large/Untitled_design.png?1777015928",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 47,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $1.1M under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1080333,
+        "capitalizacion": 21358398,
+        "vistoDesde": "2025-04-21T19:50:51.000Z",
+        "liquidez": 1108439.9227180257,
+        "top10": 30.5435,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "NEET",
+      "id": "neet",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "Ce2gx9KGXJ6C9Mp5b5x1sn9Mg87JwEbrQby4Zqo3pump",
+      "nombre": "Not in Employment, Education, or Training",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55411/large/neet.jpg?1745850587",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 49,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $736k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 736325,
+        "capitalizacion": 21149461,
+        "vistoDesde": "2025-06-13T08:50:55.000Z",
+        "liquidez": 1078360.9580839493,
+        "top10": 19.4907,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BIRB",
+      "id": "moonbirds",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "G7vQWurMkMMm2dU3iZpXYFTHT9Biio4F4gZCrwFpKNwG",
+      "nombre": "Moonbirds",
+      "imagen": "https://coin-images.coingecko.com/coins/images/69732/large/birb-logo.jpg?1759413928",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 33,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $378k under $1.0M",
+        "24h volume $1.9M under $3.0M",
+        "top 10 wallets hold 88.3914%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1928990,
+        "capitalizacion": 16926819,
+        "vistoDesde": "2026-02-03T01:15:57.000Z",
+        "liquidez": 377720.7683224336,
+        "top10": 88.3914,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "SI",
+      "id": "super-inu-2",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "DEW9dSN6QpWyNthphCpMmAbZP1Q4cEKR9xQXAri98WDP",
+      "nombre": "Super Inu",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102178943/large/q628w8jis4oj4kojo982rwo68rje.?1790746669",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 37,
+      "cobertura": 85,
+      "razones": [
+        "the desk refuses its mint extensions: transferFeeConfig",
+        "liquidity $345k under $1.0M",
+        "24h volume $1.8M under $3.0M",
+        "age not available (only 70 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1814365,
+        "capitalizacion": 16790480,
+        "vistoDesde": "2026-09-30T13:25:00.000Z",
+        "liquidez": 345157.786982801,
+        "top10": 18.4994,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": [
+          "transferFeeConfig"
+        ]
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "transferFeeConfig",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "ZCAT",
+      "id": "anonymous-cat",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "HcRLc9VDgjLeK154xDawfb1dmVJ98DoSqcwTHGqiDeJR",
+      "nombre": "Anonymous Cat",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176753/large/zcat.webp?1788637007",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 35,
+      "cobertura": 85,
+      "razones": [
+        "the desk refuses its mint extensions: transferFeeConfig",
+        "liquidity $404k under $1.0M",
+        "24h volume $694k under $3.0M",
+        "age not available (only 93 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 693808,
+        "capitalizacion": 15080463,
+        "vistoDesde": "2026-09-07T00:53:50.000Z",
+        "liquidez": 404481.53603273217,
+        "top10": 17.8199,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": [
+          "transferFeeConfig"
+        ]
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 9,
+        "extensiones": [
+          "transferFeeConfig",
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "GIGA",
+      "id": "gigachad-2",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "63LfDmNb3MQ8mw9MtZ2To9bEA2M71kZUUGq5tiJxcqj9",
+      "nombre": "Gigachad",
+      "imagen": "https://coin-images.coingecko.com/coins/images/34755/large/IMG_0015.png?1705957165",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 47,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $1.7M under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1681167,
+        "capitalizacion": 12190385,
+        "vistoDesde": "2024-02-06T11:23:17.000Z",
+        "liquidez": 1206081.0688026366,
+        "top10": 37.9246,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "THEROS",
+      "id": "theros",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "2UfBjNeDwzZsoUnr3hNKF4vkzAgiGmBNYCAxLq72cPa2",
+      "nombre": "Theros",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102172193/large/theros.png?1772081894",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 17,
+      "cobertura": 85,
+      "razones": [
+        "liquidity $13k under $1.0M",
+        "24h volume $0k under $3.0M",
+        "top 10 wallets hold 78.3485%, over 60%",
+        "age not available (only 73 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 278.01,
+        "capitalizacion": 11338907,
+        "vistoDesde": "2026-09-27T12:55:10.000Z",
+        "liquidez": 13479.800421114065,
+        "top10": 78.3485,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "HAROLD",
+      "id": "haroldonsol",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "3vgopg7xm3EWkXfxmWPUpcf7g939hecfqg18sLuXDzVt",
+      "nombre": "Harold",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51861/large/Harold.png?1732082036",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 30,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $272k under $1.0M",
+        "24h volume $132k under $3.0M",
+        "top 10 wallets hold 84.9708%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 132484,
+        "capitalizacion": 11125767,
+        "vistoDesde": "2024-11-25T04:58:32.000Z",
+        "liquidez": 271704.56654059,
+        "top10": 84.9708,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "ACT",
+      "id": "act-i-the-ai-prophecy",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "GJAFwWjJ3vnTsrQVabjBVK2TYB1YtRCQXRDfDgUnpump",
+      "nombre": "Act I The AI Prophecy",
+      "imagen": "https://coin-images.coingecko.com/coins/images/50984/large/ai_prophecy.jpg?1729653897",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 46,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $741k under $1.0M",
+        "top 10 wallets hold 80.2275%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 7780466,
+        "capitalizacion": 11059468,
+        "vistoDesde": "2024-11-14T00:35:39.000Z",
+        "liquidez": 740938.5845524101,
+        "top10": 80.2275,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "FARTBOY",
+      "id": "fartboy",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "y1AZt42vceCmStjW4zetK3VoNarC1VxJ5iDjpiupump",
+      "nombre": "Fartboy",
+      "imagen": "https://coin-images.coingecko.com/coins/images/53829/large/91IYNhRrJBL._UF1000_1000_QL80_.jpg?1737555683",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 42,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $198k under $1.0M",
+        "24h volume $168k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 167853,
+        "capitalizacion": 10667938,
+        "vistoDesde": "2025-02-13T02:22:27.000Z",
+        "liquidez": 198264.3944417161,
+        "top10": 21.101,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "TDCCP",
+      "id": "tdccp",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "Hg8bKz4mvs8KNj9zew1cEF9tDw1x2GViB4RFZjVEmfrD",
+      "nombre": "TDCCP",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55581/large/tdccp-logo.jpg?1746787823",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 36,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $684k under $1.0M",
+        "24h volume $6k under $3.0M",
+        "top 10 wallets hold 67.7211%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 6453.33,
+        "capitalizacion": 10318893,
+        "vistoDesde": "2025-09-08T04:37:29.000Z",
+        "liquidez": 683930.2744716532,
+        "top10": 67.7211,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "CWIF",
+      "id": "catwifhat-2",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "7atgF8KQo4wJrD5ATGX7t1V2zVvykPJbFfNeVf1icFv1",
+      "nombre": "catwifhat",
+      "imagen": "https://coin-images.coingecko.com/coins/images/35267/large/download_%283%29.png?1708021220",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 45,
+      "cobertura": 100,
+      "razones": [
+        "the desk refuses its mint extensions: transferFeeConfig",
+        "liquidity $108k under $1.0M",
+        "24h volume $1k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1186.94,
+        "capitalizacion": 10287115,
+        "vistoDesde": "2024-06-02T08:59:56.000Z",
+        "liquidez": 108036.70511321294,
+        "top10": 1.3823,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": [
+          "transferFeeConfig"
+        ]
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 2,
+        "extensiones": [
+          "transferFeeConfig"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "GOAT",
+      "id": "goatseus-maximus",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "CzLSujWBLFsSjncfkh59rUFqvafWcY5tzedWJSuypump",
+      "nombre": "Goatseus Maximus",
+      "imagen": "https://coin-images.coingecko.com/coins/images/50717/large/GOAT_LOGO_NEW.jpg?1731292759",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 45,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $1.0M under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1040840,
+        "capitalizacion": 10189121,
+        "vistoDesde": "2024-11-17T05:01:21.000Z",
+        "liquidez": 1370015.357652499,
+        "top10": 48.7881,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "PIPPIN",
+      "id": "pippin",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "Dfh5DzRgSvvCFDoYc2ciTkMrbDfRKybA4SoFbPmApump",
+      "nombre": "pippin",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51589/large/pippin_logo.png?1731570163",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $1.4M under $3.0M",
+        "top 10 wallets hold 69.8782%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1428452,
+        "capitalizacion": 10049835,
+        "vistoDesde": "2024-12-29T16:02:49.000Z",
+        "liquidez": 1285854.9890523735,
+        "top10": 69.8782,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "ANSEM",
+      "id": "the-black-bull",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "9cRCn9rGT8V2imeM2BaKs13yhMEais3ruM3rPvTGpump",
+      "nombre": "The Black Bull",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102174035/large/IMG_9497.jpeg?1782005339",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 28,
+      "cobertura": 85,
+      "razones": [
+        "liquidity $631k under $1.0M",
+        "24h volume $1.1M under $3.0M",
+        "age not available (only 167 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1080542,
+        "capitalizacion": 10070371,
+        "vistoDesde": "2026-06-25T10:22:50.000Z",
+        "liquidez": 631106.5768542053,
+        "top10": 59.4029,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "JOBCOIN",
+      "id": "jobcoin-2",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "AyrQpt5xsVYiN4BqgZdd2tZJAWswT9yLUZmP1jKqpump",
+      "nombre": "JOBCOIN",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55399/large/jobcoin-icon-1500.png?1796777978",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $228k under $1.0M",
+        "24h volume $25k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 24878,
+        "capitalizacion": 9220505,
+        "vistoDesde": "2025-05-31T09:57:12.000Z",
+        "liquidez": 228406.0613142243,
+        "top10": 25.3583,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BERT",
+      "id": "bertram-the-pomeranian",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "HgBRWfYxEfvPhtqkaeymCQtHCrKE46qQ43pKe8HCpump",
+      "nombre": "Bertram The Pomeranian",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51480/large/photo_2025-04-22_23.04.39.png?1745405423",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 42,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $409k under $1.0M",
+        "24h volume $503k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 502676,
+        "capitalizacion": 7919335,
+        "vistoDesde": "2024-11-13T05:39:36.000Z",
+        "liquidez": 408695.05936618807,
+        "top10": 29.4989,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "PEPECOIN",
+      "id": "pepecoin-2",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "EXJvx3KksbWP9QmPmtRr8mkQXD2kZrFRENCJitMs1eZ6",
+      "nombre": "PepeCoin",
+      "imagen": "https://coin-images.coingecko.com/coins/images/30219/large/pepecoin-icon_200x200.png?1735790725",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 28,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $0k under $1.0M",
+        "24h volume $84k under $3.0M",
+        "mint authority active"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 83758,
+        "capitalizacion": 7162876,
+        "vistoDesde": "2023-10-13T08:41:39.000Z",
+        "liquidez": 123.05698435614563,
+        "top10": 34.0748,
+        "emision": true,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 8,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "VINE",
+      "id": "vine",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "6AJcP7wuLwmRYLBNbi825wgguaPsWzPBEHcHndpRpump",
+      "nombre": "Vine",
+      "imagen": "https://coin-images.coingecko.com/coins/images/53859/large/vine.jpg?1737613523",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 66,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $872k under $1.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 14374134,
+        "capitalizacion": 7162541,
+        "vistoDesde": "2025-01-26T02:00:27.000Z",
+        "liquidez": 871723.2969256992,
+        "top10": 41.3803,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BINK",
+      "id": "big-dog-fink",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "CeK6k4BMmiqkxkzYAbQuUp3hrVFSHxuQ1LJXmNybc3vz",
+      "nombre": "Big Dog Fink",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51674/large/IMG_6585.png?1731774784",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 36,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $168k under $1.0M",
+        "24h volume $0k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 485.36,
+        "capitalizacion": 7055943,
+        "vistoDesde": "2024-11-26T09:36:33.000Z",
+        "liquidez": 167851.35486508373,
+        "top10": 50.7563,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "CHILLGUY",
+      "id": "chill-guy",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "Df6yfrKC8kZE3KNkrHERKzAetSxbrWeniQfyJY4Jpump",
+      "nombre": "Just a chill guy",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51746/large/Scherm%C2%ADafbeelding_2024-11-15_om_20.57.58.png?1731926037",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 46,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $615k under $1.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4093181,
+        "capitalizacion": 6980346,
+        "vistoDesde": "2024-11-27T02:40:57.000Z",
+        "liquidez": 615315.4874889598,
+        "top10": 49.3807,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "PONKE",
+      "id": "ponke",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "5z3EqYQo9HiCEs3R84RCDMu2n7anpDMxRhdK8PSWmrRC",
+      "nombre": "PONKE",
+      "imagen": "https://coin-images.coingecko.com/coins/images/33929/large/ponke-logo.png?1747200908",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 31,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $497k under $1.0M",
+        "24h volume $1.9M under $3.0M",
+        "mint authority active"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1933303,
+        "capitalizacion": 6154628,
+        "vistoDesde": "2024-01-03T11:05:58.000Z",
+        "liquidez": 496671.8077626136,
+        "top10": 49.777,
+        "emision": true,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "SLERF",
+      "id": "slerf",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "7BgBvyjrZX1YKz4oh9mjb8ZScatkkwb8DzFx7LoiVkM3",
+      "nombre": "Slerf [OLD]",
+      "imagen": "https://coin-images.coingecko.com/coins/images/36178/large/slerf.jpeg?1710753228",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 56,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $0k under $3.0M",
+        "top 10 wallets hold 94.7626%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 232.58,
+        "capitalizacion": 6092629,
+        "vistoDesde": "2024-03-18T21:25:04.000Z",
+        "liquidez": 6195174.4327242635,
+        "top10": 94.7626,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BUTTCOIN",
+      "id": "buttcoin-7",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "Cm6fNnMk7NfzStP9CZpsQA2v3jjzbcYGAxdJySmHpump",
+      "nombre": "Buttcoin",
+      "imagen": "https://coin-images.coingecko.com/coins/images/71595/large/IMG_3410.PNG?1768472819",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 45,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $453k under $1.0M",
+        "24h volume $812k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 812087,
+        "capitalizacion": 5095738,
+        "vistoDesde": "2026-01-24T10:55:31.000Z",
+        "liquidez": 452514.100756289,
+        "top10": 18.0099,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "CLASH",
+      "id": "georgeplaysclashroyale",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "6nR8wBnfsmXfcdDr1hovJKjvFQxNSidN6XFyfAFZpump",
+      "nombre": "GeorgePlaysClashRoyale",
+      "imagen": "https://coin-images.coingecko.com/coins/images/69554/large/682794wqoqtox6imt9rvnkfoci27.?1758961550",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $111k under $1.0M",
+        "24h volume $350k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 350040,
+        "capitalizacion": 4613192,
+        "vistoDesde": "2025-10-03T07:16:44.000Z",
+        "liquidez": 111422.98513877201,
+        "top10": 25.0195,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "UFD",
+      "id": "unicorn-fart-dust",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "eL5fUxj2J4CiQsmW85k5FG9DvuQjjUoBHoQBi2Kpump",
+      "nombre": "Unicorn Fart Dust",
+      "imagen": "https://coin-images.coingecko.com/coins/images/52931/large/UFD_PFP_-_Token_Image.png?1765987758",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 43,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $734k under $1.0M",
+        "24h volume $21k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 21319,
+        "capitalizacion": 4366724,
+        "vistoDesde": "2025-01-19T03:15:39.000Z",
+        "liquidez": 734255.2677314886,
+        "top10": 30.1231,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "MCDULL",
+      "id": "mcdull",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "Buoj8HCZMnLRwzDmjzaswhkVhLZD58PG4pZ7rnYp6pCr",
+      "nombre": "McDull (Meme)",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51176/large/LNPFe2mY_400x400.jpg?1730297902",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $97k under $1.0M",
+        "24h volume $0k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 0,
+        "capitalizacion": 4059194,
+        "vistoDesde": "2025-01-18T11:57:10.000Z",
+        "liquidez": 97427.39796595249,
+        "top10": 22.7464,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 3,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "WEN",
+      "id": "wen-4",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "WENWENvqqNya429ubCdR81ZmD69brwQaaBYY6p3LCpk",
+      "nombre": "Wen",
+      "imagen": "https://coin-images.coingecko.com/coins/images/34856/large/wen-logo-new.jpg?1741334229",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $344k under $1.0M",
+        "24h volume $118k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 117627,
+        "capitalizacion": 3619390,
+        "vistoDesde": "2024-03-27T03:00:20.000Z",
+        "liquidez": 344293.4523034274,
+        "top10": 33.6271,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "AURA",
+      "id": "aura-on-sol",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "DtR4D9FtVoTX2569gaL837ZgrB6wNjj6tkmnX9Rdk9B2",
+      "nombre": "aura",
+      "imagen": "https://coin-images.coingecko.com/coins/images/38376/large/aura_logo_200x200-01-01.png?1751114135",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 45,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $548k under $1.0M",
+        "24h volume $277k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 276577,
+        "capitalizacion": 3513284,
+        "vistoDesde": "2024-06-01T23:28:15.000Z",
+        "liquidez": 548302.003213086,
+        "top10": 19.8273,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BOBO",
+      "id": "bobo-coin-2",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "4nV5gNwwP68zUDat26ySChREqVaQaLudfJBkSgEzpump",
+      "nombre": "Bobo",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102173144/large/bobologo_testing123_123.png?1778035969",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 37,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $141k under $1.0M",
+        "24h volume $422k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 422179,
+        "capitalizacion": 3479450,
+        "vistoDesde": "2026-05-10T09:54:00.000Z",
+        "liquidez": 140786.3979798669,
+        "top10": 45.4955,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "GOLD",
+      "id": "stairway-to-gold",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "LRxbtkvPfpctgR6MS52MAwtobrCCY9KiJgKMmpPpump",
+      "nombre": "Stairway to gold",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102174228/large/IMG_7333.jpeg?1782576688",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 13,
+      "cobertura": 85,
+      "razones": [
+        "liquidity $64k under $1.0M",
+        "24h volume $9k under $3.0M",
+        "top 10 wallets hold 96.9338%, over 60%",
+        "age not available (only 164 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 8763.89,
+        "capitalizacion": 3465580,
+        "vistoDesde": "2026-06-27T23:31:40.000Z",
+        "liquidez": 64466.8516309334,
+        "top10": 96.9338,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "WOULD",
+      "id": "would",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "J1Wpmugrooj1yMyQKrdZ2vwRXG5rhfx3vTnYE39gpump",
+      "nombre": "would",
+      "imagen": "https://coin-images.coingecko.com/coins/images/52316/large/QmXJR6Q2zkqpotTY2nMP6k76LykKW7z4tgfQfH1ZUo57Dt.jpeg?1733076468",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 43,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $142k under $1.0M",
+        "24h volume $5k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4867.82,
+        "capitalizacion": 3362979,
+        "vistoDesde": "2024-12-04T01:40:03.000Z",
+        "liquidez": 142410.183309356,
+        "top10": 15.0795,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "JOB",
+      "id": "dogwifjob",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "9Pq7aLAbhDG2tTnS22cm6kuysZVcZpLFE368HWuypump",
+      "nombre": "DogWifJob",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102179816/large/dogwifjob.jpg?1793164905",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 35,
+      "cobertura": 85,
+      "razones": [
+        "liquidity $112k under $1.0M",
+        "24h volume $894k under $3.0M",
+        "age not available (only 27 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 893681,
+        "capitalizacion": 3309037,
+        "vistoDesde": "2026-11-11T22:27:30.000Z",
+        "liquidez": 112122.54365268593,
+        "top10": 10.2555,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "SOSANA",
+      "id": "sosana",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "49jdQxUkKtuvorvnwWqDzUoYKEjfgroTzHkQqXG9YFMj",
+      "nombre": "SOSANA",
+      "imagen": "https://coin-images.coingecko.com/coins/images/69075/large/CB_B5hjU_400x400.jpg?1757426430",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 31,
+      "cobertura": 100,
+      "razones": [
+        "the desk refuses its mint extensions: transferFeeConfig",
+        "liquidity $35k under $1.0M",
+        "24h volume $1k under $3.0M",
+        "top 10 wallets hold 68.9078%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 846.41,
+        "capitalizacion": 3287930,
+        "vistoDesde": "2026-01-06T19:46:52.000Z",
+        "liquidez": 35328.70311276413,
+        "top10": 68.9078,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": [
+          "transferFeeConfig"
+        ]
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "transferFeeConfig",
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "GBACK",
+      "id": "giveback",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "Fh7mLxtPAysdvHcMcJ37A3vc6WvBVh7JVDwxmwk6pump",
+      "nombre": "GIVEBACK",
+      "imagen": "https://coin-images.coingecko.com/coins/images/70326/large/Logo.png?1770221504",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $68k under $1.0M",
+        "24h volume $7k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 7379.91,
+        "capitalizacion": 3262649,
+        "vistoDesde": "2025-10-27T05:24:42.000Z",
+        "liquidez": 68435.54329706187,
+        "top10": 23.6493,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "CBUCKS",
+      "id": "cartoon-money",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "DtcicPCKTKeAh7TDEzTym3hXeoHAoMiBdYJhMYxZpump",
+      "nombre": "Cartoon Money",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102179502/large/678EE431-2780-4460-84CE-2DA090A974B6_%281%29.jpeg?1791957341",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 28,
+      "cobertura": 85,
+      "razones": [
+        "liquidity $108k under $1.0M",
+        "24h volume $173k under $3.0M",
+        "age not available (only 56 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 173466,
+        "capitalizacion": 3154033,
+        "vistoDesde": "2026-10-14T10:49:40.000Z",
+        "liquidez": 108054.42889327627,
+        "top10": 36.7225,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "CAW",
+      "id": "crow-with-knife",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "CAW777xcHVTQZ4CRwVQGB8CV1BVKPm5bNVxFJHWFKiH8",
+      "nombre": "crow with knife",
+      "imagen": "https://coin-images.coingecko.com/coins/images/36067/large/200px.png?1710405601",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 23,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $12k under $1.0M",
+        "24h volume $7k under $3.0M",
+        "mint authority active"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 6649.3,
+        "capitalizacion": 3134371,
+        "vistoDesde": "2024-04-29T23:01:42.000Z",
+        "liquidez": 12401.189143259242,
+        "top10": 59.722,
+        "emision": true,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 2,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "KNOTS",
+      "id": "knots",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "8RVBk8vxLiUHueLUW1f4izFVqN3nWippLhkohKg6EGkS",
+      "nombre": "KNOTS",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176833/large/Untitled_Artwork_213.PNG?1788862086",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 31,
+      "cobertura": 85,
+      "razones": [
+        "the desk refuses its mint extensions: transferFeeConfig",
+        "liquidity $150k under $1.0M",
+        "24h volume $137k under $3.0M",
+        "age not available (only 89 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 136914,
+        "capitalizacion": 3082757,
+        "vistoDesde": "2026-09-11T15:53:10.000Z",
+        "liquidez": 149680.54155604483,
+        "top10": 23.8819,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": [
+          "transferFeeConfig"
+        ]
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "transferFeeConfig",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "PURPE",
+      "id": "purple-pepe",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "HBoNJ5v8g71s2boRivrHnfSB5MVPLDHHyVjruPfhGkvL",
+      "nombre": "PURPLE PEPE",
+      "imagen": "https://coin-images.coingecko.com/coins/images/38962/large/IMG_3953.jpeg?1719709952",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 43,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $157k under $1.0M",
+        "24h volume $46k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 46409,
+        "capitalizacion": 3044847,
+        "vistoDesde": "2024-11-13T05:40:47.000Z",
+        "liquidez": 157191.58765463773,
+        "top10": 13.831,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 1,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "XCAT",
+      "id": "pumpstop",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "1226TMaWZiZYWdP7CBZBqfJGXoWXaKXJJiKf45e5xfun",
+      "nombre": "PUMPSTOP",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102179942/large/PUMPSTOP.jpg?1793466052",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 15,
+      "cobertura": 85,
+      "razones": [
+        "liquidity $12k under $1.0M",
+        "24h volume $0k under $3.0M",
+        "top 10 wallets hold 88.2772%, over 60%",
+        "age not available (only 32 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 0,
+        "capitalizacion": 2915337,
+        "vistoDesde": "2026-11-06T20:44:40.000Z",
+        "liquidez": 12309.150331614854,
+        "top10": 88.2772,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "FO",
+      "id": "official-fo",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "JDzPbXboQYWVmdxXS3LbvjM52RtsV1QaSv2AzoCiai2o",
+      "nombre": "Official FO",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55682/large/fo.jpg?1746982885",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 29,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $472k under $1.0M",
+        "24h volume $11k under $3.0M",
+        "top 10 wallets hold 94.3637%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 10921.13,
+        "capitalizacion": 2792595,
+        "vistoDesde": "2025-09-28T01:54:45.000Z",
+        "liquidez": 472178.69615331106,
+        "top10": 94.3637,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "DADDY",
+      "id": "daddy-tate",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "4Cnk9EPnW5ixfLZatCPJjDB1PUtcRpVVgTQukm9epump",
+      "nombre": "Daddy Tate",
+      "imagen": "https://coin-images.coingecko.com/coins/images/38684/large/DADDY_TATE.png?1718336003",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 43,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $292k under $1.0M",
+        "24h volume $67k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 66925,
+        "capitalizacion": 2749749,
+        "vistoDesde": "2024-06-14T03:48:46.000Z",
+        "liquidez": 291993.0982741502,
+        "top10": 18.9359,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "FWOG",
+      "id": "fwog",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "A8C3xuqscfmyLrte3VmTqrAq8kgMASius9AFNANwpump",
+      "nombre": "Fwog",
+      "imagen": "https://coin-images.coingecko.com/coins/images/39453/large/fwog.png?1722318442",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 49,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $2k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 2315.26,
+        "capitalizacion": 2750570,
+        "vistoDesde": "2024-11-13T16:40:53.000Z",
+        "liquidez": 2207147.136906994,
+        "top10": 47.5382,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BP",
+      "id": "barking-puppy",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "3B1ijcocM5EDga6XxQ7JLW7weocQPWWjuhBYG8Vepump",
+      "nombre": "Barking Puppy",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102171885/large/barkingpuppyicon.png?1770351629",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $137k under $1.0M",
+        "24h volume $55k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 55084,
+        "capitalizacion": 2586047,
+        "vistoDesde": "2026-02-10T10:44:38.000Z",
+        "liquidez": 136629.02799127382,
+        "top10": 22.6376,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "COIN",
+      "id": "8-bit-coin",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "3xvLSHrLcM7246X1vu34cM9gNX741kQrzqj6T2HhLvXp",
+      "nombre": "8-Bit Coin",
+      "imagen": "https://coin-images.coingecko.com/coins/images/39995/large/2024-08-29_20.42.45.jpg?1725066328",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 35,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $74k under $1.0M",
+        "24h volume $48k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 47794,
+        "capitalizacion": 2473146,
+        "vistoDesde": "2024-09-11T18:05:31.000Z",
+        "liquidez": 73896.57879215965,
+        "top10": 51.3503,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 5,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "CRYPTO",
+      "id": "cryptocurrency-coin",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "4ikwYoNvoGEwtMbziUyYBTz1zRM6nmxspsfw9G7Bpump",
+      "nombre": "Cryptocurrency Coin",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55850/large/cc_200x200_bg.png?1747410965",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 40,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $98k under $1.0M",
+        "24h volume $6k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 5944.31,
+        "capitalizacion": 2372538,
+        "vistoDesde": "2025-06-18T09:30:43.000Z",
+        "liquidez": 97897.06082173347,
+        "top10": 28.549,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "RAGEGUY",
+      "id": "rage-guy",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "GvV7sFu6FHJsSVXfpG7xqFnWar3c7YkcC74rqe7Bpump",
+      "nombre": "Rage Guy",
+      "imagen": "https://coin-images.coingecko.com/coins/images/68944/large/rageguy.jpeg?1757051144",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $86k under $1.0M",
+        "24h volume $71k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 70637,
+        "capitalizacion": 2326643,
+        "vistoDesde": "2026-05-01T04:32:00.000Z",
+        "liquidez": 86409.77587945854,
+        "top10": 25.0032,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "TSUKI",
+      "id": "tsuki",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "463SK47VkB7uE7XenTHKiVcMtxRsfNE2X4Q9wByaURVA",
+      "nombre": "Tsuki",
+      "imagen": "https://coin-images.coingecko.com/coins/images/38556/large/IMG_6043.jpeg?1717999602",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $100k under $1.0M",
+        "24h volume $28k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 27982,
+        "capitalizacion": 2248090,
+        "vistoDesde": "2024-12-03T04:20:28.000Z",
+        "liquidez": 99725.45567865616,
+        "top10": 23.2089,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "MICHI",
+      "id": "michi",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "AywAYdNJnSLSXwKWYxDciPjqGRnwp4iZdQptuuQTpump",
+      "nombre": "michi",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102172383/large/michi.png?1773197540",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 29,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $80k under $1.0M",
+        "24h volume $33k under $3.0M",
+        "top 10 wallets hold 82.1745%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 33465,
+        "capitalizacion": 2196350,
+        "vistoDesde": "2026-04-27T15:27:00.000Z",
+        "liquidez": 80254.0881690722,
+        "top10": 82.1745,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "TRIPLET",
+      "id": "tung-tung-tung-sahur-2",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "J8PSdNP3QewKq2Z1JJJFDMaqF7KcaiJhR7gbr5KZpump",
+      "nombre": "Tung Tung Tung Sahur",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102172342/large/TripleT.png?1772991763",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $170k under $1.0M",
+        "24h volume $114k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 113768,
+        "capitalizacion": 2194054,
+        "vistoDesde": "2026-03-11T17:19:20.000Z",
+        "liquidez": 170299.12863763102,
+        "top10": 25.308,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "NAP",
+      "id": "snap-kero",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "4G86CMxGsMdLETrYnavMFKPhQzKTvDBYGMRAdVtr72nu",
+      "nombre": "SNAP",
+      "imagen": "https://coin-images.coingecko.com/coins/images/36137/large/snap.jpg?1710653195",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 37,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $0k under $3.0M",
+        "top 10 wallets hold 94.9594%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 12.94,
+        "capitalizacion": 2071234,
+        "vistoDesde": "2024-03-16T22:15:57.000Z",
+        "liquidez": 1872182.6842181608,
+        "top10": 94.9594,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BLZ",
+      "id": "bluzo",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "B79vBm5GccEPLFkxs1X6ibL2BxeqHhY54E2VKBz158V7",
+      "nombre": "Bluzo",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102179747/large/IMG_1933.jpeg?1792939647",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 23,
+      "cobertura": 85,
+      "razones": [
+        "liquidity $3k under $1.0M",
+        "24h volume $1.5M under $3.0M",
+        "top 10 wallets hold 64.2636%, over 60%",
+        "age not available (only 45 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1450160,
+        "capitalizacion": 2040440,
+        "vistoDesde": "2026-10-25T01:05:10.000Z",
+        "liquidez": 2672.7922486297607,
+        "top10": 64.2636,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "PWEASE",
+      "id": "pwease",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "CniPCE4b3s8gSUPhUiyMjXnytrEqUrMfSsnbBjLCpump",
+      "nombre": "Pwease",
+      "imagen": "https://coin-images.coingecko.com/coins/images/54690/large/pwease.png?1741595213",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 40,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $312k under $1.0M",
+        "24h volume $80k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 79913,
+        "capitalizacion": 2024012,
+        "vistoDesde": "2025-03-14T20:35:33.000Z",
+        "liquidez": 311679.20785664965,
+        "top10": 33.0763,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "SCAM",
+      "id": "scamcoin",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "9mNjA6BizTwpvd4DS3o7BjwZ6aPM9DC2jLHS7JFGbonk",
+      "nombre": "Scamcoin",
+      "imagen": "https://coin-images.coingecko.com/coins/images/67568/large/scamcoin-square-200x200.png?1779253037",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 36,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $82k under $1.0M",
+        "24h volume $25k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 25306,
+        "capitalizacion": 2014303,
+        "vistoDesde": "2025-07-31T22:27:15.000Z",
+        "liquidez": 81589.2689489317,
+        "top10": 49.2488,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "RETIRE",
+      "id": "the-last-play",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "zGh48JtNHVBb5evgoZLXwgPD2Qu4MhkWdJLGDAupump",
+      "nombre": "The Last Play",
+      "imagen": "https://coin-images.coingecko.com/coins/images/51422/large/mgfmhg-01-01.png?1731184322",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 42,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $202k under $1.0M",
+        "24h volume $150k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 149876,
+        "capitalizacion": 1925955,
+        "vistoDesde": "2025-01-08T09:50:26.000Z",
+        "liquidez": 202239.80515656108,
+        "top10": 21.6123,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "QUACK",
+      "id": "richquack",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "9HGziACBczM3VorD3B6ZYtj6BA595jq8erzsSVtUNo6N",
+      "nombre": "Rich Quack",
+      "imagen": "https://coin-images.coingecko.com/coins/images/16356/large/57198446-0-Get-Rich-Quick-Gober.png?1696515955",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 21,
+      "cobertura": 70,
+      "razones": [
+        "24h volume $0k under $3.0M",
+        "top 10 wallets hold 100%, over 60%",
+        "mint authority active",
+        "liquidity not available"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 387.9,
+        "capitalizacion": 1916275,
+        "vistoDesde": "2021-11-07T00:19:24.000Z",
+        "liquidez": null,
+        "top10": 100,
+        "emision": true,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 8,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "GME",
+      "id": "gme",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "8wXtPeU6557ETkp9WHFY1n1EcU6NxDvbAggHGsMYiHsB",
+      "nombre": "GME",
+      "imagen": "https://coin-images.coingecko.com/coins/images/34930/large/GMEstop_%281%29_%281%29.png?1706689237",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 43,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $643k under $1.0M",
+        "24h volume $416k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 415764,
+        "capitalizacion": 1820632,
+        "vistoDesde": "2024-06-07T01:55:54.000Z",
+        "liquidez": 643471.6125689332,
+        "top10": 30.6353,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "KORI",
+      "id": "kori",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "HtTYHz1Kf3rrQo6AqDLmss7gq5WrkWAaXn3tupUZbonk",
+      "nombre": "Kori",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55882/large/Kori_sup_dawg.jpeg?1747556841",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 41,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $178k under $1.0M",
+        "24h volume $32k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 32100,
+        "capitalizacion": 1776225,
+        "vistoDesde": "2025-07-13T09:45:26.000Z",
+        "liquidez": 177719.8799449804,
+        "top10": 26.4483,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "MANIFEST",
+      "id": "manifesting",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "BCdwQBAn8dYB5YjTsoB6TdHAWokxv28k2oZUodERpump",
+      "nombre": "Manifesting",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102173340/large/manifesting.jpg?1779374701",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 31,
+      "cobertura": 85,
+      "razones": [
+        "liquidity $96k under $1.0M",
+        "24h volume $41k under $3.0M",
+        "age not available (only 178 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 41029,
+        "capitalizacion": 1766221,
+        "vistoDesde": "2026-06-14T00:03:10.000Z",
+        "liquidez": 95670.62654946563,
+        "top10": 20.5041,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "MORI",
+      "id": "mori-coin",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "8ZHE4ow1a2jjxuoMfyExuNamQNALv5ekZhsBn5nMDf5e",
+      "nombre": "MORI COIN",
+      "imagen": "https://coin-images.coingecko.com/coins/images/66886/large/jczblkgbpxg0g3pky3uj0clklmzl.?1750931484",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 39,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $100k under $1.0M",
+        "24h volume $74k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 73733,
+        "capitalizacion": 1687372,
+        "vistoDesde": "2025-07-06T06:31:38.000Z",
+        "liquidez": 99535.48186938046,
+        "top10": 32.285,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "BELIEVE",
+      "id": "ben-pasternak",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "BLVxek8YMXUQhcKmMvrFTrzh5FXg8ec88Crp6otEaCMf",
+      "nombre": "Believe",
+      "imagen": "https://coin-images.coingecko.com/coins/images/53916/large/launchcoin.jpg?1747131421",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 31,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $82k under $1.0M",
+        "24h volume $250k under $3.0M",
+        "top 10 wallets hold 75.2466%, over 60%"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 250073,
+        "capitalizacion": 1676263,
+        "vistoDesde": "2025-03-13T01:29:49.000Z",
+        "liquidez": 82109.95354966816,
+        "top10": 75.2466,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 9,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "SLOTH",
+      "id": "slothana",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "HQ7DaoiUxzC2K1Dr7KXRHccNtXvEYgNvoUextXe8dmBh",
+      "nombre": "Slothana",
+      "imagen": "https://coin-images.coingecko.com/coins/images/38036/large/Sloth_logo.jpeg?1716328366",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 39,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $2k under $1.0M",
+        "24h volume $5k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 5090.7,
+        "capitalizacion": 1613014,
+        "vistoDesde": "2024-05-21T17:09:52.000Z",
+        "liquidez": 2023.1144879693913,
+        "top10": 32.1412,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "HODL",
+      "id": "hodl-7",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump",
+      "nombre": "HODL",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102172983/large/IMG_4786.jpeg?1776957585",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 38,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $114k under $1.0M",
+        "24h volume $16k under $3.0M"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 15859.85,
+        "capitalizacion": 1552303,
+        "vistoDesde": "2026-05-13T06:35:00.000Z",
+        "liquidez": 113974.34302036242,
+        "top10": 38.2452,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 6,
+        "extensiones": [
+          "metadataPointer",
+          "tokenMetadata"
+        ],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "POIS",
+      "id": "pois",
+      "tipo": "memecoin",
+      "clase": "memecoin",
+      "mint": "CM65K38bqGePYkNQBjGRRDYMhyxgh9xTQg2HPQTFpump",
+      "nombre": "Pois",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102180479/large/18vhobd3fdm3lqkc24j7aardr33i.?1795935813",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 31,
+      "cobertura": 85,
+      "razones": [
+        "liquidity $89k under $1.0M",
+        "24h volume $658k under $3.0M",
+        "age not available (only 9 days provable)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 658357,
+        "capitalizacion": 1531606,
+        "vistoDesde": "2026-11-29T21:47:00.000Z",
+        "liquidez": 89241.9104600365,
+        "top10": 27.5182,
+        "emision": false,
+        "congelar": false,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token",
+        "decimales": 6,
+        "extensiones": [],
+        "multiplicador": null
+      }
+    },
+    {
+      "simbolo": "CRCLx",
+      "id": "circle-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1",
+      "rwaId": "circle-internet-group",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Circle xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/66918/large/CRCLx.png?1751052233",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 99,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 7550870,
+        "capitalizacion": 107707604,
+        "vistoDesde": "2025-07-18T06:16:12.000Z",
+        "liquidez": 2463437.1423484692,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "SPCXx",
+      "id": "spacex-xstocks",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xs3oZwbHvqis4NYcf4YKWmEia2eC84wSiVrcYcTqpH8",
+      "rwaId": "spacex",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "SpaceX xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102173688/large/SPCXx.png?1780961372",
+      "politico": false,
+      "veredicto": "PROVISIONAL",
+      "puntaje": 89,
+      "cobertura": 79,
+      "razones": [
+        "age not available (only 176 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 6964426,
+        "capitalizacion": 77278813,
+        "vistoDesde": "2026-06-16T01:00:00.000Z",
+        "liquidez": 1985023.008324276,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "QQQx",
+      "id": "nasdaq-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ",
+      "rwaId": "invesco-qqq-etf",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Nasdaq xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/66696/large/QQQx.png?1750266952",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 60,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1282459,
+        "capitalizacion": 79465386,
+        "vistoDesde": "2025-07-05T18:59:42.000Z",
+        "liquidez": 1743148.6402927074,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0034560758968376"
+      }
+    },
+    {
+      "simbolo": "MSTRx",
+      "id": "microstrategy-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ",
+      "rwaId": "microstrategy",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "MicroStrategy xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55631/large/Ticker_MSTR__Company_Name_MicroStrategy__size_200x200_2x.png?1746862528",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 64,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 3736381,
+        "capitalizacion": 88616897,
+        "vistoDesde": "2025-07-17T21:29:46.000Z",
+        "liquidez": 897736.5605444524,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "STRCx",
+      "id": "strategy-pp-variable-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xs78JED6PFZxWc2wCEPspZW9kL3Se5J7L5TChKgsidH",
+      "rwaId": "strategy-pp-variable",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Strategy PP Variable xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/71033/large/Ticker_STRCx__Company_Name_Strategy_PP_Variable__size_200x200.png?1765380234",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 26,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $197k under $500k",
+        "24h volume $150k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 150205,
+        "capitalizacion": 98641419,
+        "vistoDesde": "2026-06-02T22:11:00.000Z",
+        "liquidez": 197053.81636053085,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.1120335966174937"
+      }
+    },
+    {
+      "simbolo": "MUx",
+      "id": "micron-technology-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsQLZycSZ7QnBBdBXQaTbQdiUcbRqjNJgyBGAMzhHav",
+      "rwaId": "micron-technology",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Micron Technology xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/69649/large/Ticker_MUx__Company_Name_Micron_Technology__size_200x200.png?1759233782",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $4k under $500k",
+        "24h volume $45k under $1.0M",
+        "age not available (only 158 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 44941,
+        "capitalizacion": 0,
+        "vistoDesde": "2026-07-04T14:01:30.000Z",
+        "liquidez": 3827.246414038538,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0005117992960542"
+      }
+    },
+    {
+      "simbolo": "SOXLx",
+      "id": "direxion-semiconductor-bull-3x-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "XsdZDkoMdUb6iKDAKKappuM7C1Q2HmTqC8jNujbfmCu",
+      "rwaId": "direxion-daily-semi-bull-3x-etf",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Direxion Semiconductor Bull 3X xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176364/large/SOXLx.png?1787822700",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": 0.12569192116282324,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.000442230533832"
+      }
+    },
+    {
+      "simbolo": "ANTx",
+      "id": "anthropic-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsYzw7XHj8K2WHeoeNQVyevMmzjzXfcJ8tQ4FmdN1DL",
+      "rwaId": "anthropic",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Anthropic xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102180104/large/ANTx.png?1793861573",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 33,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $67k under $500k",
+        "age not available (only 14 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 3448995,
+        "capitalizacion": 25976548,
+        "vistoDesde": "2026-11-25T14:45:30.000Z",
+        "liquidez": 67178.05347868038,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "INTCx",
+      "id": "intel-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XshPgPdXFRWB8tP1j82rebb2Q9rPgGX37RuqzohmArM",
+      "rwaId": "intel",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Intel xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55615/large/Ticker_INTC__Company_Name_Intel_Corp__size_200x200_2x.png?1746858925",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 24,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $138k under $500k",
+        "24h volume $83k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 82961,
+        "capitalizacion": 24769264,
+        "vistoDesde": "2025-11-21T01:48:15.000Z",
+        "liquidez": 138018.6901629264,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "NBISx",
+      "id": "nebius-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xsii5eERa2sKFyTHQqdYxpxL5xoUSLVurzHeqBEMBho",
+      "rwaId": "nebius-group",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Nebius xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176243/large/NBISx.png?1787822223",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": 0.682735423502,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "METAx",
+      "id": "meta-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu",
+      "rwaId": "meta-platforms",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Meta xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55628/large/Ticker_META__Company_Name_Meta_Platforms_Inc.__size_200x200_2x.png?1746862467",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 52,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 2371822,
+        "capitalizacion": 8995247,
+        "vistoDesde": "2025-07-03T02:50:58.000Z",
+        "liquidez": 808433.0597814001,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0028515433272898"
+      }
+    },
+    {
+      "simbolo": "SNDKx",
+      "id": "sandisk-corporation-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xswbpc8UqU6e1j9QZEWCjBMjyvz4twqD7PCy6j2e7jj",
+      "rwaId": "sandisk",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Sandisk Corporation xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102172849/large/sndkx.png?1776231942",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 1,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $3k under $500k",
+        "24h volume $87k under $1.0M",
+        "age not available (only 166 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 87270,
+        "capitalizacion": 22095346,
+        "vistoDesde": "2026-06-26T00:49:50.000Z",
+        "liquidez": 3403.4340335172615,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "8"
+      }
+    },
+    {
+      "simbolo": "AMZNx",
+      "id": "amazon-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xs3eBt7uRfJX8QUs4suhyU8p2M6DoUDrJyWBa8LLZsg",
+      "rwaId": "amazon",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Amazon xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55590/large/Ticker_AMZN__Company_Name_Amazon.com_Inc.__size_200x200_2x.png?1746809003",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 49,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $487k under $500k",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 2652870,
+        "capitalizacion": 9977425,
+        "vistoDesde": "2025-07-05T00:30:19.000Z",
+        "liquidez": 486840.63727232144,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "TQQQx",
+      "id": "tqqq-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "XsjQP3iMAaQ3kQScQKthQpx9ALRbjKAjQtHg6TFomoc",
+      "rwaId": "proshares-ultrapro-qqq",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "TQQQ xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/66700/large/TQQQx.png?1750267277",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 22,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $47k under $500k",
+        "24h volume $2k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1891.43,
+        "capitalizacion": 7162468,
+        "vistoDesde": "2025-10-29T06:55:50.000Z",
+        "liquidez": 46888.315393532874,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "2.0116905979372675"
+      }
+    },
+    {
+      "simbolo": "COINx",
+      "id": "coinbase-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu",
+      "rwaId": "coinbase",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Coinbase xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55602/large/Ticker_COIN__Company_Name_Coinbase__size_200x200_2x.png?1746858187",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 71,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 11027450,
+        "capitalizacion": 11946211,
+        "vistoDesde": "2025-07-18T06:16:47.000Z",
+        "liquidez": 835878.7348711689,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "SKHYx",
+      "id": "sk-hynix-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsnhgGRQwhExfS2bmWzR6EYddKGPRGDEjeJsatkmKqU",
+      "rwaId": "sk-hynix",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "SK Hynix xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102174327/large/SKHYx.png?1783238310",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 1,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $2k under $500k",
+        "24h volume $89k under $1.0M",
+        "age not available (only 90 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 89204,
+        "capitalizacion": 10577371,
+        "vistoDesde": "2026-09-09T22:54:50.000Z",
+        "liquidez": 1877.848818846781,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0098313374314054"
+      }
+    },
+    {
+      "simbolo": "SGOVx",
+      "id": "ishares-0-3-month-treasury-bond-etf-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "XsYD72ntjj7ZwoFDZCDmN2gamTcLpnywqvG7PQN5vCN",
+      "rwaId": "ishares-0-3-month-treasury-bond-etf",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "iShares 0-3 Month Treasury Bond ETF xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176344/large/SGOVx.png?1787822621",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": 0.0016468504085263738,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0192952213582327"
+      }
+    },
+    {
+      "simbolo": "GLDx",
+      "id": "gold-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "Xsv9hRk1z5ystj9MhnA7Lq4vjSsLwzL2nxrwmwtD3re",
+      "rwaId": "spdr-gold-shares",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Gold xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/66699/large/Ticker_GLD__Company_Name_Gold__size_200x200_2x.png?1750267259",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 45,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $910k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 909566,
+        "capitalizacion": 9733771,
+        "vistoDesde": "2025-07-30T12:35:28.000Z",
+        "liquidez": 972681.6581790049,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "SLVx",
+      "id": "ishares-silver-trust-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "XsxAd6okt8y1RRK6gNg7iJaqiWNiq5Md5EDf3ZrF2dm",
+      "rwaId": "ishares-silver-trust",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "iShares Silver Trust xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102171956/large/Ticker_SLVx__Company_Name_iShares_Silver_Trust__Size_64x64.png?1770653635",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $4k under $500k",
+        "24h volume $13k under $1.0M",
+        "age not available (only 45 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 13384.33,
+        "capitalizacion": 1779653,
+        "vistoDesde": "2026-10-25T02:26:20.000Z",
+        "liquidez": 4477.25096942934,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "TSMx",
+      "id": "tsmc-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsafvsGtzFqqHgTnA3aPC83EAMkacU5mcGtcSayhpVV",
+      "rwaId": "taiwan-semiconductor-manufacturing",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "TSMC xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/69641/large/Ticker_TSMx__Company_Name_TSMC__size_200x200.png?1759233773",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 1,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $32k under $500k",
+        "24h volume $48k under $1.0M",
+        "age not available (only 74 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 47923,
+        "capitalizacion": 5062677,
+        "vistoDesde": "2026-09-26T15:57:10.000Z",
+        "liquidez": 31509.61518398952,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0061874479320332"
+      }
+    },
+    {
+      "simbolo": "MSFTx",
+      "id": "microsoft-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XspzcW1PRtgf6Wj92HCiZdjzKCyFekVD8P5Ueh3dRMX",
+      "rwaId": "microsoft",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Microsoft xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55630/large/Ticker_MSFT__Company_Name_Microsoft_Inc.__size_200x200_2x.png?1746862508",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 38,
+      "cobertura": 100,
+      "razones": [
+        "24h volume $701k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 700659,
+        "capitalizacion": 6986680,
+        "vistoDesde": "2025-09-29T05:18:50.000Z",
+        "liquidez": 660051.0050860392,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0072609810787718"
+      }
+    },
+    {
+      "simbolo": "MRVLx",
+      "id": "marvell-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsuxRGDzbLjnJ72v74b7p9VY6N66uYgTCyfwwRjVCJA",
+      "rwaId": "marvell-technology",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Marvell xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55650/large/Ticker_MRVL__Company_Name_SP500__size_200x200_2x.png?1746864281",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 22,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $4k under $500k",
+        "24h volume $7k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 7472.67,
+        "capitalizacion": 5955904,
+        "vistoDesde": "2026-03-05T13:18:50.000Z",
+        "liquidez": 3527.949853285548,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0018182119698402"
+      }
+    },
+    {
+      "simbolo": "AVGOx",
+      "id": "broadcom-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsgSaSvNSqLTtFuyWPBhK9196Xb9Bbdyjj4fH3cPJGo",
+      "rwaId": "broadcom",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Broadcom xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55592/large/Ticker_AVGO__Company_Name_Broadcom_Inc.__size_200x200_2x.png?1746809042",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 27,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $257k under $500k",
+        "24h volume $110k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 109743,
+        "capitalizacion": 5441455,
+        "vistoDesde": "2025-08-02T12:06:00.000Z",
+        "liquidez": 257412.7614807967,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0061623180646875"
+      }
+    },
+    {
+      "simbolo": "HIMSx",
+      "id": "hims-hers-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsprHSJzwz3qmHcEf7j7WcUk6hMUL4sPLuAdWaSY1oh",
+      "rwaId": "hims-hers-health",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Hims & Hers xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176136/large/HIMSx.png?1787821799",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": 0,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "BMNRx",
+      "id": "bitmine-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsrBCwaH8c46xiqXBChzobgufRKxQxAWUWbndgBNzFn",
+      "rwaId": "bitmine-immersion-technologies",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Bitmine xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/69618/large/Ticker_BMNRx__Company_Name_Bitmine_xStock__size_200x200.png?1759233186",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 1,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $54k under $500k",
+        "24h volume $4k under $1.0M",
+        "age not available (only 95 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 4056.52,
+        "capitalizacion": 3209087,
+        "vistoDesde": "2026-09-05T17:03:40.000Z",
+        "liquidez": 53909.89770847936,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.000591216216"
+      }
+    },
+    {
+      "simbolo": "AMDx",
+      "id": "amd-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsXcJ6GZ9kVnjqGsjBnktRcuwMBmvKWh8S93RefZ1rF",
+      "rwaId": "amd",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "AMD xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/69642/large/Ticker_AMDx__Company_Name_AMD__size_200x200.png?1759233775",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 24,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $9k under $500k",
+        "24h volume $312k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 311651,
+        "capitalizacion": 6422982,
+        "vistoDesde": "2026-03-08T18:01:09.000Z",
+        "liquidez": 8746.278289443035,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "ORCLx",
+      "id": "oracle-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsjFwUPiLofddX5cWFHW35GCbXcSu1BCUGfxoQAQjeL",
+      "rwaId": "oracle",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Oracle xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55653/large/Ticker_ORCL__Company_Name_SP500__size_200x200_2x.png?1746864334",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 22,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $3k under $500k",
+        "24h volume $3k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 3084.1,
+        "capitalizacion": 3774473,
+        "vistoDesde": "2025-10-19T14:28:00.000Z",
+        "liquidez": 3248.6307451650055,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0119221130831109"
+      }
+    },
+    {
+      "simbolo": "HOODx",
+      "id": "robinhood-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg",
+      "rwaId": "robinhood-markets",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Robinhood xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55613/large/Ticker_HOOD__Company_Name_Robinhood__size_200x200_2x.png?1746858880",
+      "politico": false,
+      "veredicto": "PASS",
+      "puntaje": 70,
+      "cobertura": 100,
+      "razones": [
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 10169021,
+        "capitalizacion": 8048997,
+        "vistoDesde": "2025-07-03T03:10:47.000Z",
+        "liquidez": 766532.7357287075,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "DRAMx",
+      "id": "storage-etf-roundhill-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "XsESMQjWyDczCfiJ3QDjZEiaKwp1uXYp3TMZ6viuLcm",
+      "rwaId": "roundhill-memory-etf",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Storage ETF (Roundhill) xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102178647/large/DRAMx.png?1790152610",
+      "politico": false,
+      "veredicto": "PROVISIONAL",
+      "puntaje": 0,
+      "cobertura": 0,
+      "razones": [
+        "liquidity not available",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": null,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "KORUx",
+      "id": "korea-3x-long-etf-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "Xs2LakxmT2YycpcxRDCJ7crPbFf91JKdAAWnfzANFmt",
+      "rwaId": "direxion-daily-msci-south-korea-bull-3x-etf",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Korea 3x Long ETF xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102178679/large/KORUx.png?1790152723",
+      "politico": false,
+      "veredicto": "PROVISIONAL",
+      "puntaje": 0,
+      "cobertura": 0,
+      "razones": [
+        "liquidity not available",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": null,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "GMEx",
+      "id": "gamestop-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xsf9mBktVB9BSU5kf4nHxPq5hCBJ2j2ui3ecFGxPRGc",
+      "rwaId": "gamestop",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Gamestop xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55607/large/Ticker_GME__Company_Name_gamestop__size_200x200_2x.png?1746858467",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 37,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $455k under $500k",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1047167,
+        "capitalizacion": 2058466,
+        "vistoDesde": "2026-01-25T10:41:35.000Z",
+        "liquidez": 455095.746770762,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.005309167384"
+      }
+    },
+    {
+      "simbolo": "PLTRx",
+      "id": "palantir-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsoBhf2ufR8fTyNSjqfU71DYGaE6Z3SUGAidpzriAA4",
+      "rwaId": "palantir-technologies",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Palantir xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55654/large/Ticker_PLTR__Company_Name_SP500__size_200x200_2x.png?1746864347",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 6,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $217k under $500k",
+        "24h volume $142k under $1.0M",
+        "age not available (only 167 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 141761,
+        "capitalizacion": 2932620,
+        "vistoDesde": "2026-06-25T15:10:50.000Z",
+        "liquidez": 216750.15469670022,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "SNXXx",
+      "id": "sndk-2x-long-etf-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "Xs3EFHHyP27EsAw3ftS8UFsN8kwkhFvbppji6bbkkPn",
+      "rwaId": "tradr-2x-long-sndk-daily-etf",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "SNDK 2x Long ETF xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102178706/large/SNXXx.png?1790152819",
+      "politico": false,
+      "veredicto": "PROVISIONAL",
+      "puntaje": 0,
+      "cobertura": 0,
+      "razones": [
+        "liquidity not available",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": null,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "0.125"
+      }
+    },
+    {
+      "simbolo": "SOFIx",
+      "id": "sofi-technologies-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xsipo31rLh5EqPMR2cArn6kVPAD83C6rxbmCrT9Wu5u",
+      "rwaId": "sofi-technologies",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "SoFi Technologies xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176361/large/SOFIx.png?1787822689",
+      "politico": false,
+      "veredicto": "PROVISIONAL",
+      "puntaje": 0,
+      "cobertura": 0,
+      "razones": [
+        "liquidity not available",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": null,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "EWYx",
+      "id": "ishares-msci-south-korea-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "XswenHXJtDWYMh89uRYx2tZcABxwXSn7j3jidDPS1Yo",
+      "rwaId": "ishares-msci-south-korea-etf",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "iShares MSCI South Korea xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176074/large/EWYx.png?1787821542",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": 1.654806696826419,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "IEMGx",
+      "id": "core-msci-emerging-markets-xstock",
+      "tipo": "accion",
+      "clase": "etf",
+      "mint": "XsFnZawJdLdXfBSEt5Vw29K5vdBiHotdPLjUPafpfHs",
+      "rwaId": "ishares-core-msci-emerging-markets-etf",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Core MSCI Emerging Markets xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/71029/large/Ticker_IEMGx__Company_Name_Core_MSCI_Emerging_Markets__size_200x200.png?1765377483",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume $0k under $1.0M",
+        "age not available (only 163 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 0,
+        "capitalizacion": 266013,
+        "vistoDesde": "2026-06-29T08:34:10.000Z",
+        "liquidez": 0.1507463227153735,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.005582018893"
+      }
+    },
+    {
+      "simbolo": "COHRx",
+      "id": "coherent-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsipFyePxrgwZJrX4s26RJ25cqwpkfn6ec8JLy26w5b",
+      "rwaId": "coherent",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Coherent xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102175986/large/COHRx.png?1787821164",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": 0,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "AAOIx",
+      "id": "applied-optoelectronics-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsGHwSbPaUJu6r5dtJLHXkXenPgCQf4Sx2hb4e2sbCZ",
+      "rwaId": "applied-optoelectronics",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Applied Optoelectronics xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102175873/large/AAOIx.png?1787820708",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": 0,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "NFLXx",
+      "id": "netflix-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsEH7wWfJJu2ZT3UCFeVfALnVA6CP5ur7Ee11KmzVpL",
+      "rwaId": "netflix",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Netflix xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55632/large/Ticker_NFLX__Company_Name_Netflix_Inc.__size_200x200_2x.png?1746862692",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 23,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $6k under $500k",
+        "24h volume $155k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 154718,
+        "capitalizacion": 2230687,
+        "vistoDesde": "2025-11-17T01:45:26.000Z",
+        "liquidez": 5914.645306884122,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "10"
+      }
+    },
+    {
+      "simbolo": "ASMLx",
+      "id": "asml-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XshuHQ6o6SVpUNawvnnTMxsZ4tacZsNgVCLorv7TkFq",
+      "rwaId": "asml-holding-nv",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "ASML xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/69643/large/Ticker_ASMLx__Company_Name_ASML_xStock__size_200x200.png?1759233775",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 79,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume $0k under $1.0M",
+        "age not available (only 146 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 163.22,
+        "capitalizacion": 1190439,
+        "vistoDesde": "2026-07-16T12:51:20.000Z",
+        "liquidez": 211.6545935491486,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0039956656667728"
+      }
+    },
+    {
+      "simbolo": "IRENx",
+      "id": "iren-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xshh1dRsnxatP45yBfrzU9MrvrFCvxHQGTrWjgdA81E",
+      "rwaId": "iren",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "IREN xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176163/large/IRENx.png?1787821909",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available (only 54 days provable)",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": "2026-10-16T16:46:50.000Z",
+        "liquidez": 0.056660820228811005,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "IBMx",
+      "id": "international-business-machines-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XspwhyYPdWVM8XBHZnpS9hgyag9MKjLRyE3tVfmCbSr",
+      "rwaId": "ibm",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "International Business Machines xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55614/large/Ticker_IBM__Company_Name_IBM__size_200x200_2x.png?1746858898",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 21,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $2k under $500k",
+        "24h volume $1k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 602.02,
+        "capitalizacion": 1120931,
+        "vistoDesde": "2026-06-01T11:42:30.000Z",
+        "liquidez": 1855.9454945394637,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0253075061285786"
+      }
+    },
+    {
+      "simbolo": "CBRSx",
+      "id": "cerebras-systems-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "Xstq9oUsBPd8LSyivHhnt8P8t9xK5RYoM9P6izLczvm",
+      "rwaId": "cerebras-systems",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Cerebras Systems xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102175952/large/CBRSx.png?1787821033",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": 20.284435279518494,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "TTWOx",
+      "id": "take-two-interactive-software-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XssvmC28hqLgtT5kf8R8eAv3mejy4XftJ6MXB8QywTa",
+      "rwaId": "take-two-interactive-software",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Take-Two Interactive Software xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176401/large/TTWOx.png?1787822837",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 0,
+      "cobertura": 43,
+      "razones": [
+        "liquidity $0k under $500k",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": 0.001536906236799998,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    },
+    {
+      "simbolo": "MCDx",
+      "id": "mcdonald-s-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsqE9cRRpzxcGKDXj1BJ7Xmg4GRhZoyY1KpmGSxAWT2",
+      "rwaId": "mcdonald-s",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "McDonald's xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55625/large/Ticker_MCD__Company_Name_McDonalds__size_200x200_2x.png?1746862066",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 37,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $449k under $500k",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 1153535,
+        "capitalizacion": 1894623,
+        "vistoDesde": "2025-07-08T00:34:24.000Z",
+        "liquidez": 449327.68883201235,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.0261358586171303"
+      }
+    },
+    {
+      "simbolo": "QCOMx",
+      "id": "qualcomm-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsUUG8bjFN2KvzLTpzavvEKdAjMAeLTZiTeAQJ9uhvB",
+      "rwaId": "qualcomm",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "Qualcomm xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/102176308/large/QCOMx.png?1787822480",
+      "politico": false,
+      "veredicto": "PROVISIONAL",
+      "puntaje": 0,
+      "cobertura": 0,
+      "razones": [
+        "liquidity not available",
+        "24h volume not available",
+        "age not available",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": null,
+        "capitalizacion": null,
+        "vistoDesde": null,
+        "liquidez": null,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1.007669320115976"
+      }
+    },
+    {
+      "simbolo": "APPx",
+      "id": "applovin-xstock",
+      "tipo": "accion",
+      "clase": "stock",
+      "mint": "XsPdAVBi8Zc1xvv53k4JcMrQaEDTgkGqKYeh7AYgPHV",
+      "rwaId": "applovin",
+      "emisor": "xstocks-ecosystem",
+      "nombre": "AppLovin xStock",
+      "imagen": "https://coin-images.coingecko.com/coins/images/55591/large/Ticker_APP__Company_Name_app_lovin__size_200x200_2x.png?1746809021",
+      "politico": false,
+      "veredicto": "FAIL",
+      "puntaje": 21,
+      "cobertura": 100,
+      "razones": [
+        "liquidity $1k under $500k",
+        "24h volume $0k under $1.0M",
+        "issuer keeps mint/freeze control (expected for a stock token)"
+      ],
+      "datos": {
+        "idCoincide": true,
+        "decimalesCoinciden": true,
+        "volumen24h": 329.18,
+        "capitalizacion": 1092293,
+        "vistoDesde": "2025-12-11T14:46:12.000Z",
+        "liquidez": 711.7518643388759,
+        "top10": null,
+        "emision": true,
+        "congelar": true,
+        "rechazadas": []
+      },
+      "cadena": {
+        "slot": 479476178,
+        "programa": "spl-token-2022",
+        "decimales": 8,
+        "extensiones": [
+          "metadataPointer",
+          "permanentDelegate",
+          "defaultAccountState",
+          "scaledUiAmountConfig",
+          "pausableConfig",
+          "confidentialTransferMint",
+          "transferHook",
+          "tokenMetadata"
+        ],
+        "multiplicador": "1"
+      }
+    }
+  ]
+}

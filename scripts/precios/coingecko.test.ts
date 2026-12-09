@@ -45,7 +45,9 @@ test("environment", () => {
   expect(configDesdeEnv({})).toEqual({ plan: "keyless" });
   expect(configDesdeEnv({ COINGECKO_API_KEY: CLAVE, COINGECKO_PLAN: "pro" })).toEqual({ plan: "pro", clave: CLAVE });
   expect(configDesdeEnv({ COINGECKO_API_KEY: CLAVE, COINGECKO_PLAN: "analyst" })).toEqual({ plan: "pro", clave: CLAVE });
-  expect(() => configDesdeEnv({ COINGECKO_API_KEY: CLAVE })).toThrow(ErrorConfig);
+  // The restart command sets only the key: that is the Analyst (pro) key.
+  expect(configDesdeEnv({ COINGECKO_API_KEY: CLAVE })).toEqual({ plan: "pro", clave: CLAVE });
+  expect(configDesdeEnv({ COINGECKO_API_KEY: CLAVE, COINGECKO_PLAN: "demo" })).toEqual({ plan: "demo", clave: CLAVE });
   expect(() => configDesdeEnv({ COINGECKO_PLAN: "pro" })).toThrow(ErrorConfig);
   expect(() => configDesdeEnv({ COINGECKO_API_KEY: CLAVE, COINGECKO_PLAN: "gold" })).toThrow(ErrorConfig);
 });
@@ -108,4 +110,27 @@ test("liquidity and holders, shapes from the API reference examples", async () =
   expect((await cg.liquidez(["M1", "M2"])).get("M1")).toBe(1234567.89);
   expect(await cg.top10("M1")).toBe(35.5);
   expect(f.llamadas.map((l) => new URL(l.url).pathname)).toEqual(["/api/v3/onchain/networks/solana/tokens/multi/M1,M2", "/api/v3/onchain/networks/solana/tokens/M1/info"]);
+});
+
+test("liquidity asks 30 mints per call", async () => {
+  const mints = Array.from({ length: 31 }, (_, i) => `M${i}`);
+  const f = falso(new Response('{"data":[{"attributes":{"address":"M0","total_reserve_in_usd":"5"}}]}'), new Response('{"data":[{"attributes":{"address":"M30","total_reserve_in_usd":"7"}}]}'));
+  const r = await new CoinGecko({ plan: "pro", clave: CLAVE }, f.deps).liquidez(mints);
+  expect(f.llamadas.length).toBe(2);
+  expect(f.llamadas[1]!.url).toContain("/multi/M30?");
+  expect([r.get("M0"), r.get("M30")]).toEqual([5, 7]);
+});
+
+test("candidates: a category, the tokenized assets and their Solana tokens", async () => {
+  const f = falso(
+    new Response('[{"id":"bonk","symbol":"bonk","name":"Bonk","image":"https://img/bonk.png","market_cap":1}]'),
+    new Response('[{"id":"nvidia","symbol":"nvda","name":"Nvidia","asset_type":"stock","image":"https://img/n.png"}]'),
+    new Response('{"id":"nvidia","tokens":[{"id":"nvidia-bstocks","symbol":"nvdab","name":"B","platforms":{"binance-smart-chain":"0x1"},"issuer_details":{"id":"bstocks-ecosystem"}},{"id":"nvidia-xstock","symbol":"nvdax","name":"NVIDIA xStock","platforms":{"solana":"Xsc9"},"issuer_details":{"id":"xstocks-ecosystem","name":"xStocks"}}]}'),
+  );
+  const cg = new CoinGecko({ plan: "pro", clave: CLAVE }, f.deps);
+  expect(await cg.categoria("solana-meme-coins", 40)).toEqual([{ id: "bonk", simbolo: "bonk", nombre: "Bonk", imagen: "https://img/bonk.png" }]);
+  expect(f.llamadas[0]!.url).toContain("category=solana-meme-coins");
+  expect(await cg.rwas(40)).toEqual([{ id: "nvidia", nombre: "Nvidia", clase: "stock", imagen: "https://img/n.png" }]);
+  expect(await cg.tokensSolana("nvidia")).toEqual([{ id: "nvidia-xstock", simbolo: "nvdax", nombre: "NVIDIA xStock", mint: "Xsc9", emisor: "xstocks-ecosystem" }]);
+  expect(new URL(f.llamadas[2]!.url).pathname).toBe("/api/v3/rwas/nvidia");
 });
