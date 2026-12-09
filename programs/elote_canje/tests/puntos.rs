@@ -324,3 +324,26 @@ fn the_points_formula() {
     assert_eq!(puntos_de(49_999, 8_500, 10_000, USDC_POR_PUNTO, false), Some(0));
     assert_eq!(puntos_de(u64::MAX, 0, 10_000, 1, true), Some(u64::MAX));
 }
+
+/// As the web sends them: the swap and its credit in one transaction.
+#[test]
+fn a_swap_and_its_credit_in_one_transaction() {
+    let mut env = Env::new();
+    env.con_puntos(PUNTOS, 100 * USD);
+    let (usdc, meme) = (env.usdc, env.meme);
+    let p = env.player();
+    let k = p.pubkey();
+    let vales = env.pack(&p, &[BOTTLE, BOTTLE, MEZCAL], 3);
+    let (sell, credit) = (env.vender_ix(&k, &vales[0], &usdc, 21_250_000), env.acreditar_ix(&k, &k, &vales[0]));
+    env.send(&[create_ata(&k, &k, &usdc), sell, credit], &[&p]).unwrap();
+    let (swap, credit) = (env.cambiar_ix(&k, &vales[1], &meme, 0), env.acreditar_ix(&k, &k, &vales[1]));
+    env.send(&[create_ata(&k, &k, &meme), swap, credit], &[&p]).unwrap();
+    assert_eq!(env.saldo(&k), 25 + 20);
+    // When the credit is refused, the client sends the swap alone: it never depends on the points.
+    let me = env.admin.pubkey();
+    env.admin_send(&[env.configurar_puntos_ix(&me, ConfigPuntos { tope_respaldo: 0, ..PUNTOS })]).unwrap();
+    let (sell, credit) = (env.vender_ix(&k, &vales[2], &usdc, 0), env.acreditar_ix(&k, &k, &vales[2]));
+    refused(env.send(&[sell.clone(), credit], &[&p]), E::TopeRespaldo);
+    assert!(env.intact(&vales[2], &k), "all or nothing");
+    env.send(&[sell], &[&p]).unwrap();
+}
