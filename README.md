@@ -28,7 +28,13 @@ bun scripts/jugar.ts estado             # balances, posted prices, your vouchers
 bun scripts/jugar.ts cobrar 1           # a token voucher for its tokens
 bun scripts/jugar.ts vender 1           # a product voucher for test USDC
 bun scripts/jugar.ts cambiar 1 NVDAx    # a product voucher for BONK, WIF, NVDAx, XAUt0, SPYx or TSLAx (test) at the posted price
+bun scripts/jugar.ts acreditar          # points for your vender and cambiar swaps: 1 per USDC of value sold, 0.8 exchanged
+bun scripts/jugar.ts puntos             # your points
+bun scripts/jugar.ts boost              # 10 points: double points on your next credited swap
+bun scripts/jugar.ts tirar-con-puntos 1 # a pull for 300 points
 ```
+
+Add `--dry-run` to any command to simulate it.
 
 Each command prints its signature and your new balances. Vouchers renumber as you use them, so check `estado`. 28 of every 99 prizes are products; if you got none, pull again. If `tirar` stops halfway, run it again: it continues the same pack.
 
@@ -69,6 +75,9 @@ Built before, and not in this repo: the gacha program (`2LVXXXxVUMQPnewQGKpNDb3d
 | vault | `["vault", activo]` | the tokens (classic SPL or Token-2022), owned by the `Mesa` |
 | `Recibo` | `["recibo", asset]` | one settled voucher; never closed |
 | `GrifoUso` | `["grifo", mint, player]` | devnet only: when a wallet last used the faucet |
+| `PuntosMesa` | `["puntos", mesa]` | the points' rates, price of a pull and of the boost, budget, switch; the USDC backing them; from when swaps earn |
+| `Puntos` | `["puntos", mesa, player]` | a player's points, earned and spent, and her boost |
+| `Acreditado` | `["acreditado", recibo]` | empty: that receipt already earned its points |
 
 ## Instructions
 
@@ -86,6 +95,10 @@ Built before, and not in this repo: the gacha program (`2LVXXXxVUMQPnewQGKpNDb3d
 | `retirar` | authority | takes out free inventory |
 | `cobrar`, `vender`, `cambiar` | the voucher's current owner | the exits |
 | `grifo` | anyone | 150 test USDC per wallet every 8 hours. Only in builds with the `devnet-grifo` feature |
+| `init_puntos`, `configurar_puntos` | authority | open points (only swaps from then on earn); change rates, prices, budget and the switch, never the value of a point |
+| `acreditar` | anyone | the points of one `vender` or `cambiar` receipt, once, to its owner, backed out of free USDC |
+| `comprar_boost` | the player | 10 points: double points on her next credited swap, at most 2/3 of that swap's spread |
+| `tirar_con_puntos` | the player | a pack for 300 points a pull: the desk pays the ticket into her USDC account and calls the gacha's own `buy_pull` with her signature; her balance must end where it started |
 
 ## Invariants
 
@@ -94,6 +107,7 @@ Built before, and not in this repo: the gacha program (`2LVXXXxVUMQPnewQGKpNDb3d
 3. **A voucher settles once.** It is burned with its owner's signature and its `Recibo` stays forever.
 4. **All or nothing.** If the token transfer fails, for instance because the issuer paused the mint, the voucher is intact.
 5. **Payouts round down.** No float arithmetic.
+6. **Every point is backed.** Each point held keeps 0.05 USDC in the USDC `reserved`: USDC `reserved` = what unsettled vouchers are owed + `PuntosMesa.respaldo`, and `respaldo` = points held x 0.05. Points are never paid out; spending them releases exactly what a pull costs.
 
 Decisions behind them:
 
@@ -148,13 +162,14 @@ bun scripts/precios/alimentador.ts --once
 bun scripts/montar/montar.ts abrir      # one transaction: open, arm, hand the test USDC to the faucet
 bun scripts/precios/alimentador.ts --intervalo=600    # keep it running
 bun scripts/precios/alimentador.ts --estado           # the daily check
+bun scripts/montar/montar.ts puntos     # opens points and backs them with the authority's test USDC (PUNTOS_FONDEO)
 ```
 
 The scripts refuse any network but devnet or a local one, and refuse devnet while the art is a placeholder.
 
 `MONTAJE=prueba` in front of any command uses a small trial machine instead ([prueba.ts](scripts/montar/prueba.ts)): same prizes, 99 pieces, its own mints.
 
-`bun scripts/ensayo/ensayo.ts` rehearses all of this on a local [surfpool](https://docs.surfpool.run) network that forks devnet read-only. The header of that file lists what it fakes.
+`bun scripts/ensayo/ensayo.ts` rehearses all of this on a local [surfpool](https://docs.surfpool.run) network that forks devnet read-only. The header of that file lists what it fakes. `bun scripts/ensayo/puntos.ts` rehearses the points upgrade against machine #4 as it is on devnet: extend, buffer and upgrade with the authority's own forked balance, then `montar puntos` and a player who earns, boosts and spends points.
 
 ## How to test
 
