@@ -16,7 +16,7 @@ import {
   type Blockhash,
   type Instruction,
 } from "@solana/kit";
-import { cambiar, cobrar, cotizar, dentroDeBanda, multiplicador, vender } from "../src/index.ts";
+import { acreditar, cambiar, cobrar, comprarBoost, cotizar, dentroDeBanda, multiplicador, puntosDe, tirarConPuntos, USDC_POR_PUNTO, vender } from "../src/index.ts";
 
 const key = (c: string) => address(c.repeat(43) + "1");
 const owner = createNoopSigner(key("4"));
@@ -89,4 +89,29 @@ test("the multiplier in force, read from the mint", () => {
   d.setFloat64(255, 10, true);
   assert.equal(multiplicador(mint, 99n).value, 1.25);
   assert.equal(multiplicador(mint, 100n).value, 10);
+});
+
+test("points: a swap with its credit, a pack paid with points and the boost fit v0 and v1", async () => {
+  const credit = await acreditar(owner, voucher.machine, key("A"), owner.address, usdc.mint);
+  const txs = {
+    "vender + acreditar": [...(await vender(voucher, usdc, 1n)), credit],
+    "cambiar + acreditar": [...(await cambiar(voucher, stock, usdc.mint, 1n)), credit],
+    "tirar_con_puntos": await tirarConPuntos(owner, voucher.machine, { usdcMint: usdc.mint, seller: key("B") }, 0n, 1),
+    "comprar_boost": [await comprarBoost(owner, voucher.machine, usdc.mint)],
+  };
+  for (const [name, ixs] of Object.entries(txs)) {
+    const size = { v0: v0(ixs), v1: v1(ixs) };
+    console.log(`${name}: v0 ${size.v0} bytes, v1 ${size.v1} bytes`);
+    assert.ok(size.v0 <= 1_232 && size.v1 <= 4_096);
+  }
+});
+
+// The same numbers as the program's tests (tests/puntos.rs, the_points_formula).
+test("the points are the program's", () => {
+  assert.equal(puntosDe(25_000_000n, 8_500, 500, USDC_POR_PUNTO), 25n);
+  assert.equal(puntosDe(75_000_000n, 8_500, 500, USDC_POR_PUNTO, true), 150n);
+  assert.equal(puntosDe(15_000_000n, 8_800, 400, USDC_POR_PUNTO, true), 24n);
+  assert.equal(puntosDe(25_000_000n, 8_500, 10_000, USDC_POR_PUNTO, true), 500n);
+  assert.equal(puntosDe(25_000_000n, 8_500, 700, USDC_POR_PUNTO, true), 50n);
+  assert.equal(puntosDe(49_999n, 8_500, 10_000, USDC_POR_PUNTO), 0n);
 });

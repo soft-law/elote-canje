@@ -85,11 +85,29 @@ export const ELOTE_CANJE_ERROR__ZERO_AMOUNT = 0x1790; // 6032
 export const ELOTE_CANJE_ERROR__MATH_OVERFLOW = 0x1791; // 6033
 /** FaucetCooldown: The faucet already served this wallet: try again later */
 export const ELOTE_CANJE_ERROR__FAUCET_COOLDOWN = 0x1792; // 6034
+/** PuntosApagados: Points are switched off at this desk */
+export const ELOTE_CANJE_ERROR__PUNTOS_APAGADOS = 0x1793; // 6035
+/** PuntosInsuficientes: Not enough points */
+export const ELOTE_CANJE_ERROR__PUNTOS_INSUFICIENTES = 0x1794; // 6036
+/** NoAcredita: Only a product swapped with vender or cambiar earns points */
+export const ELOTE_CANJE_ERROR__NO_ACREDITA = 0x1795; // 6037
+/** AntesDePuntos: The swap is older than the points */
+export const ELOTE_CANJE_ERROR__ANTES_DE_PUNTOS = 0x1796; // 6038
+/** TopeRespaldo: The points' budget is spent */
+export const ELOTE_CANJE_ERROR__TOPE_RESPALDO = 0x1797; // 6039
+/** BoostActivo: A boost is already waiting for the next swap */
+export const ELOTE_CANJE_ERROR__BOOST_ACTIVO = 0x1798; // 6040
+/** TiroInvalido: A pack is 1, 3 or 5 */
+export const ELOTE_CANJE_ERROR__TIRO_INVALIDO = 0x1799; // 6041
+/** TiroNoPagado: The pull did not cost exactly what the points paid */
+export const ELOTE_CANJE_ERROR__TIRO_NO_PAGADO = 0x179a; // 6042
 
 export type EloteCanjeError =
   | typeof ELOTE_CANJE_ERROR__ALREADY_ARMED
+  | typeof ELOTE_CANJE_ERROR__ANTES_DE_PUNTOS
   | typeof ELOTE_CANJE_ERROR__ASSET_INACTIVE
   | typeof ELOTE_CANJE_ERROR__BELOW_MIN_OUT
+  | typeof ELOTE_CANJE_ERROR__BOOST_ACTIVO
   | typeof ELOTE_CANJE_ERROR__FAUCET_COOLDOWN
   | typeof ELOTE_CANJE_ERROR__INVALID_CONFIG
   | typeof ELOTE_CANJE_ERROR__INVALID_MACHINE
@@ -100,6 +118,7 @@ export type EloteCanjeError =
   | typeof ELOTE_CANJE_ERROR__MATH_OVERFLOW
   | typeof ELOTE_CANJE_ERROR__MINT_NOT_ALLOWED
   | typeof ELOTE_CANJE_ERROR__MULTIPLIER_MISMATCH
+  | typeof ELOTE_CANJE_ERROR__NO_ACREDITA
   | typeof ELOTE_CANJE_ERROR__NOT_ARMED
   | typeof ELOTE_CANJE_ERROR__NOT_AUTHORITY
   | typeof ELOTE_CANJE_ERROR__NOT_CLAIMED
@@ -111,10 +130,15 @@ export type EloteCanjeError =
   | typeof ELOTE_CANJE_ERROR__PRICE_JUMP
   | typeof ELOTE_CANJE_ERROR__PRICE_OUT_OF_BOUNDS
   | typeof ELOTE_CANJE_ERROR__PRICE_TIME
+  | typeof ELOTE_CANJE_ERROR__PUNTOS_APAGADOS
+  | typeof ELOTE_CANJE_ERROR__PUNTOS_INSUFICIENTES
   | typeof ELOTE_CANJE_ERROR__RESERVE_SHORT
   | typeof ELOTE_CANJE_ERROR__STALE_PRICE
   | typeof ELOTE_CANJE_ERROR__TIER_NOT_CONFIGURED
   | typeof ELOTE_CANJE_ERROR__TIER_SETTLED
+  | typeof ELOTE_CANJE_ERROR__TIRO_INVALIDO
+  | typeof ELOTE_CANJE_ERROR__TIRO_NO_PAGADO
+  | typeof ELOTE_CANJE_ERROR__TOPE_RESPALDO
   | typeof ELOTE_CANJE_ERROR__WINDOW_CLOSED
   | typeof ELOTE_CANJE_ERROR__WRONG_ASSET
   | typeof ELOTE_CANJE_ERROR__WRONG_ASSET_LIST
@@ -127,8 +151,10 @@ let eloteCanjeErrorMessages: Record<EloteCanjeError, string> | undefined;
 if (process.env["NODE_ENV"] !== "production") {
   eloteCanjeErrorMessages = {
     [ELOTE_CANJE_ERROR__ALREADY_ARMED]: `The desk is armed: its tiers and rates are frozen`,
+    [ELOTE_CANJE_ERROR__ANTES_DE_PUNTOS]: `The swap is older than the points`,
     [ELOTE_CANJE_ERROR__ASSET_INACTIVE]: `The asset is not active`,
     [ELOTE_CANJE_ERROR__BELOW_MIN_OUT]: `The exit pays less than min_out`,
+    [ELOTE_CANJE_ERROR__BOOST_ACTIVO]: `A boost is already waiting for the next swap`,
     [ELOTE_CANJE_ERROR__FAUCET_COOLDOWN]: `The faucet already served this wallet: try again later`,
     [ELOTE_CANJE_ERROR__INVALID_CONFIG]: `Invalid rates, window, bounds or exponent`,
     [ELOTE_CANJE_ERROR__INVALID_MACHINE]: `Not a machine of the gacha program, or not laid out as expected`,
@@ -139,6 +165,7 @@ if (process.env["NODE_ENV"] !== "production") {
     [ELOTE_CANJE_ERROR__MATH_OVERFLOW]: `Arithmetic overflow`,
     [ELOTE_CANJE_ERROR__MINT_NOT_ALLOWED]: `The mint has an extension or a setting the desk does not accept`,
     [ELOTE_CANJE_ERROR__MULTIPLIER_MISMATCH]: `The mint's multiplier is not the one the price was computed with`,
+    [ELOTE_CANJE_ERROR__NO_ACREDITA]: `Only a product swapped with vender or cambiar earns points`,
     [ELOTE_CANJE_ERROR__NOT_ARMED]: `The desk is not armed`,
     [ELOTE_CANJE_ERROR__NOT_AUTHORITY]: `Not the machine's (or the desk's) authority`,
     [ELOTE_CANJE_ERROR__NOT_CLAIMED]: `That prize of the pull has not been claimed`,
@@ -150,10 +177,15 @@ if (process.env["NODE_ENV"] !== "production") {
     [ELOTE_CANJE_ERROR__PRICE_JUMP]: `The price moved more than the asset's largest jump`,
     [ELOTE_CANJE_ERROR__PRICE_OUT_OF_BOUNDS]: `The price is outside the asset's bounds`,
     [ELOTE_CANJE_ERROR__PRICE_TIME]: `The price's time is in the future, too old, or not after the last one`,
+    [ELOTE_CANJE_ERROR__PUNTOS_APAGADOS]: `Points are switched off at this desk`,
+    [ELOTE_CANJE_ERROR__PUNTOS_INSUFICIENTES]: `Not enough points`,
     [ELOTE_CANJE_ERROR__RESERVE_SHORT]: `The vault holds less than what is reserved`,
     [ELOTE_CANJE_ERROR__STALE_PRICE]: `The asset has no fresh price`,
     [ELOTE_CANJE_ERROR__TIER_NOT_CONFIGURED]: `A tier of the machine has no terms`,
     [ELOTE_CANJE_ERROR__TIER_SETTLED]: `Every unit of this tier is already settled`,
+    [ELOTE_CANJE_ERROR__TIRO_INVALIDO]: `A pack is 1, 3 or 5`,
+    [ELOTE_CANJE_ERROR__TIRO_NO_PAGADO]: `The pull did not cost exactly what the points paid`,
+    [ELOTE_CANJE_ERROR__TOPE_RESPALDO]: `The points' budget is spent`,
     [ELOTE_CANJE_ERROR__WINDOW_CLOSED]: `The window to sell this voucher has closed`,
     [ELOTE_CANJE_ERROR__WRONG_ASSET]: `Not the voucher of that pull and index`,
     [ELOTE_CANJE_ERROR__WRONG_ASSET_LIST]: `A promised asset is missing, repeated or of another desk`,

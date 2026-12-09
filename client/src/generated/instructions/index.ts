@@ -6,17 +6,22 @@
  * @see https://github.com/codama-idl/codama
  */
 
+export * from "./acreditar";
 export * from "./armar";
 export * from "./cambiar";
 export * from "./cobrar";
+export * from "./comprarBoost";
 export * from "./configurarActivo";
 export * from "./configurarMesa";
+export * from "./configurarPuntos";
 export * from "./fondear";
 export * from "./grifo";
 export * from "./initMesa";
+export * from "./initPuntos";
 export * from "./pausar";
 export * from "./postPrice";
 export * from "./registrarActivo";
 export * from "./retirar";
 export * from "./setTier";
+export * from "./tirarConPuntos";
 export * from "./vender";

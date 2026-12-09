@@ -8,6 +8,137 @@
   },
   "instructions": [
     {
+      "name": "acreditar",
+      "discriminator": [
+        255,
+        226,
+        223,
+        97,
+        187,
+        173,
+        23,
+        8
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "docs": [
+            "Anyone: pays the rent of the marker (and of the player's points the first time). The points",
+            "always go to the receipt's owner."
+          ],
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mesa",
+          "relations": [
+            "puntos_mesa",
+            "recibo",
+            "usdc_activo"
+          ]
+        },
+        {
+          "name": "puntos_mesa",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  117,
+                  110,
+                  116,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              }
+            ]
+          }
+        },
+        {
+          "name": "recibo",
+          "docs": [
+            "Only this program writes receipts, at `[\"recibo\", asset]`."
+          ]
+        },
+        {
+          "name": "acreditado",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  97,
+                  99,
+                  114,
+                  101,
+                  100,
+                  105,
+                  116,
+                  97,
+                  100,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "recibo"
+              }
+            ]
+          }
+        },
+        {
+          "name": "puntos",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  117,
+                  110,
+                  116,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              },
+              {
+                "kind": "account",
+                "path": "recibo.owner",
+                "account": "Recibo"
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_activo",
+          "writable": true
+        },
+        {
+          "name": "vault",
+          "relations": [
+            "usdc_activo"
+          ]
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "armar",
       "discriminator": [
         90,
@@ -265,6 +396,91 @@
       ]
     },
     {
+      "name": "comprar_boost",
+      "discriminator": [
+        9,
+        57,
+        78,
+        194,
+        141,
+        105,
+        179,
+        174
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "signer": true,
+          "relations": [
+            "puntos"
+          ]
+        },
+        {
+          "name": "mesa",
+          "relations": [
+            "puntos_mesa",
+            "puntos",
+            "usdc_activo"
+          ]
+        },
+        {
+          "name": "puntos_mesa",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  117,
+                  110,
+                  116,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              }
+            ]
+          }
+        },
+        {
+          "name": "puntos",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  117,
+                  110,
+                  116,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_activo",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "configurar_activo",
       "discriminator": [
         183,
@@ -345,6 +561,67 @@
               "defined": {
                 "name": "Terms"
               }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "configurar_puntos",
+      "discriminator": [
+        28,
+        209,
+        55,
+        147,
+        252,
+        99,
+        36,
+        79
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa",
+          "relations": [
+            "puntos_mesa"
+          ]
+        },
+        {
+          "name": "puntos_mesa",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  117,
+                  110,
+                  116,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              }
+            ]
+          }
+        }
+      ],
+      "args": [
+        {
+          "name": "config",
+          "type": {
+            "defined": {
+              "name": "ConfigPuntos"
             }
           }
         }
@@ -544,6 +821,73 @@
           "type": {
             "defined": {
               "name": "Terms"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "init_puntos",
+      "discriminator": [
+        170,
+        146,
+        41,
+        192,
+        250,
+        110,
+        120,
+        238
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa"
+        },
+        {
+          "name": "puntos_mesa",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  117,
+                  110,
+                  116,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "usdc_por_punto",
+          "type": "u64"
+        },
+        {
+          "name": "config",
+          "type": {
+            "defined": {
+              "name": "ConfigPuntos"
             }
           }
         }
@@ -833,6 +1177,154 @@
       ]
     },
     {
+      "name": "tirar_con_puntos",
+      "discriminator": [
+        52,
+        104,
+        233,
+        167,
+        22,
+        91,
+        150,
+        250
+      ],
+      "accounts": [
+        {
+          "name": "player",
+          "docs": [
+            "She signs the gacha's `buy_pull` too: the pull, its rent and its prizes are hers."
+          ],
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "puntos"
+          ]
+        },
+        {
+          "name": "mesa",
+          "relations": [
+            "puntos_mesa",
+            "puntos",
+            "usdc_activo"
+          ]
+        },
+        {
+          "name": "puntos_mesa",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  117,
+                  110,
+                  116,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              }
+            ]
+          }
+        },
+        {
+          "name": "puntos",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  112,
+                  117,
+                  110,
+                  116,
+                  111,
+                  115
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              },
+              {
+                "kind": "account",
+                "path": "player"
+              }
+            ]
+          }
+        },
+        {
+          "name": "usdc_activo",
+          "writable": true
+        },
+        {
+          "name": "mint",
+          "relations": [
+            "usdc_activo"
+          ]
+        },
+        {
+          "name": "vault",
+          "writable": true,
+          "relations": [
+            "usdc_activo"
+          ]
+        },
+        {
+          "name": "player_usdc",
+          "docs": [
+            "Where the desk pays the ticket and the gacha takes it from."
+          ],
+          "writable": true
+        },
+        {
+          "name": "machine",
+          "writable": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "player_state",
+          "writable": true
+        },
+        {
+          "name": "pull",
+          "writable": true
+        },
+        {
+          "name": "seller",
+          "writable": true
+        },
+        {
+          "name": "seller_usdc",
+          "writable": true
+        },
+        {
+          "name": "gacha_program",
+          "address": "2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis"
+        },
+        {
+          "name": "token_program"
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "count",
+          "type": "u8"
+        }
+      ]
+    },
+    {
       "name": "vender",
       "discriminator": [
         189,
@@ -944,6 +1436,19 @@
   ],
   "accounts": [
     {
+      "name": "Acreditado",
+      "discriminator": [
+        50,
+        234,
+        39,
+        83,
+        230,
+        196,
+        74,
+        227
+      ]
+    },
+    {
       "name": "Activo",
       "discriminator": [
         129,
@@ -980,6 +1485,32 @@
         236,
         215,
         224
+      ]
+    },
+    {
+      "name": "Puntos",
+      "discriminator": [
+        100,
+        14,
+        248,
+        135,
+        45,
+        39,
+        125,
+        115
+      ]
+    },
+    {
+      "name": "PuntosMesa",
+      "discriminator": [
+        192,
+        246,
+        18,
+        233,
+        196,
+        188,
+        240,
+        155
       ]
     },
     {
@@ -1034,6 +1565,32 @@
         145,
         213,
         229
+      ]
+    },
+    {
+      "name": "PuntosAcreditados",
+      "discriminator": [
+        147,
+        234,
+        38,
+        5,
+        40,
+        145,
+        139,
+        229
+      ]
+    },
+    {
+      "name": "PuntosGastados",
+      "discriminator": [
+        100,
+        203,
+        243,
+        224,
+        15,
+        4,
+        47,
+        158
       ]
     },
     {
@@ -1238,9 +1795,59 @@
       "code": 6034,
       "name": "FaucetCooldown",
       "msg": "The faucet already served this wallet: try again later"
+    },
+    {
+      "code": 6035,
+      "name": "PuntosApagados",
+      "msg": "Points are switched off at this desk"
+    },
+    {
+      "code": 6036,
+      "name": "PuntosInsuficientes",
+      "msg": "Not enough points"
+    },
+    {
+      "code": 6037,
+      "name": "NoAcredita",
+      "msg": "Only a product swapped with vender or cambiar earns points"
+    },
+    {
+      "code": 6038,
+      "name": "AntesDePuntos",
+      "msg": "The swap is older than the points"
+    },
+    {
+      "code": 6039,
+      "name": "TopeRespaldo",
+      "msg": "The points' budget is spent"
+    },
+    {
+      "code": 6040,
+      "name": "BoostActivo",
+      "msg": "A boost is already waiting for the next swap"
+    },
+    {
+      "code": 6041,
+      "name": "TiroInvalido",
+      "msg": "A pack is 1, 3 or 5"
+    },
+    {
+      "code": 6042,
+      "name": "TiroNoPagado",
+      "msg": "The pull did not cost exactly what the points paid"
     }
   ],
   "types": [
+    {
+      "name": "Acreditado",
+      "docs": [
+        "A receipt that earned its points: `[\"acreditado\", recibo]`. Never closed, so a receipt earns once."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": []
+      }
+    },
     {
       "name": "Activo",
       "docs": [
@@ -1336,6 +1943,56 @@
           {
             "name": "machine",
             "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
+      "name": "ConfigPuntos",
+      "docs": [
+        "What the authority may change after `init_puntos`. Never the value of a point."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "vender_bps",
+            "docs": [
+              "Points earned, in basis points of the prize's value, then divided by `usdc_por_punto`."
+            ],
+            "type": "u16"
+          },
+          {
+            "name": "cambiar_bps",
+            "type": "u16"
+          },
+          {
+            "name": "puntos_por_tiro",
+            "docs": [
+              "Points one pull costs. Times `usdc_por_punto`, it must be the machine's ticket."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "costo_boost",
+            "docs": [
+              "Points the boost \"double points on the next credited swap\" costs."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "tope_respaldo",
+            "docs": [
+              "The most tUSDC that may back points at once."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "activo",
+            "docs": [
+              "Off: nothing is credited, bought or spent."
+            ],
+            "type": "bool"
           }
         ]
       }
@@ -1584,6 +2241,160 @@
       }
     },
     {
+      "name": "Puntos",
+      "docs": [
+        "One player's points at a desk: `[\"puntos\", mesa, player]`."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "saldo",
+            "type": "u64"
+          },
+          {
+            "name": "ganados",
+            "type": "u64"
+          },
+          {
+            "name": "gastados",
+            "type": "u64"
+          },
+          {
+            "name": "boost",
+            "docs": [
+              "1: the next credited swap pays double."
+            ],
+            "type": "u8"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PuntosAcreditados",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "recibo",
+            "type": "pubkey"
+          },
+          {
+            "name": "puntos",
+            "type": "u64"
+          },
+          {
+            "name": "boost",
+            "type": "bool"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PuntosGastados",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "player",
+            "type": "pubkey"
+          },
+          {
+            "name": "puntos",
+            "type": "u64"
+          },
+          {
+            "name": "tiros",
+            "docs": [
+              "Pulls bought; 0 for the boost."
+            ],
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PuntosMesa",
+      "docs": [
+        "The points of one desk: `[\"puntos\", mesa]`. Every point is backed by `usdc_por_punto` of the USDC",
+        "vault, counted in that `Activo::reserved`, from when it is credited until it is spent."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "usdc_por_punto",
+            "docs": [
+              "USDC base units behind one point. Fixed at init."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "config",
+            "type": {
+              "defined": {
+                "name": "ConfigPuntos"
+              }
+            }
+          },
+          {
+            "name": "respaldo",
+            "docs": [
+              "USDC reserved for points held now: (emitidos - gastados) x usdc_por_punto."
+            ],
+            "type": "u64"
+          },
+          {
+            "name": "emitidos",
+            "type": "u64"
+          },
+          {
+            "name": "gastados",
+            "type": "u64"
+          },
+          {
+            "name": "desde",
+            "docs": [
+              "Only receipts settled at or after this time earn."
+            ],
+            "type": "i64"
+          },
+          {
+            "name": "bump",
+            "type": "u8"
+          }
+        ]
+      }
+    },
+    {
       "name": "Recibo",
       "docs": [
         "One settled voucher: `[\"recibo\", asset]`. Never closed, so an asset settles once, ever."
@@ -1786,6 +2597,11 @@
   ],
   "constants": [
     {
+      "name": "ACREDITADO_SEED",
+      "type": "bytes",
+      "value": "[97, 99, 114, 101, 100, 105, 116, 97, 100, 111]"
+    },
+    {
       "name": "ACTIVO_SEED",
       "type": "bytes",
       "value": "[97, 99, 116, 105, 118, 111]"
@@ -1812,6 +2628,11 @@
       "name": "MESA_SEED",
       "type": "bytes",
       "value": "[109, 101, 115, 97]"
+    },
+    {
+      "name": "PUNTOS_SEED",
+      "type": "bytes",
+      "value": "[112, 117, 110, 116, 111, 115]"
     },
     {
       "name": "RECIBO_SEED",

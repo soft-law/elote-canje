@@ -17,6 +17,7 @@ import {
   SOLANA_ERROR__PROGRAM_CLIENTS__UNRECOGNIZED_INSTRUCTION_TYPE,
   SolanaError,
   type Address,
+  type ClientWithPayer,
   type ClientWithRpc,
   type ClientWithTransactionPlanning,
   type ClientWithTransactionSending,
@@ -35,81 +36,113 @@ import {
   type SelfPlanAndSendFunctions,
 } from "@solana/program-client-core";
 import {
+  getAcreditadoCodec,
   getActivoCodec,
   getGrifoUsoCodec,
   getMesaCodec,
+  getPuntosCodec,
+  getPuntosMesaCodec,
   getReciboCodec,
+  type Acreditado,
+  type AcreditadoArgs,
   type Activo,
   type ActivoArgs,
   type GrifoUso,
   type GrifoUsoArgs,
   type Mesa,
   type MesaArgs,
+  type Puntos,
+  type PuntosArgs,
+  type PuntosMesa,
+  type PuntosMesaArgs,
   type Recibo,
   type ReciboArgs,
 } from "../accounts";
 import {
+  getAcreditarInstructionAsync,
   getArmarInstruction,
   getCambiarInstructionAsync,
   getCobrarInstructionAsync,
+  getComprarBoostInstructionAsync,
   getConfigurarActivoInstruction,
   getConfigurarMesaInstruction,
+  getConfigurarPuntosInstructionAsync,
   getFondearInstruction,
   getGrifoInstructionAsync,
   getInitMesaInstructionAsync,
+  getInitPuntosInstructionAsync,
   getPausarInstruction,
   getPostPriceInstruction,
   getRegistrarActivoInstructionAsync,
   getRetirarInstruction,
   getSetTierInstruction,
+  getTirarConPuntosInstructionAsync,
   getVenderInstructionAsync,
+  parseAcreditarInstruction,
   parseArmarInstruction,
   parseCambiarInstruction,
   parseCobrarInstruction,
+  parseComprarBoostInstruction,
   parseConfigurarActivoInstruction,
   parseConfigurarMesaInstruction,
+  parseConfigurarPuntosInstruction,
   parseFondearInstruction,
   parseGrifoInstruction,
   parseInitMesaInstruction,
+  parseInitPuntosInstruction,
   parsePausarInstruction,
   parsePostPriceInstruction,
   parseRegistrarActivoInstruction,
   parseRetirarInstruction,
   parseSetTierInstruction,
+  parseTirarConPuntosInstruction,
   parseVenderInstruction,
+  type AcreditarAsyncInput,
   type ArmarInput,
   type CambiarAsyncInput,
   type CobrarAsyncInput,
+  type ComprarBoostAsyncInput,
   type ConfigurarActivoInput,
   type ConfigurarMesaInput,
+  type ConfigurarPuntosAsyncInput,
   type FondearInput,
   type GrifoAsyncInput,
   type InitMesaAsyncInput,
+  type InitPuntosAsyncInput,
+  type ParsedAcreditarInstruction,
   type ParsedArmarInstruction,
   type ParsedCambiarInstruction,
   type ParsedCobrarInstruction,
+  type ParsedComprarBoostInstruction,
   type ParsedConfigurarActivoInstruction,
   type ParsedConfigurarMesaInstruction,
+  type ParsedConfigurarPuntosInstruction,
   type ParsedFondearInstruction,
   type ParsedGrifoInstruction,
   type ParsedInitMesaInstruction,
+  type ParsedInitPuntosInstruction,
   type ParsedPausarInstruction,
   type ParsedPostPriceInstruction,
   type ParsedRegistrarActivoInstruction,
   type ParsedRetirarInstruction,
   type ParsedSetTierInstruction,
+  type ParsedTirarConPuntosInstruction,
   type ParsedVenderInstruction,
   type PausarInput,
   type PostPriceInput,
   type RegistrarActivoAsyncInput,
   type RetirarInput,
   type SetTierInput,
+  type TirarConPuntosAsyncInput,
   type VenderAsyncInput,
 } from "../instructions";
 import {
+  findAcreditadoPda,
   findActivoPda,
   findGrifoPda,
   findMesaPda,
+  findPuntosMesaPda,
+  findPuntosPda,
   findReciboPda,
   findUsoPda,
   findVaultPda,
@@ -119,9 +152,12 @@ export const ELOTE_CANJE_PROGRAM_ADDRESS =
   "EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm" as Address<"EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm">;
 
 export enum EloteCanjeAccount {
+  Acreditado,
   Activo,
   GrifoUso,
   Mesa,
+  Puntos,
+  PuntosMesa,
   Recibo,
 }
 
@@ -129,6 +165,17 @@ export function identifyEloteCanjeAccount(
   account: { data: ReadonlyUint8Array } | ReadonlyUint8Array,
 ): EloteCanjeAccount {
   const data = "data" in account ? account.data : account;
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([50, 234, 39, 83, 230, 196, 74, 227]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeAccount.Acreditado;
+  }
   if (
     containsBytes(
       data,
@@ -166,6 +213,28 @@ export function identifyEloteCanjeAccount(
     containsBytes(
       data,
       fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([100, 14, 248, 135, 45, 39, 125, 115]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeAccount.Puntos;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([192, 246, 18, 233, 196, 188, 240, 155]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeAccount.PuntosMesa;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
         new Uint8Array([214, 164, 106, 101, 10, 108, 140, 141]),
       ),
       0,
@@ -183,6 +252,8 @@ export enum EloteCanjeEvent {
   Armed,
   PauseSet,
   PricePosted,
+  PuntosAcreditados,
+  PuntosGastados,
   Settled,
   Withdrawn,
 }
@@ -228,6 +299,28 @@ export function identifyEloteCanjeEvent(
     containsBytes(
       data,
       fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([147, 234, 38, 5, 40, 145, 139, 229]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeEvent.PuntosAcreditados;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([100, 203, 243, 224, 15, 4, 47, 158]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeEvent.PuntosGastados;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
         new Uint8Array([232, 210, 40, 17, 142, 124, 145, 238]),
       ),
       0,
@@ -252,19 +345,24 @@ export function identifyEloteCanjeEvent(
 }
 
 export enum EloteCanjeInstruction {
+  Acreditar,
   Armar,
   Cambiar,
   Cobrar,
+  ComprarBoost,
   ConfigurarActivo,
   ConfigurarMesa,
+  ConfigurarPuntos,
   Fondear,
   Grifo,
   InitMesa,
+  InitPuntos,
   Pausar,
   PostPrice,
   RegistrarActivo,
   Retirar,
   SetTier,
+  TirarConPuntos,
   Vender,
 }
 
@@ -272,6 +370,17 @@ export function identifyEloteCanjeInstruction(
   instruction: { data: ReadonlyUint8Array } | ReadonlyUint8Array,
 ): EloteCanjeInstruction {
   const data = "data" in instruction ? instruction.data : instruction;
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([255, 226, 223, 97, 187, 173, 23, 8]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeInstruction.Acreditar;
+  }
   if (
     containsBytes(
       data,
@@ -309,6 +418,17 @@ export function identifyEloteCanjeInstruction(
     containsBytes(
       data,
       fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([9, 57, 78, 194, 141, 105, 179, 174]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeInstruction.ComprarBoost;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
         new Uint8Array([183, 18, 220, 238, 71, 30, 59, 231]),
       ),
       0,
@@ -326,6 +446,17 @@ export function identifyEloteCanjeInstruction(
     )
   ) {
     return EloteCanjeInstruction.ConfigurarMesa;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([28, 209, 55, 147, 252, 99, 36, 79]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeInstruction.ConfigurarPuntos;
   }
   if (
     containsBytes(
@@ -359,6 +490,17 @@ export function identifyEloteCanjeInstruction(
     )
   ) {
     return EloteCanjeInstruction.InitMesa;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([170, 146, 41, 192, 250, 110, 120, 238]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeInstruction.InitPuntos;
   }
   if (
     containsBytes(
@@ -419,6 +561,17 @@ export function identifyEloteCanjeInstruction(
     containsBytes(
       data,
       fixEncoderSize(getBytesEncoder(), 8).encode(
+        new Uint8Array([52, 104, 233, 167, 22, 91, 150, 250]),
+      ),
+      0,
+    )
+  ) {
+    return EloteCanjeInstruction.TirarConPuntos;
+  }
+  if (
+    containsBytes(
+      data,
+      fixEncoderSize(getBytesEncoder(), 8).encode(
         new Uint8Array([189, 77, 168, 17, 30, 7, 150, 26]),
       ),
       0,
@@ -436,6 +589,9 @@ export type ParsedEloteCanjeInstruction<
   TProgram extends string = "EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm",
 > =
   | ({
+      instructionType: EloteCanjeInstruction.Acreditar;
+    } & ParsedAcreditarInstruction<TProgram>)
+  | ({
       instructionType: EloteCanjeInstruction.Armar;
     } & ParsedArmarInstruction<TProgram>)
   | ({
@@ -445,11 +601,17 @@ export type ParsedEloteCanjeInstruction<
       instructionType: EloteCanjeInstruction.Cobrar;
     } & ParsedCobrarInstruction<TProgram>)
   | ({
+      instructionType: EloteCanjeInstruction.ComprarBoost;
+    } & ParsedComprarBoostInstruction<TProgram>)
+  | ({
       instructionType: EloteCanjeInstruction.ConfigurarActivo;
     } & ParsedConfigurarActivoInstruction<TProgram>)
   | ({
       instructionType: EloteCanjeInstruction.ConfigurarMesa;
     } & ParsedConfigurarMesaInstruction<TProgram>)
+  | ({
+      instructionType: EloteCanjeInstruction.ConfigurarPuntos;
+    } & ParsedConfigurarPuntosInstruction<TProgram>)
   | ({
       instructionType: EloteCanjeInstruction.Fondear;
     } & ParsedFondearInstruction<TProgram>)
@@ -459,6 +621,9 @@ export type ParsedEloteCanjeInstruction<
   | ({
       instructionType: EloteCanjeInstruction.InitMesa;
     } & ParsedInitMesaInstruction<TProgram>)
+  | ({
+      instructionType: EloteCanjeInstruction.InitPuntos;
+    } & ParsedInitPuntosInstruction<TProgram>)
   | ({
       instructionType: EloteCanjeInstruction.Pausar;
     } & ParsedPausarInstruction<TProgram>)
@@ -475,6 +640,9 @@ export type ParsedEloteCanjeInstruction<
       instructionType: EloteCanjeInstruction.SetTier;
     } & ParsedSetTierInstruction<TProgram>)
   | ({
+      instructionType: EloteCanjeInstruction.TirarConPuntos;
+    } & ParsedTirarConPuntosInstruction<TProgram>)
+  | ({
       instructionType: EloteCanjeInstruction.Vender;
     } & ParsedVenderInstruction<TProgram>);
 
@@ -483,6 +651,13 @@ export function parseEloteCanjeInstruction<TProgram extends string>(
 ): ParsedEloteCanjeInstruction<TProgram> {
   const instructionType = identifyEloteCanjeInstruction(instruction);
   switch (instructionType) {
+    case EloteCanjeInstruction.Acreditar: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: EloteCanjeInstruction.Acreditar,
+        ...parseAcreditarInstruction(instruction),
+      };
+    }
     case EloteCanjeInstruction.Armar: {
       assertIsInstructionWithAccounts(instruction);
       return {
@@ -504,6 +679,13 @@ export function parseEloteCanjeInstruction<TProgram extends string>(
         ...parseCobrarInstruction(instruction),
       };
     }
+    case EloteCanjeInstruction.ComprarBoost: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: EloteCanjeInstruction.ComprarBoost,
+        ...parseComprarBoostInstruction(instruction),
+      };
+    }
     case EloteCanjeInstruction.ConfigurarActivo: {
       assertIsInstructionWithAccounts(instruction);
       return {
@@ -516,6 +698,13 @@ export function parseEloteCanjeInstruction<TProgram extends string>(
       return {
         instructionType: EloteCanjeInstruction.ConfigurarMesa,
         ...parseConfigurarMesaInstruction(instruction),
+      };
+    }
+    case EloteCanjeInstruction.ConfigurarPuntos: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: EloteCanjeInstruction.ConfigurarPuntos,
+        ...parseConfigurarPuntosInstruction(instruction),
       };
     }
     case EloteCanjeInstruction.Fondear: {
@@ -537,6 +726,13 @@ export function parseEloteCanjeInstruction<TProgram extends string>(
       return {
         instructionType: EloteCanjeInstruction.InitMesa,
         ...parseInitMesaInstruction(instruction),
+      };
+    }
+    case EloteCanjeInstruction.InitPuntos: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: EloteCanjeInstruction.InitPuntos,
+        ...parseInitPuntosInstruction(instruction),
       };
     }
     case EloteCanjeInstruction.Pausar: {
@@ -574,6 +770,13 @@ export function parseEloteCanjeInstruction<TProgram extends string>(
         ...parseSetTierInstruction(instruction),
       };
     }
+    case EloteCanjeInstruction.TirarConPuntos: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: EloteCanjeInstruction.TirarConPuntos,
+        ...parseTirarConPuntosInstruction(instruction),
+      };
+    }
     case EloteCanjeInstruction.Vender: {
       assertIsInstructionWithAccounts(instruction);
       return {
@@ -602,16 +805,27 @@ export type EloteCanjePlugin = {
 };
 
 export type EloteCanjePluginAccounts = {
+  acreditado: ReturnType<typeof getAcreditadoCodec> &
+    SelfFetchFunctions<AcreditadoArgs, Acreditado>;
   activo: ReturnType<typeof getActivoCodec> &
     SelfFetchFunctions<ActivoArgs, Activo>;
   grifoUso: ReturnType<typeof getGrifoUsoCodec> &
     SelfFetchFunctions<GrifoUsoArgs, GrifoUso>;
   mesa: ReturnType<typeof getMesaCodec> & SelfFetchFunctions<MesaArgs, Mesa>;
+  puntos: ReturnType<typeof getPuntosCodec> &
+    SelfFetchFunctions<PuntosArgs, Puntos>;
+  puntosMesa: ReturnType<typeof getPuntosMesaCodec> &
+    SelfFetchFunctions<PuntosMesaArgs, PuntosMesa>;
   recibo: ReturnType<typeof getReciboCodec> &
     SelfFetchFunctions<ReciboArgs, Recibo>;
 };
 
 export type EloteCanjePluginInstructions = {
+  acreditar: (
+    input: MakeOptional<AcreditarAsyncInput, "payer">,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getAcreditarInstructionAsync> &
+    SelfPlanAndSendFunctions;
   armar: (
     input: ArmarInput,
     config?: { programAddress?: Address | HasAddress },
@@ -624,6 +838,11 @@ export type EloteCanjePluginInstructions = {
     input: CobrarAsyncInput,
     config?: { programAddress?: Address | HasAddress },
   ) => ReturnType<typeof getCobrarInstructionAsync> & SelfPlanAndSendFunctions;
+  comprarBoost: (
+    input: ComprarBoostAsyncInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getComprarBoostInstructionAsync> &
+    SelfPlanAndSendFunctions;
   configurarActivo: (
     input: ConfigurarActivoInput,
     config?: { programAddress?: Address | HasAddress },
@@ -633,6 +852,11 @@ export type EloteCanjePluginInstructions = {
     input: ConfigurarMesaInput,
     config?: { programAddress?: Address | HasAddress },
   ) => ReturnType<typeof getConfigurarMesaInstruction> &
+    SelfPlanAndSendFunctions;
+  configurarPuntos: (
+    input: ConfigurarPuntosAsyncInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getConfigurarPuntosInstructionAsync> &
     SelfPlanAndSendFunctions;
   fondear: (
     input: FondearInput,
@@ -646,6 +870,11 @@ export type EloteCanjePluginInstructions = {
     input: InitMesaAsyncInput,
     config?: { programAddress?: Address | HasAddress },
   ) => ReturnType<typeof getInitMesaInstructionAsync> &
+    SelfPlanAndSendFunctions;
+  initPuntos: (
+    input: InitPuntosAsyncInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getInitPuntosInstructionAsync> &
     SelfPlanAndSendFunctions;
   pausar: (
     input: PausarInput,
@@ -668,6 +897,11 @@ export type EloteCanjePluginInstructions = {
     input: SetTierInput,
     config?: { programAddress?: Address | HasAddress },
   ) => ReturnType<typeof getSetTierInstruction> & SelfPlanAndSendFunctions;
+  tirarConPuntos: (
+    input: TirarConPuntosAsyncInput,
+    config?: { programAddress?: Address | HasAddress },
+  ) => ReturnType<typeof getTirarConPuntosInstructionAsync> &
+    SelfPlanAndSendFunctions;
   vender: (
     input: VenderAsyncInput,
     config?: { programAddress?: Address | HasAddress },
@@ -675,7 +909,10 @@ export type EloteCanjePluginInstructions = {
 };
 
 export type EloteCanjePluginPdas = {
+  puntosMesa: typeof findPuntosMesaPda;
+  acreditado: typeof findAcreditadoPda;
   recibo: typeof findReciboPda;
+  puntos: typeof findPuntosPda;
   grifo: typeof findGrifoPda;
   uso: typeof findUsoPda;
   mesa: typeof findMesaPda;
@@ -686,6 +923,7 @@ export type EloteCanjePluginPdas = {
 export type EloteCanjePluginRequirements = ClientWithRpc<
   GetAccountInfoApi & GetMultipleAccountsApi
 > &
+  ClientWithPayer &
   ClientWithTransactionPlanning &
   ClientWithTransactionSending;
 
@@ -698,12 +936,26 @@ export function eloteCanjeProgram(
     return extendClient(client, {
       eloteCanje: <EloteCanjePlugin>{
         accounts: {
+          acreditado: addSelfFetchFunctions(client, getAcreditadoCodec()),
           activo: addSelfFetchFunctions(client, getActivoCodec()),
           grifoUso: addSelfFetchFunctions(client, getGrifoUsoCodec()),
           mesa: addSelfFetchFunctions(client, getMesaCodec()),
+          puntos: addSelfFetchFunctions(client, getPuntosCodec()),
+          puntosMesa: addSelfFetchFunctions(client, getPuntosMesaCodec()),
           recibo: addSelfFetchFunctions(client, getReciboCodec()),
         },
         instructions: {
+          acreditar: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getAcreditarInstructionAsync(
+                { ...input, payer: input.payer ?? client.payer },
+                {
+                  programAddress:
+                    instructionConfig?.programAddress ?? config.programAddress,
+                },
+              ),
+            ),
           armar: (input, instructionConfig) =>
             addSelfPlanAndSendFunctions(
               client,
@@ -728,6 +980,14 @@ export function eloteCanjeProgram(
                   instructionConfig?.programAddress ?? config.programAddress,
               }),
             ),
+          comprarBoost: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getComprarBoostInstructionAsync(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
           configurarActivo: (input, instructionConfig) =>
             addSelfPlanAndSendFunctions(
               client,
@@ -740,6 +1000,14 @@ export function eloteCanjeProgram(
             addSelfPlanAndSendFunctions(
               client,
               getConfigurarMesaInstruction(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
+          configurarPuntos: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getConfigurarPuntosInstructionAsync(input, {
                 programAddress:
                   instructionConfig?.programAddress ?? config.programAddress,
               }),
@@ -764,6 +1032,14 @@ export function eloteCanjeProgram(
             addSelfPlanAndSendFunctions(
               client,
               getInitMesaInstructionAsync(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
+          initPuntos: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getInitPuntosInstructionAsync(input, {
                 programAddress:
                   instructionConfig?.programAddress ?? config.programAddress,
               }),
@@ -808,6 +1084,14 @@ export function eloteCanjeProgram(
                   instructionConfig?.programAddress ?? config.programAddress,
               }),
             ),
+          tirarConPuntos: (input, instructionConfig) =>
+            addSelfPlanAndSendFunctions(
+              client,
+              getTirarConPuntosInstructionAsync(input, {
+                programAddress:
+                  instructionConfig?.programAddress ?? config.programAddress,
+              }),
+            ),
           vender: (input, instructionConfig) =>
             addSelfPlanAndSendFunctions(
               client,
@@ -818,8 +1102,23 @@ export function eloteCanjeProgram(
             ),
         },
         pdas: {
+          puntosMesa: (seeds, pdaConfig) =>
+            findPuntosMesaPda(seeds, {
+              programAddress:
+                pdaConfig?.programAddress ?? config.programAddress,
+            }),
+          acreditado: (seeds, pdaConfig) =>
+            findAcreditadoPda(seeds, {
+              programAddress:
+                pdaConfig?.programAddress ?? config.programAddress,
+            }),
           recibo: (seeds, pdaConfig) =>
             findReciboPda(seeds, {
+              programAddress:
+                pdaConfig?.programAddress ?? config.programAddress,
+            }),
+          puntos: (seeds, pdaConfig) =>
+            findPuntosPda(seeds, {
               programAddress:
                 pdaConfig?.programAddress ?? config.programAddress,
             }),
@@ -856,3 +1155,5 @@ export function eloteCanjeProgram(
     });
   };
 }
+
+type MakeOptional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;

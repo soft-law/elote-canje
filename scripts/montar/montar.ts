@@ -14,7 +14,7 @@ import {
 } from "@solana/kit";
 import { mkdirSync, writeFileSync } from "node:fs";
 import {
-  armar, decodeActivo, decodeMesa, findActivoPda, findGrifoPda, findMesaPda, findVaultPda, getConfigurarActivoInstruction, getConfigurarMesaInstruction,
+  PUNTOS_APROBADOS, USDC_POR_PUNTO, armar, decodePuntosMesa, decodeActivo, decodeMesa, findPuntosMesaPda, initPuntos, findActivoPda, findGrifoPda, findMesaPda, findVaultPda, getConfigurarActivoInstruction, getConfigurarMesaInstruction,
   getFondearInstruction, getInitMesaInstructionAsync, getPausarInstruction, getRegistrarActivoInstructionAsync, getSetTierInstruction, multiplicador,
   type Activo, type LimitsArgs, type Mesa, type TierKindArgs,
 } from "../../client/src/index.ts";
@@ -38,6 +38,9 @@ const AYUDA = `bun scripts/montar/montar.ts <step> [--dry-run]
   emergencia  the feeder's key leaked. ONE transaction: pause cambiar, the new feeder in ALIMENTADOR, and every price dropped.
               Then "fondear" (SOL for the new feeder), the feeder --once with the new key, and "reanudar"
   reanudar  resumes cambiar (the pause never stops cobrar or vender)
+  puntos    opens points at the desk (init_puntos with the approved numbers; only swaps from then on earn) and
+            deposits the authority's test USDC as free USDC to back them, up to PUNTOS_FONDEO whole test USDC
+            (default 3000, the budget). Run again after the authority receives more: it tops up to that amount
   --dry-run simulates and prints the same summary; sends nothing
 Steps already done are skipped, so a step that failed halfway can be run again.
 env: AUTORIDAD_KEYPAIR (pays, and is the authority of everything), ALIMENTADOR (the feeder's address), VENDEDOR (gets the
@@ -350,6 +353,52 @@ async function pasosReanudar(c: Ctx): Promise<Paso[]> {
   return [{ titulo: "resume cambiar", detalle: [`desk ${c.mesa}`], ixs: [getPausarInstruction({ authority: c.yo, mesa: c.mesa, paused: false })] }];
 }
 
+// ---------- points ----------
+
+async function pasosPuntos(c: Ctx): Promise<Paso[]> {
+  const { red, yo, machine, mesa } = c;
+  const t = await leerTodo(c);
+  if (!t.desk?.armed) throw new Error("the desk is not armed: points come after abrir");
+  const usdc = t.fichas.find((x) => x.f === USDC)!;
+  const pasos: Paso[] = [];
+  const [puntosMesa] = await findPuntosMesaPda({ mesa });
+  const [cuenta, origen] = await fetchEncodedAccounts(red.rpc, [puntosMesa, (await findAssociatedTokenPda({ owner: yo.address, mint: usdc.mint, tokenProgram: TOKEN_PROGRAM_ADDRESS }))[0]]);
+  const config = PUNTOS_APROBADOS;
+  const pm = cuenta!.exists ? decodePuntosMesa(cuenta!).data : null;
+  if (!pm) {
+    pasos.push({
+      titulo: "open points",
+      detalle: [
+        `points ${puntosMesa} of desk ${mesa}`,
+        `1 point = ${ver(USDC_POR_PUNTO, USDC)} of backing, fixed for good`,
+        `earn ${config.venderBps} bps of the prize's value with vender (1 point per USDC), ${config.cambiarBps} with cambiar (0.8)`,
+        `a pull ${config.puntosPorTiro} points, the boost ${config.costoBoost}, budget ${ver(BigInt(config.topeRespaldo), USDC)}`,
+        "only swaps settled from now on earn",
+      ],
+      ixs: [await initPuntos(yo, machine, config)],
+    });
+  }
+  const libre = usdc.boveda - usdc.estado!.reserved;
+  const objetivo = BigInt(process.env.PUNTOS_FONDEO ?? "3000") * 1_000_000n;
+  const tiene = origen!.exists ? Buffer.from(origen!.data as Uint8Array).readBigUInt64LE(64) : 0n;
+  const falta = objetivo > libre ? objetivo - libre : 0n;
+  const monto = falta < tiene ? falta : tiene;
+  if (monto > 0n) {
+    pasos.push({
+      titulo: "back points with test USDC",
+      detalle: [
+        `free test USDC in vault ${usdc.vault}: ${ver(libre, USDC)}; target ${ver(objetivo, USDC)}`,
+        `deposit ${ver(monto, USDC)} of the authority's ${ver(tiene, USDC)}: room for ${(libre + monto) / USDC_POR_PUNTO} more points`,
+        ...(monto < falta ? [`${ver(falta - monto, USDC)} short of the target: the faucet holds the mint, so only tickets refill the authority`] : []),
+      ],
+      ixs: [getFondearInstruction({ funder: yo, activo: usdc.activo, mint: usdc.mint, source: address(origen!.address), vault: usdc.vault, tokenProgram: TOKEN_PROGRAM_ADDRESS, amount: monto })],
+    });
+  } else if (!pasos.length) {
+    console.log(`  free test USDC ${ver(libre, USDC)}, authority holds ${ver(tiene, USDC)}`);
+  }
+  return pasos;
+}
+
 /** The public addresses, for the player's script, the feeder and the web. */
 async function guardar(c: Ctx) {
   const t = await leerTodo(c);
@@ -362,7 +411,7 @@ async function guardar(c: Ctx) {
 
 // ---------- run ----------
 
-const PASOS = { mints: pasosMints, mesa: pasosMesa, fondear: pasosFondear, abrir: pasosAbrir, emergencia: pasosEmergencia, reanudar: pasosReanudar };
+const PASOS = { mints: pasosMints, mesa: pasosMesa, fondear: pasosFondear, abrir: pasosAbrir, emergencia: pasosEmergencia, reanudar: pasosReanudar, puntos: pasosPuntos };
 function falta(variable: string, que: string): never {
   throw new Error(`set ${variable} to ${que}`);
 }

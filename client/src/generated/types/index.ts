@@ -6,6 +6,7 @@
  * @see https://github.com/codama-idl/codama
  */
 
+export * from "./configPuntos";
 export * from "./exit";
 export * from "./limits";
 export * from "./price";

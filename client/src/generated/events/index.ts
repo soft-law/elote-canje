@@ -9,5 +9,7 @@
 export * from "./armed";
 export * from "./pauseSet";
 export * from "./pricePosted";
+export * from "./puntosAcreditados";
+export * from "./puntosGastados";
 export * from "./settled";
 export * from "./withdrawn";

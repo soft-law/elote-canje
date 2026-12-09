@@ -8,6 +8,10 @@
 
 import type { ReadonlyUint8Array } from "@solana/kit";
 
+export const ACREDITADO_SEED: ReadonlyUint8Array = new Uint8Array([
+  97, 99, 114, 101, 100, 105, 116, 97, 100, 111,
+]);
+
 export const ACTIVO_SEED: ReadonlyUint8Array = new Uint8Array([
   97, 99, 116, 105, 118, 111,
 ]);
@@ -22,6 +26,10 @@ export const GRIFO_SEED: ReadonlyUint8Array = new Uint8Array([
 
 export const MESA_SEED: ReadonlyUint8Array = new Uint8Array([
   109, 101, 115, 97,
+]);
+
+export const PUNTOS_SEED: ReadonlyUint8Array = new Uint8Array([
+  112, 117, 110, 116, 111, 115,
 ]);
 
 export const RECIBO_SEED: ReadonlyUint8Array = new Uint8Array([

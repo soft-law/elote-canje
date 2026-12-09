@@ -12,6 +12,7 @@ import {
   fetchEncodedAccounts,
   getAddressEncoder,
   getProgramDerivedAddress,
+  getU64Encoder,
   type Address,
   type GetMultipleAccountsApi,
   type Instruction,
@@ -23,13 +24,22 @@ import {
   findActivoPda,
   findMesaPda,
   findVaultPda,
+  findAcreditadoPda,
+  findPuntosMesaPda,
+  findPuntosPda,
+  findReciboPda,
+  getAcreditarInstruction,
   getArmarInstruction,
+  getComprarBoostInstruction,
+  getInitPuntosInstruction,
+  getTirarConPuntosInstruction,
   getCambiarInstructionAsync,
   getCobrarInstructionAsync,
   getGrifoInstructionAsync,
   getPostPriceInstruction,
   getVenderInstructionAsync,
   type Activo,
+  type ConfigPuntosArgs,
   type PriceArgs,
 } from "./generated";
 
@@ -107,6 +117,84 @@ export async function armar(authority: TransactionSigner, machine: Address, mint
   );
   const ix = getArmarInstruction({ authority, mesa, machine });
   return { ...ix, accounts: [...ix.accounts, ...pairs.flat()] };
+}
+
+// ---------- points ----------
+
+/** The approved numbers (9 Dec 2026): 0.05 USDC a point, 1 point per USDC sold, 0.8 exchanged, 300 a pull, 10 the boost, 3,000 USDC of budget. */
+export const USDC_POR_PUNTO = 50_000n;
+export const PUNTOS_APROBADOS: ConfigPuntosArgs = {
+  venderBps: 500, cambiarBps: 400, puntosPorTiro: 300n, costoBoost: 10n, topeRespaldo: 3_000_000_000n, activo: true,
+};
+
+/** Points a receipt earns; the program's own formula. With the boost, double, within 2/3 of the spread. */
+export function puntosDe(value: bigint, exitBps: number, puntosBps: number, usdcPorPunto: bigint, boost = false): bigint {
+  const base = (value * BigInt(puntosBps)) / 10_000n / usdcPorPunto;
+  if (!boost) return base;
+  const tope = ((value - (value * BigInt(exitBps)) / 10_000n) * 2n) / 3n / usdcPorPunto;
+  const doble = base * 2n;
+  const techo = tope > base ? tope : base;
+  return doble < techo ? doble : techo;
+}
+
+/** The gacha's record of a player and its pulls (the gacha's own seeds). */
+export const findGachaPlayer = (machine: Address, player: Address) =>
+  gachaPda("player", getAddressEncoder().encode(machine), getAddressEncoder().encode(player));
+export const findGachaPull = (machine: Address, player: Address, nonce: bigint) =>
+  gachaPda("pull", getAddressEncoder().encode(machine), getAddressEncoder().encode(player), getU64Encoder().encode(nonce));
+
+async function usdcDeLaMesa(machine: Address, usdcMint: Address) {
+  const [mesa] = await findMesaPda({ machine });
+  const [usdcActivo] = await findActivoPda({ mesa, mint: usdcMint });
+  const [[vault], [puntosMesa]] = await Promise.all([findVaultPda({ activo: usdcActivo }), findPuntosMesaPda({ mesa })]);
+  return { mesa, usdcActivo, vault, puntosMesa };
+}
+
+/** Opens points at a desk; only receipts settled from then on earn. The authority signs. */
+export async function initPuntos(authority: TransactionSigner, machine: Address, config: ConfigPuntosArgs = PUNTOS_APROBADOS, usdcPorPunto = USDC_POR_PUNTO): Promise<Instruction> {
+  const [mesa] = await findMesaPda({ machine });
+  const [puntosMesa] = await findPuntosMesaPda({ mesa });
+  return getInitPuntosInstruction({ authority, mesa, puntosMesa, usdcPorPunto, config });
+}
+
+/** Credits the points of the voucher `asset`'s receipt to its `owner`. Anyone may pay: send it with `vender` or `cambiar`. */
+export async function acreditar(payer: TransactionSigner, machine: Address, asset: Address, owner: Address, usdcMint: Address): Promise<Instruction> {
+  const { mesa, usdcActivo, vault, puntosMesa } = await usdcDeLaMesa(machine, usdcMint);
+  const [recibo] = await findReciboPda({ asset });
+  const [[acreditado], [puntos]] = await Promise.all([findAcreditadoPda({ recibo }), findPuntosPda({ mesa, player: owner })]);
+  return getAcreditarInstruction({ payer, mesa, puntosMesa, recibo, acreditado, puntos, usdcActivo, vault });
+}
+
+/** "Double points on the next credited swap", for the desk's boost price in points. */
+export async function comprarBoost(player: TransactionSigner, machine: Address, usdcMint: Address): Promise<Instruction> {
+  const { mesa, usdcActivo, puntosMesa } = await usdcDeLaMesa(machine, usdcMint);
+  const [puntos] = await findPuntosPda({ mesa, player: player.address });
+  return getComprarBoostInstruction({ player, mesa, puntosMesa, puntos, usdcActivo });
+}
+
+/**
+ * A pack of `count` (1, 3 or 5) paid with points: the desk pays the ticket into her USDC account and the gacha's
+ * `buy_pull` takes it in the same instruction. `nonce`: her next pull's (the gacha's player record, 0 if none).
+ * Then the draw and the claims are a paid pack's.
+ */
+export async function tirarConPuntos(
+  player: TransactionSigner, machine: Address, m: { usdcMint: Address; seller: Address }, nonce: bigint, count: number,
+): Promise<Instruction[]> {
+  const { mesa, usdcActivo, vault, puntosMesa } = await usdcDeLaMesa(machine, m.usdcMint);
+  const [[puntos], [playerUsdc], [sellerUsdc], playerState, pull] = await Promise.all([
+    findPuntosPda({ mesa, player: player.address }),
+    findAssociatedTokenPda({ owner: player.address, mint: m.usdcMint, tokenProgram: TOKEN_PROGRAM }),
+    findAssociatedTokenPda({ owner: m.seller, mint: m.usdcMint, tokenProgram: TOKEN_PROGRAM }),
+    findGachaPlayer(machine, player.address),
+    findGachaPull(machine, player.address, nonce),
+  ]);
+  return [
+    getCreateAssociatedTokenIdempotentInstruction({ payer: player, ata: playerUsdc, owner: player.address, mint: m.usdcMint }),
+    getTirarConPuntosInstruction({
+      player, mesa, puntosMesa, puntos, usdcActivo, mint: m.usdcMint, vault, playerUsdc, machine, playerState, pull,
+      seller: m.seller, sellerUsdc, gachaProgram: GACHA_PROGRAM, tokenProgram: TOKEN_PROGRAM, count,
+    }),
+  ];
 }
 
 // ---------- prices ----------

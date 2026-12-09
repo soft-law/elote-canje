@@ -6,7 +6,10 @@
  * @see https://github.com/codama-idl/codama
  */
 
+export * from "./acreditado";
 export * from "./activo";
 export * from "./grifoUso";
 export * from "./mesa";
+export * from "./puntos";
+export * from "./puntosMesa";
 export * from "./recibo";
