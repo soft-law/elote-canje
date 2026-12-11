@@ -12,7 +12,7 @@ Built for the Superteam × CoinGecko "Long Tail" hackathon, Consumer Apps track.
 
 ### On the web
 
-1. Open https://www.elote.baby/app/gacha and press **Connect wallet**. Sign-in creates a Solana account for you. The site never sees its private key.
+1. Open https://www.elote.baby/app/gacha and press **Connect wallet**. Pick Phantom, Solflare or Backpack set to devnet, or **Continue with email**, which gives you a Solana wallet held by Privy. Devnet asks for no identity check.
 2. You need a little devnet SOL for fees (about 0.01 per spin). The page links to https://faucet.solana.com.
 3. Press **No test money? Get it here** to get 150 test USDC from the desk's faucet (once every 8 hours).
 4. Choose 1, 3 or 5 spins and press **Spin once** (or the 3 or 5 version). The draw uses MagicBlock's verifiable randomness. The 3D stage shows the face that lands up. Claim the prize.
@@ -88,7 +88,7 @@ More detail: [scripts/precios/README.md](scripts/precios/README.md).
 - **The desk program, `elote_canje`** ([`EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm`](https://explorer.solana.com/address/EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm?cluster=devnet), Anchor). It holds every prize in program-owned vaults. Opening a machine and reserving every prize is one transaction: if a vault is short, the machine does not open. Its exits are `cobrar` (a token voucher for its tokens), `vender` (a bottle voucher for USDC) and `cambiar` (a bottle voucher for a token at the posted price). `post_price` takes the feeder's prices. All instructions are listed [below](#instructions).
 - **The gacha program** ([`2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis`](https://explorer.solana.com/address/2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis?cluster=devnet)) sells spins and draws prizes with **MagicBlock VRF**. A pull can move into a **MagicBlock ephemeral rollup** for the draw and come back to the base layer. The web follows it there through MagicBlock's router. This repo calls the gacha from outside and does not change it.
 - **Vouchers are Metaplex Core assets.** They can be transferred; whoever holds one can use it. The desk burns the voucher and pays in the same transaction.
-- **Token-2022 stock tokens.** The test stock mints have the same issuer powers as a real xStock: permanent delegate, pause and scaled amounts. The desk checks each mint's extensions when it registers it. Memecoin and USDC test mints use classic SPL Token.
+- **Token-2022 stock tokens.** The test stock mints have the same issuer powers as a real xStock: permanent delegate, pause and scaled amounts. The desk checks each mint's extensions when it registers it. Memecoin, gold and USDC test mints use classic SPL Token, as their real ones do.
 - **Points on chain.** `Puntos` accounts hold each player's points. Each point held is backed by test USDC reserved in the desk's vault. `tirar_con_puntos` pays a spin by calling the gacha's own `buy_pull` with the player's signature.
 - **v1 transactions.** The feeder posts 18 prices in one transaction (about 163,000 CU, 2,370 bytes).
 
@@ -116,9 +116,10 @@ All of them pay in the same 18 tokens. To play a multiplier machine from the ter
 - **10 Dec.** The screen over CoinGecko's own lists (memecoin category, tokenized assets with a Solana mint) using the Analyst key. 12 more tokens registered and funded, 18 in all. A feeder that posts in batches and serves several desks with one CoinGecko call. Three multiplier machines with tickets of 5, 15 and 50 test USDC. A suggested token for each value voucher, derived from the draw's randomness. An export of every desk for the web.
 - **11 Dec.** The feeder's GitHub Actions workflow, this README, the screenshots and the submission texts.
 
-**The web app** ([elote.baby](https://www.elote.baby), a separate repository, `TODO (owner): public link or "private"`). Built since 1 December:
+**The web app** ([elote.baby](https://www.elote.baby), a separate repository, `TODO (owner): public link or "private"`). 136 commits since 1 December, 00:00 UTC:
 
-- **1 to 4 Dec.** Fair-style art for the prize claim. A new landing page with 3D bottles and the pirinola. The app reduced to Finance, Commerce and Account.
+- **1 Dec.** The 3D pirinola game with procedural sound on one WebGL stage, replacing the barrel. The Mexican gacha at `/app/gacha`: prize cards on the pirinola's faces, packs of 3 or 5, a moment at each step of the draw.
+- **2 to 4 Dec.** Fair-style art for the prize claim. A new landing page with 3D bottles and the pirinola. The app reduced to Finance, Commerce and Account.
 - **8 Dec.** The desk screens: the page reads the desk and lets a player collect, sell or exchange a voucher and use the faucet. "Price data by CoinGecko" next to every price. Token vouchers never offer "ask for delivery".
 - **9 Dec.** Reads that retry by themselves. The 1/3/5 spin choice. Exchange into gold, the S&P 500 and Tesla. Points in the game: earn with a swap, pay a spin, the boost. The full-screen 3D spin stage.
 - **10 Dec.** Points inside the spin stage. All of it merged and live.
@@ -126,12 +127,12 @@ All of them pay in the same 18 tokens. To play a multiplier machine from the ter
 ## What existed before 1 December
 
 - **The gacha program** (`2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis`, GPL-3.0): selling spins, the VRF draw, the ephemeral rollup, claiming a prize as a Metaplex Core asset, and its own `redeem`. It is unchanged; this repo calls it from outside.
-- **The web app** (first commit 11 October): the site, sign-in, the Finance side, the first gacha screens with the 3D pirinola, and the bottles-only machine ([elote.baby/app/gacha/3](https://www.elote.baby/app/gacha/3)). That machine sells bottles only: no CoinGecko data and no desk.
-- The 3D bottle and pirinola models.
+- **The web app** (first commit 11 October): the site, sign-in, the Finance side, and the first gacha flow (buy, draw, claim, redeem) with 2D reveals, for the bottles-only machine ([elote.baby/app/gacha/3](https://www.elote.baby/app/gacha/3)). That machine sells bottles only: no CoinGecko data and no desk.
+- The 3D models of the bottles, the cobs and the pirinola (files added 30 November).
 
 ![The older bottles-only machine](docs/img/bottles.png)
 
-*The bottles-only machine, from before December. It has no desk and no prices.*
+*The bottles-only machine. The machine is from before December; the 3D pirinola it now shows is from 1 December. It has no desk and no prices.*
 
 ## Run it from a clean clone
 
@@ -155,21 +156,12 @@ To use a key or your own RPC, copy [.env.example](.env.example) to `.env`. Every
 
 - **Devnet only.** The scripts refuse mainnet and any network they cannot recognize as devnet or local.
 - **Test tokens.** tUSDC, tBONK, tWIF, tNVDA, tTSLA and the rest are test mints we create. They have no value. They are not issued or backed by Circle, Bonk, dogwifhat, NVIDIA, Tesla, Tether, xStocks or any other issuer. Only their prices are real. No bottle is shipped.
-- **No keys in the browser.** The web app never creates, reads or stores a private key. Every signature goes through the wallet's own prompt. The CoinGecko key never reaches the browser.
+- **No keys in the web app's code.** It never creates, reads or stores a private key. An extension wallet signs in its own window. With email sign-in, Privy holds the wallet and shows its prompt for every signature. The CoinGecko key never reaches the browser.
 - **No keys in this repo.** `keys/`, `.env` and `*-keypair.json` are git-ignored. A scan of the full history for CoinGecko keys, key headers, Pinata JWTs and keypair arrays found none (11 Dec).
 - **Token vouchers are never burned for delivery.** The gacha's own `redeem` burns any voucher; on a token voucher it would pay nothing. So the desk pays a token voucher only through `cobrar`, the web offers "ask for delivery" only on bottles, and `jugar.ts` never calls `redeem`.
 - **Not audited.** The program has tests and a review pass, not an audit.
 
-## What it looks like
-
-| | |
-|---|---|
-| ![The gacha page](docs/img/gacha.png) | ![The six prizes](docs/img/prizes.png) |
-| The gacha page, signed out, 11 Dec | The six prizes, with live values from CoinGecko |
-| ![The 3D spin stage](docs/img/spin-stage.png) | ![The bottles-only machine](docs/img/bottles.png) |
-| The 3D spin stage (development build, test pull) | The older bottles-only machine |
-
-TODO (owner): replace or add a GIF of a real spin and an exchange, if recorded.
+TODO (owner): a GIF of a real spin and an exchange, if recorded, can replace one of the screenshots above.
 
 ---
 

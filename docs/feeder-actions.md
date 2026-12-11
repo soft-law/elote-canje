@@ -20,6 +20,8 @@ In the commands below, `OWNER/REPO` is the public repository. TODO: replace it o
 | `FEEDER_KEYPAIR` | yes | The JSON content of the desks' feeder keypair (a Solana CLI file, an array of 64 numbers). Its address is the `feeder` in every `despliegues/*.json` | written to a temp file, passed as `ALIMENTADOR_KEYPAIR` |
 | `RPC_URL` | no | A devnet RPC URL. Empty: `https://api.devnet.solana.com`. The script refuses any network but devnet | `SOLANA_RPC_URL` |
 
+The hackathon's Analyst key is free until 31 December 2026. After that it stops working and every run fails on the CoinGecko read (exit 4). Before then, replace it with another key, or delete the secret: the feeder then runs keyless (`api.coingecko.com`, no liquidity data, which the desks do not require).
+
 Optional repository variable: `COINGECKO_PLAN` = `demo` if the key is a Demo key. Leave it unset for the Analyst key.
 
 Set them from a terminal with [gh](https://cli.github.com). Each command reads the value from the keychain, a file or a hidden prompt. Nothing is echoed or saved in the shell history.
