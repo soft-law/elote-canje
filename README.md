@@ -1,70 +1,193 @@
-# elote_canje
+# Elote
 
-The exchange desk of a gacha machine, on Solana. A prize is a voucher: a Metaplex Core asset that the gacha mints when the player claims. The desk burns the voucher and pays.
+**Live app: https://www.elote.baby/app/gacha** (Solana devnet, test tokens only)
+
+Elote is a Mexican gacha on Solana: you spin a pirinola and win a Mexican bottle or a voucher for a memecoin or a tokenized stock. A bottle voucher can be sold for test USDC, or exchanged at the desk for one of 18 tokens that a CoinGecko screen chose, at the CoinGecko price posted on chain.
+
+Built for the Superteam × CoinGecko "Long Tail" hackathon, Consumer Apps track. This repo holds the exchange desk (`elote_canje`), its client, the CoinGecko scripts and the price feeder. What is new since 1 December is listed [below](#what-was-built-since-1-december-2026).
+
+![The gacha page: the pirinola, the price of a spin, and the average return with "Price data by CoinGecko"](docs/img/gacha.png)
+
+## Play it in 2 minutes
+
+### On the web
+
+1. Open https://www.elote.baby/app/gacha and press **Connect wallet**. Sign-in creates a Solana account for you. The site never sees its private key.
+2. You need a little devnet SOL for fees (about 0.01 per spin). The page links to https://faucet.solana.com.
+3. Press **No test money? Get it here** to get 150 test USDC from the desk's faucet (once every 8 hours).
+4. Choose 1, 3 or 5 spins and press **Spin once** (or the 3 or 5 version). The draw uses MagicBlock's verifiable randomness. The 3D stage shows the face that lands up. Claim the prize.
+5. Use the prize:
+   - a **token voucher** (BONK, WIF, NVIDIA) pays its tokens;
+   - a **bottle voucher** can be sold for test USDC, or exchanged for a token at the price posted on chain. "Price data by CoinGecko" and the time of that price are shown next to it.
+6. Each sale or exchange earns points. 300 points pay for a spin.
+
+![What each face holds: six prizes, odds, and the live value of each token voucher](docs/img/prizes.png)
+
+TODO (owner): video link, up to 3 minutes: `<YouTube / Loom / X link>`
+
+### From the terminal
+
+You need [bun](https://bun.sh) 1.3 and about 0.05 devnet SOL. No key or `.env` is needed.
+
+```sh
+bun install
+bun scripts/jugar.ts cartera            # creates a throwaway wallet in keys/jugador.json, prints its address
+# get devnet SOL for that address at https://faucet.solana.com
+bun scripts/jugar.ts grifo              # 150 test USDC
+bun scripts/jugar.ts tirar 5            # 5 spins for 75 test USDC: pay, draw, claim
+bun scripts/jugar.ts estado             # balances, posted prices, your vouchers numbered
+bun scripts/jugar.ts cobrar 1           # a token voucher for its tokens
+bun scripts/jugar.ts vender 1           # a bottle voucher for test USDC
+bun scripts/jugar.ts cambiar 1 TSLAx    # a bottle voucher for any of the 18 exchange tokens (estado lists them)
+bun scripts/jugar.ts acreditar          # points for your sales and exchanges
+bun scripts/jugar.ts puntos             # your points
+bun scripts/jugar.ts tirar-con-puntos 1 # a spin for 300 points
+```
+
+Add `--dry-run` to any command to simulate it. Each command prints its Explorer link and your new balances. Vouchers renumber as you use them, so check `estado`. 28 of every 99 prizes are bottles; if you got none, spin again. If `tirar` stops halfway, run it again: it continues the same pack. The terminal plays on Solana's base layer, without the rollup.
+
+## How CoinGecko API is used
+
+CoinGecko decides which tokens the desk may pay with, how many tokens a voucher is worth, and what an exchange pays. Without it the desk cannot open or exchange anything.
+
+| Endpoint | Where | What it decides |
+|---|---|---|
+| `/coins/markets?category=solana-meme-coins` | [seleccionar.ts](scripts/precios/seleccionar.ts) | Screening candidates: the 80 largest Solana memecoins by market cap |
+| `/rwas/markets` | [seleccionar.ts](scripts/precios/seleccionar.ts) | Screening candidates: the 80 largest tokenized stocks, ETFs and commodities |
+| `/rwas/{id}?tokens=true` | [seleccionar.ts](scripts/precios/seleccionar.ts) | Which of those have a Solana token, and who issues it |
+| `/coins/list?include_platform=true` | [seleccionar.ts](scripts/precios/seleccionar.ts) | The CoinGecko id must point to the same Solana mint |
+| `/coins/markets?ids=` | [seleccionar.ts](scripts/precios/seleccionar.ts) | 24h volume, and a minimum age from the oldest all-time high or low date |
+| `/onchain/networks/solana/tokens/multi/{mints}` | [seleccionar.ts](scripts/precios/seleccionar.ts), [alimentador.ts](scripts/precios/alimentador.ts) | Liquidity, for the screen; also posted on chain with each price |
+| `/onchain/networks/solana/tokens/{mint}/info` | [seleccionar.ts](scripts/precios/seleccionar.ts) | Share of supply held by the 10 largest wallets |
+| `/simple/price` (`precision=full`, `include_last_updated_at`) | [alimentador.ts](scripts/precios/alimentador.ts), [montar.ts](scripts/montar/montar.ts) | The price posted on chain. At setup it also sets how many tokens each token voucher pays and each token's price bounds |
+| `/derivatives?rwa_ids=` (perpetuals) | [alimentador.ts](scripts/precios/alimentador.ts) | A stock token's reference price: the median index of up to 9 perpetual markets, posted next to its price |
+
+All calls go through one client, [coingecko.ts](scripts/precios/coingecko.ts). A local rehearsal, [ensayo.ts](scripts/ensayo/ensayo.ts), also reads `/simple/price` directly. No other endpoint is called, and no key-check endpoint either.
+
+**The screen.** On 9 December it looked at 133 candidates: 17 passed, 7 had missing data, 109 failed. The desk pays in 18 of them: the 17 that passed, plus NVIDIA, which was already live and is kept under review. Our thresholds, in [seleccionar.ts](scripts/precios/seleccionar.ts):
+
+| | Liquidity | 24h volume | Age | Top 10 wallets | Mint / freeze authority |
+|---|---|---|---|---|---|
+| Memecoin | 1M USD or more | 3M USD or more | 180 days or more | 60% or less | none |
+| Stock or gold token | 500k USD or more | 1M USD or more | 180 days or more | not used | expected, noted |
+
+Political memecoins come last: they are used only if too few other memecoins pass. The result is in [scripts/precios/seleccion/](scripts/precios/seleccion/2026-12-09-pro.md).
+
+**Pricing the prizes.** A token voucher pays a fixed amount, set at setup from its value and the live price (5 USDC of BONK was about 2.6 million BONK). The web shows each voucher's value now and the average return of a spin, all from prices read from the chain.
+
+**The on-chain price.** A feeder posts CoinGecko's price to every desk. The program computes the exchange from it. It refuses a price more than one hour old, counted from CoinGecko's `last_updated_at`, and a jump outside an hourly band. The feeder runs every 20 minutes ([docs/feeder-actions.md](docs/feeder-actions.md)).
+
+The API key stays on the machine that runs the scripts. It never goes to the browser or into this repo. The web reads prices from the chain only.
+
+Attribution, wherever a price is shown: "Price data by [CoinGecko](https://www.coingecko.com)".
+
+More detail: [scripts/precios/README.md](scripts/precios/README.md).
+
+## How Solana is used
+
+- **The desk program, `elote_canje`** ([`EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm`](https://explorer.solana.com/address/EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm?cluster=devnet), Anchor). It holds every prize in program-owned vaults. Opening a machine and reserving every prize is one transaction: if a vault is short, the machine does not open. Its exits are `cobrar` (a token voucher for its tokens), `vender` (a bottle voucher for USDC) and `cambiar` (a bottle voucher for a token at the posted price). `post_price` takes the feeder's prices. All instructions are listed [below](#instructions).
+- **The gacha program** ([`2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis`](https://explorer.solana.com/address/2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis?cluster=devnet)) sells spins and draws prizes with **MagicBlock VRF**. A pull can move into a **MagicBlock ephemeral rollup** for the draw and come back to the base layer. The web follows it there through MagicBlock's router. This repo calls the gacha from outside and does not change it.
+- **Vouchers are Metaplex Core assets.** They can be transferred; whoever holds one can use it. The desk burns the voucher and pays in the same transaction.
+- **Token-2022 stock tokens.** The test stock mints have the same issuer powers as a real xStock: permanent delegate, pause and scaled amounts. The desk checks each mint's extensions when it registers it. Memecoin and USDC test mints use classic SPL Token.
+- **Points on chain.** `Puntos` accounts hold each player's points. Each point held is backed by test USDC reserved in the desk's vault. `tirar_con_puntos` pays a spin by calling the gacha's own `buy_pull` with the player's signature.
+- **v1 transactions.** The feeder posts 18 prices in one transaction (about 163,000 CU, 2,370 bytes).
+
+Desks on devnet (every address is in [despliegues/](despliegues/)):
+
+| Desk | Machine | Ticket | Prizes |
+|---|---|---|---|
+| main (on the web) | [`HXFs9z…hAdf`](https://explorer.solana.com/address/HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf?cluster=devnet) | 15 test USDC | BONK, WIF and NVIDIA vouchers, three bottles; sold at 85%, exchanged at 88% |
+| multiplier | `devnet-multi.json` | 15 test USDC | six value vouchers at 0.7x to 3x the ticket; sold at 95%, exchanged at 97% |
+| multiplier, small and large | `devnet-multi-5.json`, `devnet-multi-50.json` | 5 and 50 test USDC | the same |
+| trial | `devnet-prueba.json` | 15 test USDC | a small copy of the main machine |
+
+All of them pay in the same 18 tokens. To play a multiplier machine from the terminal, put `MONTAJE=multi` (or `multi-5`, `multi-50`) in front of the `jugar` commands.
+
+![The 3D spin stage after a top prize](docs/img/spin-stage.png)
+
+*The 3D spin stage after a level-6 prize. Captured from the web app's development build with a test pull, in Spanish. On the live site it opens after a spin with a connected wallet.*
+
+## What was built since 1 December 2026
+
+**This repo, all of it.** The first commit is from 8 December.
+
+- **8 Dec.** CoinGecko client, screening and feeder (dry run). The `elote_canje` desk program and its tests: vaults, reserves, the three exits, price posts with bounds, age and an hourly band, the pause, the devnet faucet. The TypeScript client. Setup, player and rehearsal scripts. The main machine on devnet.
+- **9 Dec.** Exchange into gold, the S&P 500 and Tesla. Points: earn on every sale or exchange, a boost, a spin paid with points. A rehearsal of the points upgrade against forked devnet. A review pass with more tests.
+- **10 Dec.** The screen over CoinGecko's own lists (memecoin category, tokenized assets with a Solana mint) using the Analyst key. 12 more tokens registered and funded, 18 in all. A feeder that posts in batches and serves several desks with one CoinGecko call. Three multiplier machines with tickets of 5, 15 and 50 test USDC. A suggested token for each value voucher, derived from the draw's randomness. An export of every desk for the web.
+- **11 Dec.** The feeder's GitHub Actions workflow, this README, the screenshots and the submission texts.
+
+**The web app** ([elote.baby](https://www.elote.baby), a separate repository, `TODO (owner): public link or "private"`). Built since 1 December:
+
+- **1 to 4 Dec.** Fair-style art for the prize claim. A new landing page with 3D bottles and the pirinola. The app reduced to Finance, Commerce and Account.
+- **8 Dec.** The desk screens: the page reads the desk and lets a player collect, sell or exchange a voucher and use the faucet. "Price data by CoinGecko" next to every price. Token vouchers never offer "ask for delivery".
+- **9 Dec.** Reads that retry by themselves. The 1/3/5 spin choice. Exchange into gold, the S&P 500 and Tesla. Points in the game: earn with a swap, pay a spin, the boost. The full-screen 3D spin stage.
+- **10 Dec.** Points inside the spin stage. All of it merged and live.
+
+## What existed before 1 December
+
+- **The gacha program** (`2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis`, GPL-3.0): selling spins, the VRF draw, the ephemeral rollup, claiming a prize as a Metaplex Core asset, and its own `redeem`. It is unchanged; this repo calls it from outside.
+- **The web app** (first commit 11 October): the site, sign-in, the Finance side, the first gacha screens with the 3D pirinola, and the bottles-only machine ([elote.baby/app/gacha/3](https://www.elote.baby/app/gacha/3)). That machine sells bottles only: no CoinGecko data and no desk.
+- The 3D bottle and pirinola models.
+
+![The older bottles-only machine](docs/img/bottles.png)
+
+*The bottles-only machine, from before December. It has no desk and no prices.*
+
+## Run it from a clean clone
+
+You need [bun](https://bun.sh) 1.3 and git. Node 22 and npm only for the client's own tests. Nothing here needs a key.
+
+```sh
+git clone TODO-public-repo-url elote && cd elote
+bun install --frozen-lockfile
+bun test scripts                                   # 81 tests: CoinGecko parsing, screening, feeder, setup math
+bun run tipos                                      # typecheck
+bun scripts/precios/alimentador.ts --estado        # read-only: every price on the main desk, its age, free inventory, stock
+bun scripts/precios/alimentador.ts --once --dry-run   # fetches CoinGecko prices (keyless), prints what it would post
+(cd client && npm ci && npm test)                  # 10 client tests
+```
+
+`--estado` reads devnet and sends nothing. It exits 1 if something needs attention. To check another desk, set `MAQUINA` to its `machine` from `despliegues/`. The program's Rust tests need the gacha's binaries: see [How to test](#how-to-test).
+
+To use a key or your own RPC, copy [.env.example](.env.example) to `.env`. Every value is empty, and each one is explained there.
+
+## Safety
+
+- **Devnet only.** The scripts refuse mainnet and any network they cannot recognize as devnet or local.
+- **Test tokens.** tUSDC, tBONK, tWIF, tNVDA, tTSLA and the rest are test mints we create. They have no value. They are not issued or backed by Circle, Bonk, dogwifhat, NVIDIA, Tesla, Tether, xStocks or any other issuer. Only their prices are real. No bottle is shipped.
+- **No keys in the browser.** The web app never creates, reads or stores a private key. Every signature goes through the wallet's own prompt. The CoinGecko key never reaches the browser.
+- **No keys in this repo.** `keys/`, `.env` and `*-keypair.json` are git-ignored. A scan of the full history for CoinGecko keys, key headers, Pinata JWTs and keypair arrays found none (11 Dec).
+- **Token vouchers are never burned for delivery.** The gacha's own `redeem` burns any voucher; on a token voucher it would pay nothing. So the desk pays a token voucher only through `cobrar`, the web offers "ask for delivery" only on bottles, and `jugar.ts` never calls `redeem`.
+- **Not audited.** The program has tests and a review pass, not an audit.
+
+## What it looks like
+
+| | |
+|---|---|
+| ![The gacha page](docs/img/gacha.png) | ![The six prizes](docs/img/prizes.png) |
+| The gacha page, signed out, 11 Dec | The six prizes, with live values from CoinGecko |
+| ![The 3D spin stage](docs/img/spin-stage.png) | ![The bottles-only machine](docs/img/bottles.png) |
+| The 3D spin stage (development build, test pull) | The older bottles-only machine |
+
+TODO (owner): replace or add a GIF of a real spin and an exchange, if recorded.
+
+---
+
+The rest of this file is the desk's reference.
+
+## The desk
+
+A prize is a voucher: a Metaplex Core asset that the gacha mints when the player claims. The desk burns the voucher and pays.
 
 | Exit | Voucher | Pays | Limits |
 |---|---|---|---|
 | `cobrar` | a token (memecoin or tokenized stock) | its fixed amount | none: never expires, the desk cannot pause it |
-| `vender` | a product (a bottle) | USDC, value x `vender_bps` | a window from the draw; the desk cannot pause it |
-| `cambiar` | a product | a token worth value x `cambiar_bps` at the posted price | free inventory; pausable |
+| `vender` | a product (a bottle) or a value voucher | USDC, value x `vender_bps` | a window from the draw; the desk cannot pause it |
+| `cambiar` | a product or a value voucher | a token worth value x `cambiar_bps` at the posted price | free inventory; pausable |
 
-Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` on a BONK, WIF or NVIDIA voucher: it burns the voucher and pays nothing.** Those are for `cobrar`.
+Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` on a token or value voucher: it burns the voucher and pays nothing.**
 
-`cambiar` pays with any token registered at the desk, not only those a tier promises. Machine #4 also pays test versions of tokenized gold (XAUt0), the S&P 500 (SPYx) and Tesla (TSLAx). They were registered after arming, since `registrar_activo` does not need a draft, so the prizes, odds and reserve did not change. Scripts find them by the desk's `Activo` accounts.
-
-**The program is not audited.** It runs on devnet: program [`EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm`](https://explorer.solana.com/address/EA362KCPju8xNGGXER9L6XSrF1o1Zswm6UfQQsU4QqJm?cluster=devnet), machine #4 [`HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf`](https://explorer.solana.com/address/HXFs9zrFNWfMDz8B2TNZoKSMas4pwkdenMKTKfQ7hAdf?cluster=devnet); every address is in `despliegues/devnet.json`. Devnet only, with test tokens we mint ourselves: tUSDC, tBONK, tWIF, tNVDA, tXAUT, tSPY and tTSLA have no value, and are not issued or backed by Circle, Bonk, dogwifhat, NVIDIA, Tether, Tesla or xStocks. Only their prices are real. No bottles are shipped. MIT.
-
-## Play it
-
-You need [bun](https://bun.sh) and about 0.05 devnet SOL.
-
-```sh
-bun install
-bun scripts/jugar.ts cartera            # creates a throwaway wallet, prints its address
-# get devnet SOL for that address at https://faucet.solana.com
-bun scripts/jugar.ts grifo              # 150 test USDC
-bun scripts/jugar.ts tirar 5            # 5 pulls for 75 test USDC: pay, draw, claim
-bun scripts/jugar.ts estado             # balances, posted prices, your vouchers numbered
-bun scripts/jugar.ts cobrar 1           # a token voucher for its tokens
-bun scripts/jugar.ts vender 1           # a product voucher for test USDC
-bun scripts/jugar.ts cambiar 1 NVDAx    # a product voucher for BONK, WIF, NVDAx, XAUt0, SPYx or TSLAx (test) at the posted price
-bun scripts/jugar.ts acreditar          # points for your vender and cambiar swaps: 1 per USDC of value sold, 0.8 exchanged
-bun scripts/jugar.ts puntos             # your points
-bun scripts/jugar.ts boost              # 10 points: double points on your next credited swap
-bun scripts/jugar.ts tirar-con-puntos 1 # a pull for 300 points
-```
-
-Add `--dry-run` to any command to simulate it.
-
-Each command prints its signature and your new balances. Vouchers renumber as you use them, so check `estado`. 28 of every 99 prizes are products; if you got none, pull again. If `tirar` stops halfway, run it again: it continues the same pack.
-
-One pull and its exit need about 0.007 SOL at devnet's rent, `cambiar` with a new token account included. These commands stay on Solana's base layer, without the rollup.
-
-## How Coingecko API is used
-
-Without CoinGecko the desk cannot set its prizes or exchange anything.
-
-1. **How much each token voucher pays.** At setup, its value divided by the live price, rounded down: 5 USDC of BONK was about 2.59 million BONK on 8 December.
-2. **What `cambiar` pays.** A feeder posts CoinGecko's price on-chain. The program computes the payout from it, and refuses a price more than an hour old.
-3. **The price limits** registered on-chain for each token start from CoinGecko's price.
-4. **Which tokens can be prizes.** A script screens them by volume, age, liquidity and concentration of holders.
-5. **The stock's reference price**, from CoinGecko's perpetual markets, is posted next to the token's price.
-
-Endpoints and details: [scripts/precios](scripts/precios/README.md). The API key is optional, and never goes to the browser or the repo.
-
-## How Solana is used
-
-- **`elote_canje`** (Anchor) holds the prizes in program-owned vaults. Opening the machine and reserving every prize is one transaction: if a vault is short, the machine does not open.
-- **Vouchers are Metaplex Core assets.** They can be transferred; whoever holds one can use it. The desk burns it and pays in the same transaction.
-- **Classic SPL Token and Token-2022.** The stock's test mint has the same issuer powers as a real xStock: permanent delegate, pause and scaled amounts.
-- **MagicBlock VRF** draws the prizes, through the gacha program.
-- **Transactions v1** for every script.
-
-## What was built from 1 December 2026
-
-Everything in this repo: the program and its tests, the TypeScript client, the CoinGecko scripts, and the setup, player and rehearsal scripts. The first commit is from 8 December.
-
-Built before, and not in this repo: the gacha program (`2LVXXXxVUMQPnewQGKpNDb3dRRfhVdbSmhYwNppfuAis`, GPL-3.0), unchanged here and called from outside.
+`cambiar` pays with any token registered at the desk, not only those a tier promises. Tokens can be registered after arming, since `registrar_activo` does not need a draft, so the prizes, odds and reserve do not change. Scripts find them by the desk's `Activo` accounts.
 
 ## Accounts
 
@@ -120,7 +243,7 @@ Decisions behind them:
 
 `price` is USD per 10^decimals **raw** units, times 10^-`expo` (fixed per token, -15 to 0). CoinGecko prices one displayed token, so for a scaled mint the feeder multiplies by the mint's multiplier and posts the multiplier's bits. If the multiplier changes, `cambiar` refuses until the next post.
 
-A post must be inside the absolute bounds, newer than the last one and no older than `max_age_secs`. It must also be inside the band: `max_jump_bps` around an anchor price that is renewed every hour. If no post is accepted, from the second hour the band widens by `max_jump_bps` each hour. So a real crash past the band recovers alone, with no authority key online. With 30% per hour any fall is accepted within 4 hours, with 15% within 7. Until then `cambiar` refuses. A price outside the absolute bounds always needs the authority.
+A post must be inside the absolute bounds, newer than the last one and no older than `max_age_secs` (3,600 s on every desk). It must also be inside the band: `max_jump_bps` around an anchor price that is renewed every hour. If no post is accepted, from the second hour the band widens by `max_jump_bps` each hour. So a real crash past the band recovers alone, with no authority key online. With 30% per hour any fall is accepted within 4 hours, with 15% within 7. Until then `cambiar` refuses. A price outside the absolute bounds always needs the authority.
 
 `min_liquidity_usd` and `max_premium_bps` are off at 0.
 
@@ -152,7 +275,7 @@ Mints with transfer fees, an active transfer hook, interest, a close authority o
 
 ## Set up a machine
 
-Every number is in [scripts/montar/maquina4.ts](scripts/montar/maquina4.ts), with the reasons for the price bounds. Copy [.env.example](.env.example) to `.env` and fill in the keys. Each step takes `--dry-run`, which simulates and prints network, payer, accounts, amounts and cost. Steps already done are skipped.
+Every number for the main machine is in [scripts/montar/maquina4.ts](scripts/montar/maquina4.ts), with the reasons for the price bounds. Copy [.env.example](.env.example) to `.env` and fill in the keys. Each step takes `--dry-run`, which simulates and prints network, payer, accounts, amounts and cost. Steps already done are skipped.
 
 ```sh
 bun scripts/montar/montar.ts mints      # the test tokens
@@ -160,10 +283,12 @@ bun scripts/montar/montar.ts mesa       # machine (draft), desk, assets, tiers
 bun scripts/montar/montar.ts fondear    # what the vouchers promise, free inventory, SOL for the feeder
 bun scripts/precios/alimentador.ts --once
 bun scripts/montar/montar.ts abrir      # one transaction: open, arm, hand the test USDC to the faucet
-COINGECKO_API_KEY=... bun scripts/precios/alimentador.ts --intervalo=1200 --despliegues=devnet,devnet-prueba,devnet-multi    # keep it running: every desk, one transaction each
+bun scripts/precios/alimentador.ts --intervalo=1200 --despliegues=devnet,devnet-prueba,devnet-multi,devnet-multi-5,devnet-multi-50   # keep it running
 bun scripts/precios/alimentador.ts --estado           # the daily check
 bun scripts/montar/montar.ts puntos     # opens points and backs them with the authority's test USDC (PUNTOS_FONDEO)
 ```
+
+Instead of a long-running feeder, [.github/workflows/feeder.yml](.github/workflows/feeder.yml) runs it every 20 minutes on GitHub Actions: [docs/feeder-actions.md](docs/feeder-actions.md).
 
 The scripts refuse any network but devnet or a local one, and refuse devnet while the art is a placeholder.
 
@@ -171,9 +296,9 @@ The scripts refuse any network but devnet or a local one, and refuse devnet whil
 
 **Exchange assets** come from a screening of CoinGecko's own lists: `bun scripts/precios/seleccionar.ts` (with the Analyst key) writes `scripts/precios/seleccion/<date>-pro.json`; `bun scripts/precios/catalogo.ts` turns its choice into `catalogo.json` and `activos.json`; `montar mints`, `mesa` and `fondear` then create one shared test mint per asset (classic or Token-2022, as the real one), register it at the desk and fund it; `bun scripts/montar/exportar.ts` writes `despliegues/activos-web.json` for the web.
 
-**The suggested asset** of a value voucher is `activoSugerido` in the client: sha256(the pull's randomness ‖ "elote-sugerido" ‖ the voucher's index) mod the desk's exchange assets with a fresh price, ordered by the mainnet mint they mirror. It depends on which prices are fresh when it is computed. **Never use the gacha's `redeem` on a value voucher**: it burns it and pays nothing.
+**The suggested asset** of a value voucher is `activoSugerido` in the client: sha256(the pull's randomness ‖ "elote-sugerido" ‖ the voucher's index) mod the desk's exchange assets with a fresh price, ordered by the mainnet mint they mirror. It depends on which prices are fresh when it is computed.
 
-`bun scripts/ensayo/ensayo.ts` rehearses all of this on a local [surfpool](https://docs.surfpool.run) network that forks devnet read-only. The header of that file lists what it fakes. `bun scripts/ensayo/puntos.ts` rehearses the points upgrade against machine #4 as it is on devnet: extend, buffer and upgrade with the authority's own forked balance, then `montar puntos` and a player who earns, boosts and spends points.
+`bun scripts/ensayo/ensayo.ts` rehearses all of this on a local [surfpool](https://docs.surfpool.run) network that forks devnet read-only. The header of that file lists what it fakes. `bun scripts/ensayo/puntos.ts` rehearses the points upgrade against the main machine as it is on devnet: extend, buffer and upgrade with the authority's own forked balance, then `montar puntos` and a player who earns, boosts and spends points.
 
 ## How to test
 
@@ -207,3 +332,7 @@ The VRF draw is the one thing the tests write by hand (the pull's tiers); buying
 ## Client
 
 `client/` is generated with Codama for `@solana/kit` 8, plus helpers in `client/src/index.ts`: `cobrar`, `vender`, `cambiar`, `grifo`, `armar`, `cotizar`, and for the feeder `leerActivos`, `dentroDeBanda`, `precioTope` and `publicarPrecio`. They return instructions, so the caller picks the transaction version. With the token account's creation and the compute budget, every exit fits a v0 transaction without a lookup table.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). The gacha program it calls is GPL-3.0 and is not part of this repo.

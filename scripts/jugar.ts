@@ -1,4 +1,4 @@
-/** Play machine #4 from the terminal, on the base layer. Run with --help for usage. */
+/** Play the main machine (or MONTAJE / MAQUINA) from the terminal, on the base layer. Run with --help for usage. */
 import { TOKEN_PROGRAM_ADDRESS, findAssociatedTokenPda } from "@solana-program/token";
 import { address, fetchEncodedAccount, fetchEncodedAccounts, generateKeyPairSigner, getAddressDecoder, getBase58Decoder, type Address, type Instruction, type KeyPairSigner } from "@solana/kit";
 import { existsSync, mkdirSync, writeFileSync } from "node:fs";
@@ -21,8 +21,8 @@ const AYUDA = `bun scripts/jugar.ts <command>
   cobrar <n>            token voucher n for its tokens
                         (never use the gacha's own "redeem" on a token voucher: it burns it and pays nothing)
   vender <n>            product voucher n for test USDC
-  cambiar <n> <token>   product voucher n for BONK, WIF, NVDAx, XAUt0 (gold), SPYx (S&P 500)
-                        or TSLAx (the test ones) at the posted price
+  cambiar <n> <token>   product voucher n for any of the desk's exchange tokens (test ones: BONK, WIF, NVDAx,
+                        XAUt0 for gold, SPYx for the S&P 500, TSLAx... estado lists them) at the posted price
   puntos                your points, the boost, and your swaps not credited yet
   acreditar             credits the points of every swap not credited yet (vender: 1 per USDC of value,
                         cambiar: 0.8). Refused at no cost while the desk's backing is short: try again later
