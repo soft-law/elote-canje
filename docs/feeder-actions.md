@@ -10,7 +10,6 @@ One CoinGecko call per run serves all five desks. Each desk gets its 18 posts in
 
 The schedule does nothing until you switch it on (step 3). Manual runs always work.
 
-In the commands below, `OWNER/REPO` is the public repository. TODO: replace it once the repository exists.
 
 ## 1. Secrets
 
@@ -28,13 +27,13 @@ Set them from a terminal with [gh](https://cli.github.com). Each command reads t
 
 ```sh
 # The CoinGecko key, from the macOS keychain
-security find-generic-password -a elote -s coingecko-api-key -w | gh secret set COINGECKO_API_KEY -R OWNER/REPO
+security find-generic-password -a elote -s coingecko-api-key -w | gh secret set COINGECKO_API_KEY -R soft-law/elote-canje
 
 # The feeder's keypair, from its file (set FEEDER_KEYPAIR_FILE to its path first)
-gh secret set FEEDER_KEYPAIR -R OWNER/REPO < "$FEEDER_KEYPAIR_FILE"
+gh secret set FEEDER_KEYPAIR -R soft-law/elote-canje < "$FEEDER_KEYPAIR_FILE"
 
 # Optional: a private devnet RPC. gh asks for the value without showing it
-gh secret set RPC_URL -R OWNER/REPO
+gh secret set RPC_URL -R soft-law/elote-canje
 ```
 
 Check that the file is the feeder before you upload it. This prints only the public address:
@@ -48,9 +47,9 @@ At run time the workflow writes the keypair to `$RUNNER_TEMP/feeder.json` with m
 ## 2. Run it once by hand
 
 ```sh
-gh workflow run feeder.yml -R OWNER/REPO -f dry_run=true    # simulates every post, sends nothing
-gh run watch -R OWNER/REPO                                  # follow it; the log lists each post
-gh workflow run feeder.yml -R OWNER/REPO                    # a real run
+gh workflow run feeder.yml -R soft-law/elote-canje -f dry_run=true    # simulates every post, sends nothing
+gh run watch -R soft-law/elote-canje                                  # follow it; the log lists each post
+gh workflow run feeder.yml -R soft-law/elote-canje                    # a real run
 ```
 
 Or in the browser: Actions, "Price feeder", "Run workflow".
@@ -62,7 +61,7 @@ The log shows one block per desk. Each block lists the posts as `post BONK: pric
 Stop the feeder that runs on a computer first (see "Two feeders" below). Then:
 
 ```sh
-gh variable set FEEDER_ENABLED -R OWNER/REPO --body true
+gh variable set FEEDER_ENABLED -R soft-law/elote-canje --body true
 ```
 
 GitHub runs scheduled workflows only from the default branch. In public repositories it disables them after 60 days without commits.
@@ -70,11 +69,11 @@ GitHub runs scheduled workflows only from the default branch. In public reposito
 ## 4. Switch it off
 
 ```sh
-gh variable set FEEDER_ENABLED -R OWNER/REPO --body false   # scheduled runs are skipped; manual runs still work
-gh workflow disable feeder.yml -R OWNER/REPO                # or switch the whole workflow off
+gh variable set FEEDER_ENABLED -R soft-law/elote-canje --body false   # scheduled runs are skipped; manual runs still work
+gh workflow disable feeder.yml -R soft-law/elote-canje                # or switch the whole workflow off
 ```
 
-To remove the key from GitHub: `gh secret delete FEEDER_KEYPAIR -R OWNER/REPO`. If the key may have leaked, follow "If the feeder key leaks" in the [README](../README.md#prices).
+To remove the key from GitHub: `gh secret delete FEEDER_KEYPAIR -R soft-law/elote-canje`. If the key may have leaked, follow "If the feeder key leaks" in the [README](../README.md#prices).
 
 ## Exit codes
 
