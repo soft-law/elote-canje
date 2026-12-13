@@ -212,8 +212,8 @@ Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` 
 | `cobrar`, `vender`, `cambiar` | the voucher's current owner | the exits |
 | `grifo` | anyone | 150 test USDC per wallet every 8 hours. Only in builds with the `devnet-grifo` feature |
 | `init_puntos`, `configurar_puntos` | authority | open points (only swaps from then on earn); change rates, prices, budget and the switch, never the value of a point |
-| `acreditar` | anyone | the points of one `vender` or `cambiar` receipt, once, to its owner, backed out of free USDC |
-| `comprar_boost` | the player | 10 points: double points on her next credited swap, at most 2/3 of that swap's spread |
+| `acreditar` | anyone | the points of one `vender` or `cambiar` receipt, once, to its owner, backed out of free USDC; her boost only when she pays it herself |
+| `comprar_boost` | the player | 10 points: double points on the next swap she credits herself, at most 2/3 of that swap's spread |
 | `tirar_con_puntos` | the player | a pack for 300 points a pull: the desk pays the ticket into her USDC account and calls the gacha's own `buy_pull` with her signature; her balance must end where it started |
 
 ## Invariants

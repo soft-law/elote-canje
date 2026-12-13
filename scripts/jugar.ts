@@ -26,7 +26,7 @@ const AYUDA = `bun scripts/jugar.ts <command>
   puntos                your points, the boost, and your swaps not credited yet
   acreditar             credits the points of every swap not credited yet (vender: 1 per USDC of value,
                         cambiar: 0.8). Refused at no cost while the desk's backing is short: try again later
-  boost                 "double points on the next credited swap", for 10 points
+  boost                 "double points on the next swap you credit", for 10 points
   tirar-con-puntos [1|3|5]  a pack paid with points (300 a pull), then the draw and the claims, as tirar
   --dry-run             with any command that sends: simulates it and prints its cost; sends nothing
 env: JUGADOR_KEYPAIR (default keys/jugador.json), MAQUINA (default despliegues/devnet.json), SOLANA_RPC_URL, RED_LOCAL`;
@@ -237,7 +237,7 @@ async function puntos(c: Ctx) {
   console.log(`points of desk ${pm.mesa}${pm.config.activo ? "" : " (switched off)"}
   a pull ${pm.config.puntosPorTiro} points, the boost ${pm.config.costoBoost}; vender earns ${pm.config.venderBps} bps of the value, cambiar ${pm.config.cambiarBps}
   backing ${n6(pm.respaldo, 6)} of ${n6(pm.config.topeRespaldo, 6)} test USDC; swaps from ${new Date(Number(pm.desde) * 1000).toISOString()}
-you have ${mios?.saldo ?? 0n} points (earned ${mios?.ganados ?? 0n}, spent ${mios?.gastados ?? 0n})${mios?.boost ? "; double points on your next credited swap" : ""}`);
+you have ${mios?.saldo ?? 0n} points (earned ${mios?.ganados ?? 0n}, spent ${mios?.gastados ?? 0n})${mios?.boost ? "; double points on the next swap you credit" : ""}`);
   const pendientes = lista.filter((r) => !r.acreditado && r.gana > 0n);
   console.log(`swaps not credited yet${pendientes.length ? "" : ": none"}`);
   pendientes.forEach((r) => console.log(`  ${r.nombre}, ${r.salida}: ${r.gana} points`));
@@ -256,7 +256,7 @@ async function boost(c: Ctx) {
   const { pm, mios } = await misPuntos(c);
   if (!pm) throw new Error("this desk has no points yet");
   if (mios?.boost) throw new Error("you already have a boost waiting for your next swap");
-  await hacer(c, `boost for ${pm.config.costoBoost} points: double points on your next credited swap`, [await comprarBoost(c.yo, c.machine, c.m.usdcMint)]);
+  await hacer(c, `boost for ${pm.config.costoBoost} points: double points on the next swap you credit`, [await comprarBoost(c.yo, c.machine, c.m.usdcMint)]);
 }
 
 const [orden, a, b] = process.argv.slice(2).filter((x) => x !== "--dry-run");
