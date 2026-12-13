@@ -5,7 +5,7 @@ name: Price feeder
 on:
   schedule:
     # Every 20 minutes, off the top of the hour, when GitHub's queue is busiest. A run can start late.
-    - cron: "7,27,47 * * * *"
+    - cron: "13,33,53 * * * *"
   workflow_dispatch:
     inputs:
       dry_run:
