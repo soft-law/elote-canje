@@ -11,6 +11,12 @@ pub const ACTIVO_SEED: &[u8] = b"activo";
 pub const VAULT_SEED: &[u8] = b"vault";
 #[constant]
 pub const RECIBO_SEED: &[u8] = b"recibo";
+#[constant]
+pub const LIBERADO_SEED: &[u8] = b"liberado";
+#[constant]
+pub const ERA_SEED: &[u8] = b"era";
+#[constant]
+pub const TRASPASO_SEED: &[u8] = b"traspaso";
 
 #[derive(AnchorSerialize, AnchorDeserialize, Clone, Copy, PartialEq, Eq, InitSpace, Debug, Default)]
 pub enum TierKind {
@@ -136,6 +142,42 @@ pub struct Recibo {
     pub tier: u8,
     pub exit: Exit,
     pub bump: u8,
+}
+
+/// A voucher whose reserve `liberar` freed: `["liberado", asset]`. Never closed.
+#[account]
+#[derive(InitSpace)]
+pub struct Liberado {}
+
+/// `["era"]`, one for the program: when the build with `liberar` went live. A `cambiar` receipt
+/// older than this was written by a build that freed the reserve itself, whatever the window.
+#[account]
+#[derive(InitSpace)]
+pub struct Era {
+    pub desde: i64,
+}
+
+/// A proposed change of a desk's authority: `["traspaso", mesa]`. Closed when accepted or cancelled.
+#[account]
+#[derive(InitSpace)]
+pub struct Traspaso {
+    pub nueva: Pubkey,
+}
+
+#[event]
+pub struct AutoridadCambiada {
+    pub mesa: Pubkey,
+    pub anterior: Pubkey,
+    pub nueva: Pubkey,
+}
+
+#[event]
+pub struct ReservaLiberada {
+    pub mesa: Pubkey,
+    pub asset: Pubkey,
+    pub tier: u8,
+    pub mint: Pubkey,
+    pub amount: u64,
 }
 
 #[event]

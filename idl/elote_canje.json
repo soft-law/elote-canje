@@ -8,6 +8,59 @@
   },
   "instructions": [
     {
+      "name": "aceptar_autoridad",
+      "discriminator": [
+        175,
+        207,
+        55,
+        183,
+        80,
+        202,
+        107,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "nueva",
+          "signer": true
+        },
+        {
+          "name": "mesa",
+          "writable": true
+        },
+        {
+          "name": "traspaso",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  115,
+                  112,
+                  97,
+                  115,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              }
+            ]
+          }
+        },
+        {
+          "name": "anterior",
+          "writable": true
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "acreditar",
       "discriminator": [
         255,
@@ -289,6 +342,58 @@
           "type": "u64"
         }
       ]
+    },
+    {
+      "name": "cancelar_traspaso",
+      "discriminator": [
+        145,
+        119,
+        83,
+        22,
+        133,
+        194,
+        11,
+        190
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa"
+        },
+        {
+          "name": "traspaso",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  115,
+                  112,
+                  97,
+                  115,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              }
+            ]
+          }
+        }
+      ],
+      "args": []
     },
     {
       "name": "cobrar",
@@ -762,6 +867,47 @@
       "args": []
     },
     {
+      "name": "init_era",
+      "discriminator": [
+        33,
+        122,
+        146,
+        61,
+        248,
+        67,
+        67,
+        216
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "era",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  114,
+                  97
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": []
+    },
+    {
       "name": "init_mesa",
       "discriminator": [
         174,
@@ -894,6 +1040,121 @@
       ]
     },
     {
+      "name": "liberar",
+      "discriminator": [
+        30,
+        31,
+        42,
+        198,
+        128,
+        219,
+        160,
+        194
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "mesa",
+          "writable": true,
+          "relations": [
+            "activo"
+          ]
+        },
+        {
+          "name": "era",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  101,
+                  114,
+                  97
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "name": "pull"
+        },
+        {
+          "name": "asset"
+        },
+        {
+          "name": "recibo",
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  114,
+                  101,
+                  99,
+                  105,
+                  98,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "asset"
+              }
+            ]
+          }
+        },
+        {
+          "name": "liberado",
+          "docs": [
+            "Never closed, so a voucher's reserve is freed here once, ever."
+          ],
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  108,
+                  105,
+                  98,
+                  101,
+                  114,
+                  97,
+                  100,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "asset"
+              }
+            ]
+          }
+        },
+        {
+          "name": "activo",
+          "docs": [
+            "The asset the voucher's reserve is in: USDC for a product, the token for a token voucher."
+          ],
+          "writable": true
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "index",
+          "type": "u8"
+        }
+      ]
+    },
+    {
       "name": "pausar",
       "discriminator": [
         207,
@@ -970,6 +1231,67 @@
               "name": "Price"
             }
           }
+        }
+      ]
+    },
+    {
+      "name": "proponer_autoridad",
+      "discriminator": [
+        126,
+        83,
+        63,
+        75,
+        44,
+        206,
+        72,
+        34
+      ],
+      "accounts": [
+        {
+          "name": "authority",
+          "writable": true,
+          "signer": true,
+          "relations": [
+            "mesa"
+          ]
+        },
+        {
+          "name": "mesa"
+        },
+        {
+          "name": "traspaso",
+          "writable": true,
+          "pda": {
+            "seeds": [
+              {
+                "kind": "const",
+                "value": [
+                  116,
+                  114,
+                  97,
+                  115,
+                  112,
+                  97,
+                  115,
+                  111
+                ]
+              },
+              {
+                "kind": "account",
+                "path": "mesa"
+              }
+            ]
+          }
+        },
+        {
+          "name": "system_program",
+          "address": "11111111111111111111111111111111"
+        }
+      ],
+      "args": [
+        {
+          "name": "nueva",
+          "type": "pubkey"
         }
       ]
     },
@@ -1462,6 +1784,19 @@
       ]
     },
     {
+      "name": "Era",
+      "discriminator": [
+        81,
+        194,
+        94,
+        92,
+        153,
+        176,
+        29,
+        10
+      ]
+    },
+    {
       "name": "GrifoUso",
       "discriminator": [
         1,
@@ -1472,6 +1807,19 @@
         78,
         112,
         170
+      ]
+    },
+    {
+      "name": "Liberado",
+      "discriminator": [
+        55,
+        33,
+        241,
+        198,
+        228,
+        40,
+        129,
+        108
       ]
     },
     {
@@ -1525,6 +1873,19 @@
         140,
         141
       ]
+    },
+    {
+      "name": "Traspaso",
+      "discriminator": [
+        229,
+        111,
+        214,
+        216,
+        230,
+        139,
+        253,
+        254
+      ]
     }
   ],
   "events": [
@@ -1539,6 +1900,19 @@
         11,
         231,
         67
+      ]
+    },
+    {
+      "name": "AutoridadCambiada",
+      "discriminator": [
+        168,
+        77,
+        141,
+        134,
+        52,
+        216,
+        189,
+        223
       ]
     },
     {
@@ -1591,6 +1965,19 @@
         4,
         47,
         158
+      ]
+    },
+    {
+      "name": "ReservaLiberada",
+      "discriminator": [
+        8,
+        184,
+        38,
+        169,
+        99,
+        112,
+        139,
+        244
       ]
     },
     {
@@ -1835,6 +2222,11 @@
       "code": 6042,
       "name": "TiroNoPagado",
       "msg": "The pull did not cost exactly what the points paid"
+    },
+    {
+      "code": 6043,
+      "name": "NadaQueLiberar",
+      "msg": "This voucher's reserve is not free to release: it was paid, or it can still be sold"
     }
   ],
   "types": [
@@ -1948,6 +2340,26 @@
       }
     },
     {
+      "name": "AutoridadCambiada",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "anterior",
+            "type": "pubkey"
+          },
+          {
+            "name": "nueva",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
       "name": "ConfigPuntos",
       "docs": [
         "What the authority may change after `init_puntos`. Never the value of a point."
@@ -1998,6 +2410,22 @@
       }
     },
     {
+      "name": "Era",
+      "docs": [
+        "`[\"era\"]`, one for the program: when the build with `liberar` went live. A `cambiar` receipt",
+        "older than this was written by a build that freed the reserve itself, whatever the window."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "desde",
+            "type": "i64"
+          }
+        ]
+      }
+    },
+    {
       "name": "Exit",
       "type": {
         "kind": "enum",
@@ -2027,6 +2455,16 @@
             "type": "i64"
           }
         ]
+      }
+    },
+    {
+      "name": "Liberado",
+      "docs": [
+        "A voucher whose reserve `liberar` freed: `[\"liberado\", asset]`. Never closed."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": []
       }
     },
     {
@@ -2446,6 +2884,34 @@
       }
     },
     {
+      "name": "ReservaLiberada",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "mesa",
+            "type": "pubkey"
+          },
+          {
+            "name": "asset",
+            "type": "pubkey"
+          },
+          {
+            "name": "tier",
+            "type": "u8"
+          },
+          {
+            "name": "mint",
+            "type": "pubkey"
+          },
+          {
+            "name": "amount",
+            "type": "u64"
+          }
+        ]
+      }
+    },
+    {
       "name": "Settled",
       "type": {
         "kind": "struct",
@@ -2575,6 +3041,21 @@
       }
     },
     {
+      "name": "Traspaso",
+      "docs": [
+        "A proposed change of a desk's authority: `[\"traspaso\", mesa]`. Closed when accepted or cancelled."
+      ],
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "nueva",
+            "type": "pubkey"
+          }
+        ]
+      }
+    },
+    {
       "name": "Withdrawn",
       "type": {
         "kind": "struct",
@@ -2607,6 +3088,11 @@
       "value": "[97, 99, 116, 105, 118, 111]"
     },
     {
+      "name": "ERA_SEED",
+      "type": "bytes",
+      "value": "[101, 114, 97]"
+    },
+    {
       "name": "GRIFO_AMOUNT",
       "docs": [
         "150 test USDC: ten pulls at 15."
@@ -2625,6 +3111,11 @@
       "value": "[103, 114, 105, 102, 111]"
     },
     {
+      "name": "LIBERADO_SEED",
+      "type": "bytes",
+      "value": "[108, 105, 98, 101, 114, 97, 100, 111]"
+    },
+    {
       "name": "MESA_SEED",
       "type": "bytes",
       "value": "[109, 101, 115, 97]"
@@ -2638,6 +3129,11 @@
       "name": "RECIBO_SEED",
       "type": "bytes",
       "value": "[114, 101, 99, 105, 98, 111]"
+    },
+    {
+      "name": "TRASPASO_SEED",
+      "type": "bytes",
+      "value": "[116, 114, 97, 115, 112, 97, 115, 111]"
     },
     {
       "name": "VAULT_SEED",

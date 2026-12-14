@@ -101,6 +101,8 @@ export const ELOTE_CANJE_ERROR__BOOST_ACTIVO = 0x1798; // 6040
 export const ELOTE_CANJE_ERROR__TIRO_INVALIDO = 0x1799; // 6041
 /** TiroNoPagado: The pull did not cost exactly what the points paid */
 export const ELOTE_CANJE_ERROR__TIRO_NO_PAGADO = 0x179a; // 6042
+/** NadaQueLiberar: This voucher's reserve is not free to release: it was paid, or it can still be sold */
+export const ELOTE_CANJE_ERROR__NADA_QUE_LIBERAR = 0x179b; // 6043
 
 export type EloteCanjeError =
   | typeof ELOTE_CANJE_ERROR__ALREADY_ARMED
@@ -118,6 +120,7 @@ export type EloteCanjeError =
   | typeof ELOTE_CANJE_ERROR__MATH_OVERFLOW
   | typeof ELOTE_CANJE_ERROR__MINT_NOT_ALLOWED
   | typeof ELOTE_CANJE_ERROR__MULTIPLIER_MISMATCH
+  | typeof ELOTE_CANJE_ERROR__NADA_QUE_LIBERAR
   | typeof ELOTE_CANJE_ERROR__NO_ACREDITA
   | typeof ELOTE_CANJE_ERROR__NOT_ARMED
   | typeof ELOTE_CANJE_ERROR__NOT_AUTHORITY
@@ -165,6 +168,7 @@ if (process.env["NODE_ENV"] !== "production") {
     [ELOTE_CANJE_ERROR__MATH_OVERFLOW]: `Arithmetic overflow`,
     [ELOTE_CANJE_ERROR__MINT_NOT_ALLOWED]: `The mint has an extension or a setting the desk does not accept`,
     [ELOTE_CANJE_ERROR__MULTIPLIER_MISMATCH]: `The mint's multiplier is not the one the price was computed with`,
+    [ELOTE_CANJE_ERROR__NADA_QUE_LIBERAR]: `This voucher's reserve is not free to release: it was paid, or it can still be sold`,
     [ELOTE_CANJE_ERROR__NO_ACREDITA]: `Only a product swapped with vender or cambiar earns points`,
     [ELOTE_CANJE_ERROR__NOT_ARMED]: `The desk is not armed`,
     [ELOTE_CANJE_ERROR__NOT_AUTHORITY]: `Not the machine's (or the desk's) authority`,

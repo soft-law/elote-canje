@@ -81,6 +81,12 @@ pub struct Env {
     pub issuer_took: bool,
     /// Every player whose points an instruction built here touched: `check_reserves` adds them up.
     pub con_puntos: std::cell::RefCell<Vec<Pubkey>>,
+    /// Every voucher a `cambiar` or `liberar` built here names: `check_reserves` follows each one.
+    pub vistos: std::cell::RefCell<Vec<Vale>>,
+    /// The program loaded is a build from before `liberar`: its `cambiar` frees the USDC at any time.
+    pub build_anterior: bool,
+    /// Vouchers whose `cambiar` was built while `build_anterior`.
+    pub de_antes: std::cell::RefCell<Vec<Pubkey>>,
 }
 
 /// The approved numbers: 0.05 USDC a point, 1 point per USDC with `vender`, 0.8 with `cambiar`, 300
@@ -103,6 +109,9 @@ pub fn mesa_of(machine: &Pubkey) -> Pubkey {
 }
 pub fn recibo_of(asset: &Pubkey) -> Pubkey {
     pda(&[b"recibo", asset.as_ref()])
+}
+pub fn liberado_of(asset: &Pubkey) -> Pubkey {
+    pda(&[b"liberado", asset.as_ref()])
 }
 pub fn ata(owner: &Pubkey, c: &Coin) -> Pubkey {
     get_associated_token_address_with_program_id(owner, &c.mint, &c.program)
@@ -168,6 +177,9 @@ impl Env {
             stock: none,
             issuer_took: false,
             con_puntos: Default::default(),
+            vistos: Default::default(),
+            build_anterior: false,
+            de_antes: Default::default(),
         };
         env.usdc = env.new_mint(TOKEN, 6, &[]);
         env.meme = env.new_mint(TOKEN, 5, &[]);
@@ -245,6 +257,8 @@ impl Env {
 
     /// Every vault covers its reserve, and the reserve is exactly what the unsettled units are owed,
     /// plus, for USDC, what backs the points held. The points held add up to that backing.
+    /// Two cases move a unit's reserve apart from `settled`: a `cambiar` after the window settles
+    /// without freeing (until `liberar`), and `liberar` on a live voucher frees without settling.
     pub fn check_reserves(&self) {
         let Some(mesa) = self.read::<desk::Mesa>(&self.mesa) else { return };
         let respaldo = match self.read::<desk::PuntosMesa>(&self.puntos_mesa()) {
@@ -269,6 +283,34 @@ impl Env {
                     _ => 0,
                 })
                 .sum();
+            let (mut tarde, mut libre) = (0u64, 0u64);
+            let mut vistos = self.vistos.borrow().clone();
+            vistos.sort_by_key(|v| v.asset);
+            vistos.dedup_by_key(|v| v.asset);
+            for v in vistos {
+                let pull = self.svm.get_account(&v.pull).unwrap();
+                let tier = mesa.tiers[usize::from(pull.data[173 + usize::from(v.index)])];
+                let (mint, unit) = match tier.kind {
+                    TierKind::Physical { value } => (mesa.usdc_mint, value * u64::from(mesa.terms.vender_bps) / 10_000),
+                    TierKind::Fungible { mint, amount } => (mint, amount),
+                    TierKind::Unset => continue,
+                };
+                if mint != coin.mint {
+                    continue;
+                }
+                let closes = i64::from_le_bytes(pull.data[131..139].try_into().unwrap()) + i64::from(mesa.terms.window_secs);
+                let recibo = self.read::<desk::Recibo>(&recibo_of(&v.asset));
+                let freed = self.svm.get_account(&liberado_of(&v.asset)).is_some_and(|a| a.owner == desk::ID);
+                let burned = self.svm.get_account(&v.asset).is_some_and(|a| a.data.len() == 1);
+                match recibo {
+                    Some(r) if r.exit == Exit::Cambiar && r.settled_at > closes && !freed && !self.de_antes.borrow().contains(&v.asset) => {
+                        tarde += unit
+                    }
+                    None if freed && !burned => libre += unit,
+                    _ => {}
+                }
+            }
+            let owed = owed + tarde - libre;
             let points = if coin.mint == mesa.usdc_mint { respaldo } else { 0 };
             assert_eq!(activo.reserved, if mesa.armed { owed } else { 0 } + points, "reserved is what is owed");
             assert!(self.issuer_took || self.balance(&activo.vault) >= activo.reserved, "the vault covers its reserve");
@@ -546,6 +588,10 @@ impl Env {
         ix(self.salida(owner, v, c), desk::instruction::Vender { index: v.index, min_out })
     }
     pub fn cambiar_ix(&self, owner: &Pubkey, v: &Vale, c: &Coin, min_out: u64) -> Instruction {
+        self.vistos.borrow_mut().push(*v);
+        if self.build_anterior {
+            self.de_antes.borrow_mut().push(v.asset);
+        }
         ix(
             desk::accounts::Cambiar {
                 owner: *owner,
@@ -565,6 +611,56 @@ impl Env {
             },
             desk::instruction::Cambiar { index: v.index, min_out },
         )
+    }
+    pub fn init_era(&mut self) {
+        let me = self.admin.pubkey();
+        let accounts = desk::accounts::InitEra { payer: me, era: pda(&[b"era"]), system_program: gacha::SYSTEM_ID };
+        self.admin_send(&[ix(accounts, desk::instruction::InitEra {})]).unwrap();
+    }
+    /// `liberar` from the reserve of `c`.
+    pub fn liberar_ix(&self, payer: &Pubkey, v: &Vale, c: &Coin) -> Instruction {
+        self.vistos.borrow_mut().push(*v);
+        ix(
+            desk::accounts::Liberar {
+                payer: *payer,
+                mesa: self.mesa,
+                era: pda(&[b"era"]),
+                pull: v.pull,
+                asset: v.asset,
+                recibo: recibo_of(&v.asset),
+                liberado: liberado_of(&v.asset),
+                activo: self.activo(c),
+                system_program: gacha::SYSTEM_ID,
+            },
+            desk::instruction::Liberar { index: v.index },
+        )
+    }
+    pub fn liberar(&mut self, payer: &Keypair, v: &Vale, c: &Coin) -> Sent {
+        let i = self.liberar_ix(&payer.pubkey(), v, c);
+        self.send(&[i], &[payer])
+    }
+    pub fn proponer_ix(&self, authority: &Pubkey, nueva: &Pubkey) -> Instruction {
+        let accounts = desk::accounts::ProponerAutoridad {
+            authority: *authority,
+            mesa: self.mesa,
+            traspaso: pda(&[b"traspaso", self.mesa.as_ref()]),
+            system_program: gacha::SYSTEM_ID,
+        };
+        ix(accounts, desk::instruction::ProponerAutoridad { nueva: *nueva })
+    }
+    pub fn cancelar_ix(&self, authority: &Pubkey) -> Instruction {
+        let accounts =
+            desk::accounts::CancelarTraspaso { authority: *authority, mesa: self.mesa, traspaso: pda(&[b"traspaso", self.mesa.as_ref()]) };
+        ix(accounts, desk::instruction::CancelarTraspaso {})
+    }
+    pub fn aceptar_ix(&self, nueva: &Pubkey, anterior: &Pubkey) -> Instruction {
+        let accounts = desk::accounts::AceptarAutoridad {
+            nueva: *nueva,
+            mesa: self.mesa,
+            traspaso: pda(&[b"traspaso", self.mesa.as_ref()]),
+            anterior: *anterior,
+        };
+        ix(accounts, desk::instruction::AceptarAutoridad {})
     }
     /// An exit with the token account created first, as a client sends it.
     pub fn exit(&mut self, p: &Keypair, c: &Coin, exit: Instruction) -> Sent {

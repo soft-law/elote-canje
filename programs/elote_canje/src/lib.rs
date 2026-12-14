@@ -72,6 +72,21 @@ pub mod elote_canje {
     pub fn cambiar(ctx: Context<Cambiar>, index: u8, min_out: u64) -> Result<()> {
         instructions::exits::cambiar(ctx, index, min_out)
     }
+    pub fn proponer_autoridad(ctx: Context<ProponerAutoridad>, nueva: Pubkey) -> Result<()> {
+        instructions::admin::proponer_autoridad(ctx, nueva)
+    }
+    pub fn cancelar_traspaso(ctx: Context<CancelarTraspaso>) -> Result<()> {
+        instructions::admin::cancelar_traspaso(ctx)
+    }
+    pub fn aceptar_autoridad(ctx: Context<AceptarAutoridad>) -> Result<()> {
+        instructions::admin::aceptar_autoridad(ctx)
+    }
+    pub fn init_era(ctx: Context<InitEra>) -> Result<()> {
+        instructions::liberar::init_era(ctx)
+    }
+    pub fn liberar(ctx: Context<Liberar>, index: u8) -> Result<()> {
+        instructions::liberar::liberar(ctx, index)
+    }
     pub fn init_puntos(ctx: Context<InitPuntos>, usdc_por_punto: u64, config: ConfigPuntos) -> Result<()> {
         instructions::puntos::init_puntos(ctx, usdc_por_punto, config)
     }

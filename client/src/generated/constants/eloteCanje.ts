@@ -16,12 +16,18 @@ export const ACTIVO_SEED: ReadonlyUint8Array = new Uint8Array([
   97, 99, 116, 105, 118, 111,
 ]);
 
+export const ERA_SEED: ReadonlyUint8Array = new Uint8Array([101, 114, 97]);
+
 export const GRIFO_AMOUNT: bigint = 150000000n;
 
 export const GRIFO_COOLDOWN_SECS: bigint = 28800n;
 
 export const GRIFO_SEED: ReadonlyUint8Array = new Uint8Array([
   103, 114, 105, 102, 111,
+]);
+
+export const LIBERADO_SEED: ReadonlyUint8Array = new Uint8Array([
+  108, 105, 98, 101, 114, 97, 100, 111,
 ]);
 
 export const MESA_SEED: ReadonlyUint8Array = new Uint8Array([
@@ -34,6 +40,10 @@ export const PUNTOS_SEED: ReadonlyUint8Array = new Uint8Array([
 
 export const RECIBO_SEED: ReadonlyUint8Array = new Uint8Array([
   114, 101, 99, 105, 98, 111,
+]);
+
+export const TRASPASO_SEED: ReadonlyUint8Array = new Uint8Array([
+  116, 114, 97, 115, 112, 97, 115, 111,
 ]);
 
 export const VAULT_SEED: ReadonlyUint8Array = new Uint8Array([

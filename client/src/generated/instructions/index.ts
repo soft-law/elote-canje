@@ -6,9 +6,11 @@
  * @see https://github.com/codama-idl/codama
  */
 
+export * from "./aceptarAutoridad";
 export * from "./acreditar";
 export * from "./armar";
 export * from "./cambiar";
+export * from "./cancelarTraspaso";
 export * from "./cobrar";
 export * from "./comprarBoost";
 export * from "./configurarActivo";
@@ -16,10 +18,13 @@ export * from "./configurarMesa";
 export * from "./configurarPuntos";
 export * from "./fondear";
 export * from "./grifo";
+export * from "./initEra";
 export * from "./initMesa";
 export * from "./initPuntos";
+export * from "./liberar";
 export * from "./pausar";
 export * from "./postPrice";
+export * from "./proponerAutoridad";
 export * from "./registrarActivo";
 export * from "./retirar";
 export * from "./setTier";

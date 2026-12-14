@@ -89,4 +89,6 @@ pub enum CanjeError {
     TiroInvalido,
     #[msg("The pull did not cost exactly what the points paid")]
     TiroNoPagado,
+    #[msg("This voucher's reserve is not free to release: it was paid, or it can still be sold")]
+    NadaQueLiberar,
 }

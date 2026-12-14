@@ -7,9 +7,11 @@
  */
 
 export * from "./armed";
+export * from "./autoridadCambiada";
 export * from "./pauseSet";
 export * from "./pricePosted";
 export * from "./puntosAcreditados";
 export * from "./puntosGastados";
+export * from "./reservaLiberada";
 export * from "./settled";
 export * from "./withdrawn";
