@@ -214,9 +214,9 @@ Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` 
 | `retirar` | authority | takes out free inventory |
 | `cobrar`, `vender`, `cambiar` | the voucher's current owner | the exits |
 | `liberar` | anyone | frees, once per voucher, a reserve no exit can claim any more: a product past its sale window, or a voucher burned outside the desk |
-| `init_era` | anyone, once | records when `liberar` went live; send it right after the deploy |
+| `init_era` | anyone, once | records when `liberar` went live. Send it right after the upgrade: a `cambiar` past its window that lands in between keeps its reserve locked for good |
 | `proponer_autoridad`, `cancelar_traspaso` | authority | names the desk's next authority, or withdraws the proposal |
-| `aceptar_autoridad` | the proposed key | becomes the desk's authority; the gacha machine keeps its own |
+| `aceptar_autoridad` | the proposed key | becomes the desk's authority. Only the desk moves: the gacha machine (seller, prices, open and close, validator) stays with its own key. Arm first: `armar` needs the desk's authority and the gacha's `open` the machine's, which `montar abrir` signs with one key |
 | `grifo` | anyone | 150 test USDC per wallet every 8 hours. Only in builds with the `devnet-grifo` feature |
 | `init_puntos`, `configurar_puntos` | authority | open points (only swaps from then on earn); change rates, prices, budget and the switch, never the value of a point |
 | `acreditar` | anyone | the points of one `vender` or `cambiar` receipt, once, to its owner, backed out of free USDC |
@@ -235,7 +235,7 @@ Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` 
 Decisions behind them:
 
 - **Arm after opening, in the same transaction.** The gacha lets its authority change tiers while a machine is a draft, so `armar` refuses a draft. Send the gacha's `open` and `armar` together: if a vault is short, the machine does not open.
-- **`liberar` frees what no exit can claim.** A product whose window closed can no longer be sold, so anyone may free its USDC; the voucher keeps `cambiar`. A voucher burned outside the desk (the gacha's `redeem`, or Core directly) has no exit left, so its USDC or its tokens are freed and its unit counts as settled. The `Liberado` account makes it once per voucher. A token voucher that is alive never frees: `cobrar` has no expiry.
+- **`liberar` frees what no exit can claim.** A product whose window closed can no longer be sold, so anyone may free its USDC; the voucher keeps `cambiar`. A voucher burned outside the desk (the gacha's `redeem`, or Core directly) has no exit left, so its USDC or its tokens are freed and its unit counts as settled. The `Liberado` account makes it once per voucher: 8 bytes that stay for good, their rent (about 0.00095 SOL) paid by whoever sends it, in practice the authority, who gets the freed inventory. A live voucher freed this way is not counted as settled until it is exchanged. A token voucher that is alive never frees: `cobrar` has no expiry.
 - **`cambiar` releases the USDC** reserved for that voucher only while its sale window is open. After the window it frees nothing, because it cannot see whether `liberar` already did; `liberar` then frees it, before or after the `cambiar`.
 - **Receipts from before `liberar`.** Earlier builds freed the USDC on every `cambiar`. `Era` holds when this build went live, and a late `cambiar` receipt older than that is refused by `liberar`.
 - **Still locked: units never claimed or never sold.** A prize drawn but not claimed keeps its reserve, since it can still be claimed. So does the stock a closed machine did not sell: the gacha lets a closed machine open again.
