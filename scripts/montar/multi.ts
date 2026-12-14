@@ -10,6 +10,10 @@
  * player holds a separate test-USDC balance for this machine. The exchange tokens are machine #4's own test mints:
  * the desk's `Activo` is per desk, and only USDC must differ.
  *
+ * The fair's three (MONTAJE=feria-5, feria-15, feria-50) share ONE test USDC, so a player claims once at the faucet
+ * and plays any of them. The mint goes to the faucet with the first `abrir`, for good: `fondear` all three first
+ * (`abrir` refuses until the sisters' vaults hold their reserve).
+ *
  * Players never see a machine number: the id is internal (the gacha's seed).
  */
 import type { ConfigPuntosArgs } from "../../client/src/index.ts";
@@ -55,6 +59,16 @@ export const MULTI = maquina(5, 15n * USDC, "elote-mx-usdc", 10, 3_000n * USDC, 
 export const MULTI_PRUEBA = maquina(105, 15n * USDC, "elote-mx-ensayo-usdc", 1, 300n * USDC, "Elote · Multiplicador, ensayo");
 export const MULTI_5 = maquina(6, 5n * USDC, "elote-mx5-usdc", 10, 1_000n * USDC, "Elote · Multiplicador chico");
 export const MULTI_50 = maquina(7, 50n * USDC, "elote-mx50-usdc", 10, 10_000n * USDC, "Elote · Multiplicador grande");
+
+const FERIA_USDC = "elote-feria-usdc";
+export const FERIA_5 = maquina(8, 5n * USDC, FERIA_USDC, 10, 1_000n * USDC, "Elote · Multiplicador chico");
+export const FERIA_15 = maquina(9, 15n * USDC, FERIA_USDC, 10, 3_000n * USDC, "Elote · Multiplicador");
+export const FERIA_50 = maquina(10, 50n * USDC, FERIA_USDC, 10, 10_000n * USDC, "Elote · Multiplicador grande");
+/** The machines that share a test USDC with `m` (itself left out). */
+export const hermanas = (m: Maquina): Maquina[] => {
+  const usdc = (x: Maquina) => x.fichas.find((f) => !f.precio)!.semilla;
+  return [FERIA_5, FERIA_15, FERIA_50].filter((x) => x.id !== m.id && usdc(x) === usdc(m));
+};
 
 /**
  * Points on this desk: at most a third of the spread the desk keeps (the owner's rule), so 166 bps of the value
