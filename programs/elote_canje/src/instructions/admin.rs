@@ -98,6 +98,63 @@ pub fn set_tier(ctx: Context<AdminMesa>, index: u8, kind: TierKind) -> Result<()
     Ok(())
 }
 
+#[derive(Accounts)]
+pub struct ProponerAutoridad<'info> {
+    #[account(mut)]
+    pub authority: Signer<'info>,
+    #[account(has_one = authority @ CanjeError::NotAuthority)]
+    pub mesa: Box<Account<'info, Mesa>>,
+    #[account(init, payer = authority, space = 8 + Traspaso::INIT_SPACE, seeds = [TRASPASO_SEED, mesa.key().as_ref()], bump)]
+    pub traspaso: Account<'info, Traspaso>,
+    pub system_program: Program<'info, System>,
+}
+
+/// First step: names the next authority. Nothing changes until that key signs `aceptar_autoridad`.
+pub fn proponer_autoridad(ctx: Context<ProponerAutoridad>, nueva: Pubkey) -> Result<()> {
+    require_keys_neq!(nueva, Pubkey::default(), CanjeError::InvalidConfig);
+    ctx.accounts.traspaso.nueva = nueva;
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct CancelarTraspaso<'info> {
+    #[account(mut)]
+    pub authority: Signer<'info>,
+    #[account(has_one = authority @ CanjeError::NotAuthority)]
+    pub mesa: Box<Account<'info, Mesa>>,
+    #[account(mut, close = authority, seeds = [TRASPASO_SEED, mesa.key().as_ref()], bump)]
+    pub traspaso: Account<'info, Traspaso>,
+}
+
+/// Withdraws the proposal; to name another key, cancel and propose again.
+pub fn cancelar_traspaso(_ctx: Context<CancelarTraspaso>) -> Result<()> {
+    Ok(())
+}
+
+#[derive(Accounts)]
+pub struct AceptarAutoridad<'info> {
+    pub nueva: Signer<'info>,
+    #[account(mut)]
+    pub mesa: Box<Account<'info, Mesa>>,
+    #[account(
+        mut, close = anterior, seeds = [TRASPASO_SEED, mesa.key().as_ref()], bump,
+        constraint = traspaso.nueva == nueva.key() @ CanjeError::NotAuthority
+    )]
+    pub traspaso: Account<'info, Traspaso>,
+    /// CHECK: the authority that proposed, by address; it gets the proposal's rent back.
+    #[account(mut, address = mesa.authority @ CanjeError::NotAuthority)]
+    pub anterior: UncheckedAccount<'info>,
+}
+
+/// Second step, signed by the proposed key: it is the desk's authority from here on. The gacha
+/// machine keeps its own authority.
+pub fn aceptar_autoridad(ctx: Context<AceptarAutoridad>) -> Result<()> {
+    let a = ctx.accounts;
+    emit!(AutoridadCambiada { mesa: a.mesa.key(), anterior: a.mesa.authority, nueva: a.nueva.key() });
+    a.mesa.authority = a.nueva.key();
+    Ok(())
+}
+
 pub fn pausar(ctx: Context<AdminMesa>, paused: bool) -> Result<()> {
     ctx.accounts.mesa.paused = paused;
     emit!(PauseSet { mesa: ctx.accounts.mesa.key(), paused });

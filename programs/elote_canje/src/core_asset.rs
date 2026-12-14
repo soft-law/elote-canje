@@ -20,6 +20,12 @@ pub fn require_owner(asset: &AccountInfo, owner: &Pubkey) -> Result<()> {
     Ok(())
 }
 
+/// What Core leaves of a burned asset: one byte, `Key::Uninitialized`, still owned by Core, so the
+/// address is never an asset again. `tests/liberar.rs` checks it against the real binary.
+pub fn is_burned(asset: &AccountInfo) -> bool {
+    *asset.owner == MPL_CORE_ID && asset.try_borrow_data().is_ok_and(|d| d.len() == 1 && d[0] == 0)
+}
+
 /// Burns the asset with its owner's signature; the rent goes back to the owner.
 pub fn burn<'info>(
     asset: &AccountInfo<'info>,

@@ -8,10 +8,13 @@
 
 export * from "./acreditado";
 export * from "./activo";
+export * from "./era";
 export * from "./grifo";
+export * from "./liberado";
 export * from "./mesa";
 export * from "./puntos";
 export * from "./puntosMesa";
 export * from "./recibo";
+export * from "./traspaso";
 export * from "./uso";
 export * from "./vault";

@@ -28,7 +28,21 @@ fn the_deployed_interface_is_unchanged_and_points_only_add_to_it() {
     let (before, after) = (old["errors"].as_array().unwrap(), new["errors"].as_array().unwrap());
     assert_eq!(&after[..before.len()], &before[..], "existing error codes keep their numbers");
     let added: Vec<_> = by_name(&new, "instructions").into_iter().map(|(n, _)| n).filter(|n| by_name(&old, "instructions").iter().all(|(o, _)| o != n)).collect();
-    assert_eq!(added, ["acreditar", "comprar_boost", "configurar_puntos", "init_puntos", "tirar_con_puntos"]);
+    assert_eq!(
+        added,
+        [
+            "aceptar_autoridad",
+            "acreditar",
+            "cancelar_traspaso",
+            "comprar_boost",
+            "configurar_puntos",
+            "init_era",
+            "init_puntos",
+            "liberar",
+            "proponer_autoridad",
+            "tirar_con_puntos"
+        ]
+    );
 }
 
 /// With `ELOTE_CANJE_SO_ANTERIOR`, the deployed program built for LiteSVM (v0): it settles a voucher,

@@ -194,6 +194,9 @@ Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` 
 | `PuntosMesa` | `["puntos", mesa]` | the points' rates, price of a pull and of the boost, budget, switch; the USDC backing them; from when swaps earn |
 | `Puntos` | `["puntos", mesa, player]` | a player's points, earned and spent, and her boost |
 | `Acreditado` | `["acreditado", recibo]` | empty: that receipt already earned its points |
+| `Liberado` | `["liberado", asset]` | empty: `liberar` already freed that voucher's reserve; never closed |
+| `Era` | `["era"]` | one for the program: when the build with `liberar` went live |
+| `Traspaso` | `["traspaso", mesa]` | the key proposed as the desk's next authority; closed when accepted or cancelled |
 
 ## Instructions
 
@@ -210,6 +213,10 @@ Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` 
 | `pausar` | authority | stops or resumes `cambiar` |
 | `retirar` | authority | takes out free inventory |
 | `cobrar`, `vender`, `cambiar` | the voucher's current owner | the exits |
+| `liberar` | anyone | frees, once per voucher, a reserve no exit can claim any more: a product past its sale window, or a voucher burned outside the desk |
+| `init_era` | anyone, once | records when `liberar` went live; send it right after the deploy |
+| `proponer_autoridad`, `cancelar_traspaso` | authority | names the desk's next authority, or withdraws the proposal |
+| `aceptar_autoridad` | the proposed key | becomes the desk's authority; the gacha machine keeps its own |
 | `grifo` | anyone | 150 test USDC per wallet every 8 hours. Only in builds with the `devnet-grifo` feature |
 | `init_puntos`, `configurar_puntos` | authority | open points (only swaps from then on earn); change rates, prices, budget and the switch, never the value of a point |
 | `acreditar` | anyone | the points of one `vender` or `cambiar` receipt, once, to its owner, backed out of free USDC |
@@ -218,7 +225,7 @@ Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` 
 
 ## Invariants
 
-1. **Every promise is backed.** After each instruction a vault holds at least its `reserved`, and `reserved` is exactly what the unsettled units are owed. The test harness checks both after every transaction. The exception is a token issuer taking tokens from the vault (below).
+1. **Every promise is backed.** After each instruction a vault holds at least its `reserved`, and `reserved` is exactly what the units that can still claim it are owed. A voucher's reserve is freed once: by `cobrar`, by `vender`, by a `cambiar` inside the sale window, or by `liberar`. The test harness checks both after every transaction. The exception is a token issuer taking tokens from the vault (below).
 2. **Free inventory is computed, never stored**: vault balance minus `reserved`. A donation can only add to it. `cambiar` and `retirar` spend nothing else.
 3. **A voucher settles once.** It is burned with its owner's signature and its `Recibo` stays forever.
 4. **All or nothing.** If the token transfer fails, for instance because the issuer paused the mint, the voucher is intact.
@@ -228,8 +235,11 @@ Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` 
 Decisions behind them:
 
 - **Arm after opening, in the same transaction.** The gacha lets its authority change tiers while a machine is a draft, so `armar` refuses a draft. Send the gacha's `open` and `armar` together: if a vault is short, the machine does not open.
-- **Prizes that never reach the desk stay reserved.** A voucher redeemed or burned elsewhere, or a product whose window closed, keeps its reserve for good. Nothing releases it today; it locks money but never underfunds a voucher.
-- **`cambiar` releases the USDC** reserved for that voucher, since it can no longer be sold.
+- **`liberar` frees what no exit can claim.** A product whose window closed can no longer be sold, so anyone may free its USDC; the voucher keeps `cambiar`. A voucher burned outside the desk (the gacha's `redeem`, or Core directly) has no exit left, so its USDC or its tokens are freed and its unit counts as settled. The `Liberado` account makes it once per voucher. A token voucher that is alive never frees: `cobrar` has no expiry.
+- **`cambiar` releases the USDC** reserved for that voucher only while its sale window is open. After the window it frees nothing, because it cannot see whether `liberar` already did; `liberar` then frees it, before or after the `cambiar`.
+- **Receipts from before `liberar`.** Earlier builds freed the USDC on every `cambiar`. `Era` holds when this build went live, and a late `cambiar` receipt older than that is refused by `liberar`.
+- **Still locked: units never claimed or never sold.** A prize drawn but not claimed keeps its reserve, since it can still be claimed. So does the stock a closed machine did not sell: the gacha lets a closed machine open again.
+- **The sale window is counted from `Pull.fulfilled_at`**, which the rollup's commit writes. `vender` already trusted it; `liberar` now also frees money on it.
 - **Token vouchers cannot be sold for USDC or exchanged**, so an old price cannot be played against the desk.
 
 ## Prices
@@ -252,7 +262,7 @@ A post must be inside the absolute bounds, newer than the last one and no older 
 
 ## What you trust
 
-- **The authority**: sets the terms before arming. Afterwards it can pause `cambiar` and change price limits, but not stop `cobrar` or `vender`, nor withdraw what is reserved. Whoever holds the program's upgrade key can change everything.
+- **The authority**: the gacha machine's authority when the desk is opened; it can hand the desk to another key in two steps (`proponer_autoridad`, then the new key signs `aceptar_autoridad`), for instance to a multisig. The machine's own authority and seller in the gacha cannot change. It sets the terms before arming. Afterwards it can pause `cambiar` and change price limits, but not stop `cobrar` or `vender`, nor withdraw what is reserved. Whoever holds the program's upgrade key can change everything.
 - **Token issuers**: tokenized stocks come with a permanent delegate and a pause, so an issuer can take or freeze the vault's tokens. `cobrar` keeps paying while tokens last. Mints are checked once, at registration: an issuer who later sets a transfer hook stops the payouts, like a pause.
 - **The gacha and its rollup validator**: they decide who won what. The desk checks that a pull's address belongs to its machine, not how its prizes were drawn. It reads the gacha's accounts at fixed offsets, pinned by `tests/layout.rs`; an upgrade that moves them needs a new desk build.
 
@@ -260,7 +270,7 @@ Mints with transfer fees, an active transfer hook, interest, a close authority o
 
 ## Before mainnet
 
-- **Stuck reserves.** Nothing releases the reserve of a voucher redeemed or burned elsewhere, or of a product whose window closed.
+- **Stuck reserves.** `liberar` frees a product past its window and a voucher burned elsewhere. A prize never claimed and a closed machine's unsold stock stay reserved.
 - **`redeem` on a token voucher.** The gacha's `redeem` burns any voucher, token vouchers included. The desk then pays nothing.
 - **Reroll timing.** If a drawn tier runs out before the claim, the gacha draws again from the stock left at that moment. So the order and time of claims can change a prize.
 - **Fixed prizes, fixed ticket.** Token amounts are set at arming and the ticket price does not follow the market. If a token rises enough, the remaining prizes are worth more than the tickets.

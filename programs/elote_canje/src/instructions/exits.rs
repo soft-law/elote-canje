@@ -209,8 +209,8 @@ pub fn vender(ctx: Context<Salida>, index: u8, min_out: u64) -> Result<()> {
     a.activo.require_backed(&mut a.vault)
 }
 
-/// A product voucher for a token at the posted price, out of free inventory. The USDC reserved for
-/// the voucher becomes free.
+/// A product voucher for a token at the posted price, out of free inventory. While its sale window
+/// is open, the USDC reserved for the voucher becomes free; after it, only `liberar` frees it, once.
 pub fn cambiar(ctx: Context<Cambiar>, index: u8, min_out: u64) -> Result<()> {
     let a = ctx.accounts;
     let (voucher, kind) = check(&a.mesa, &a.pull, &a.asset, a.owner.key, index)?;
@@ -222,7 +222,9 @@ pub fn cambiar(ctx: Context<Cambiar>, index: u8, min_out: u64) -> Result<()> {
     require!(amount > 0, CanjeError::ZeroAmount);
     require!(amount >= min_out, CanjeError::BelowMinOut);
     require!(amount <= a.activo.free(&a.vault), CanjeError::NotEnoughFree);
-    a.usdc_activo.release(usdc_out(value, terms.vender_bps).ok_or(CanjeError::MathOverflow)?)?;
+    if Clock::get()?.unix_timestamp <= voucher.fulfilled_at.saturating_add(i64::from(terms.window_secs)) {
+        a.usdc_activo.release(usdc_out(value, terms.vender_bps).ok_or(CanjeError::MathOverflow)?)?;
+    }
     settle(
         &mut a.mesa,
         &mut a.recibo,
