@@ -159,7 +159,9 @@ pub fn acreditar(ctx: Context<Acreditar>) -> Result<()> {
         p.player = r.owner;
         p.bump = ctx.bumps.puntos;
     }
-    let boost = p.boost == 1;
+    // Only her own credit spends her boost: anyone may credit her receipts, but not choose which one
+    // the boost she paid for lands on.
+    let boost = p.boost == 1 && a.payer.key() == r.owner;
     let puntos = puntos_de(value, exit_bps, puntos_bps, pm.usdc_por_punto, boost).ok_or(CanjeError::MathOverflow)?;
     require!(puntos > 0, CanjeError::ZeroAmount);
     let monto = pm.usdc(puntos)?;
@@ -172,7 +174,9 @@ pub fn acreditar(ctx: Context<Acreditar>) -> Result<()> {
     a.usdc_activo.reserved = a.usdc_activo.reserved.checked_add(monto).ok_or(CanjeError::MathOverflow)?;
     p.saldo = p.saldo.checked_add(puntos).ok_or(CanjeError::MathOverflow)?;
     p.ganados = p.ganados.checked_add(puntos).ok_or(CanjeError::MathOverflow)?;
-    p.boost = 0;
+    if boost {
+        p.boost = 0;
+    }
     emit!(PuntosAcreditados { mesa: a.mesa.key(), player: r.owner, recibo: r.key(), puntos, boost });
     Ok(())
 }
@@ -192,7 +196,7 @@ pub struct ComprarBoost<'info> {
     pub usdc_activo: Box<Account<'info, Activo>>,
 }
 
-/// "Double points on the next credited swap". One at a time. Its points' backing becomes free USDC.
+/// "Double points on the next swap she credits herself". One at a time. Its points' backing becomes free USDC.
 pub fn comprar_boost(ctx: Context<ComprarBoost>) -> Result<()> {
     let a = ctx.accounts;
     require!(a.puntos_mesa.config.activo, CanjeError::PuntosApagados);

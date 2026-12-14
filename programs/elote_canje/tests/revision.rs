@@ -196,13 +196,36 @@ fn pre_funded_marker_and_points_addresses_do_not_block_a_credit() {
     assert_eq!(env.saldo(&p.pubkey()), 25);
 }
 
-/// FINDING (low): `acreditar` is permissionless and always spends the receipt owner's boost
-/// (`puntos.rs:162,175`). A stranger who credits her small, not yet credited receipt after she
-/// bought the boost spends it there, not on the swap she bought it for. Receipts are left
-/// uncredited by every old client and whenever a credit is refused, so such receipts exist.
-/// Run with `--ignored`: it fails on this code.
+/// The `boost` flag of the `PuntosAcreditados` a credit emitted.
+fn boost_emitido(sent: &TransactionMetadata) -> bool {
+    use anchor_lang::{AnchorDeserialize, Discriminator};
+    let datos = sent.logs.iter().filter_map(|l| l.strip_prefix("Program data: ")).map(base64);
+    let ev = datos.filter_map(|d| d.strip_prefix(desk::PuntosAcreditados::DISCRIMINATOR).map(<[u8]>::to_vec)).next();
+    desk::PuntosAcreditados::deserialize(&mut &ev.expect("no PuntosAcreditados")[..]).unwrap().boost
+}
+
+fn base64(s: &str) -> Vec<u8> {
+    let val = |c: u8| match c {
+        b'A'..=b'Z' => c - b'A',
+        b'a'..=b'z' => c - b'a' + 26,
+        b'0'..=b'9' => c - b'0' + 52,
+        b'+' => 62,
+        _ => 63,
+    };
+    let bits: Vec<u8> = s.bytes().filter(|&c| c != b'=').map(val).collect();
+    bits.chunks(4)
+        .flat_map(|c| {
+            let n = c.iter().enumerate().fold(0u32, |n, (i, &v)| n | u32::from(v) << (18 - 6 * i));
+            n.to_be_bytes()[1..c.len()].to_vec()
+        })
+        .collect()
+}
+
+/// Was a finding (low): `acreditar` is permissionless and spent the receipt owner's boost whoever
+/// paid. A stranger who credited her small, not yet credited receipt after she bought the boost
+/// spent it there, not on the swap she bought it for. Receipts are left uncredited by every old
+/// client and whenever a credit is refused, so such receipts exist. Now only her own credit uses it.
 #[test]
-#[ignore = "finding: a third party can spend a player's boost on a receipt of her choosing"]
 fn a_stranger_cannot_spend_her_boost_on_a_receipt_she_did_not_choose() {
     let mut env = Env::new();
     env.con_puntos(PUNTOS, 100 * USD);
@@ -217,9 +240,42 @@ fn a_stranger_cannot_spend_her_boost_on_a_receipt_she_did_not_choose() {
     assert_eq!(env.saldo(&k), 15);
     let mallory = env.player();
     let i = env.acreditar_ix(&mallory.pubkey(), &k, &vales[1]);
-    env.send(&[i], &[&mallory]).unwrap();
+    let sent = env.send(&[i], &[&mallory]).unwrap();
+    // The Mezcal earns its base 15, the points still hers; the boost waits.
+    assert_eq!((env.saldo(&k), env.puntos(&k).unwrap().boost, env.saldo(&mallory.pubkey())), (30, 1, 0));
+    assert!(!boost_emitido(&sent));
     // She bought the boost for the next Bottle: 25 x 2 = 50.
     env.vender(&p, &vales[2], 0).unwrap();
-    env.acreditar(&p, &vales[2]).unwrap();
-    assert_eq!(env.saldo(&k), 15 + 15 + 50, "her boost went to the Mezcal a stranger chose: 15 + 30 + 25 = 70");
+    let sent = env.acreditar(&p, &vales[2]).unwrap();
+    assert_eq!((env.saldo(&k), env.puntos(&k).unwrap().boost), (15 + 15 + 50, 0));
+    assert!(boost_emitido(&sent));
+}
+
+/// Her own credit uses the boost when she is the instruction's `payer`, even if a sponsor pays the
+/// transaction's fee; a sponsor as `payer` does not use it.
+#[test]
+fn her_own_credit_uses_her_boost_whoever_pays_the_fee() {
+    let mut env = Env::new();
+    env.con_puntos(PUNTOS, 100 * USD);
+    let p = env.player();
+    let k = p.pubkey();
+    let sponsor = env.player();
+    let vales = env.pack(&p, &[BOTTLE, MEZCAL, BOTTLE], 3);
+    env.vender(&p, &vales[0], 0).unwrap();
+    env.acreditar(&p, &vales[0]).unwrap();
+    env.send(&[env.boost_ix(&k)], &[&p]).unwrap();
+    // The sponsor pays the fee and signs; she is the `payer`. The Mezcal
+    // doubled: 15 x 2 = 30, exactly 2/3 of its 2.25 spread.
+    env.vender(&p, &vales[1], 0).unwrap();
+    let i = env.acreditar_ix(&k, &k, &vales[1]);
+    let sent = env.send(&[i], &[&sponsor, &p]).unwrap();
+    assert_eq!((env.saldo(&k), env.puntos(&k).unwrap().boost), (15 + 30, 0));
+    assert!(boost_emitido(&sent));
+    // A boost again, and the sponsor as the `payer` too: base points, the boost kept.
+    env.send(&[env.boost_ix(&k)], &[&p]).unwrap();
+    env.vender(&p, &vales[2], 0).unwrap();
+    let i = env.acreditar_ix(&sponsor.pubkey(), &k, &vales[2]);
+    let sent = env.send(&[i], &[&sponsor]).unwrap();
+    assert_eq!((env.saldo(&k), env.puntos(&k).unwrap().boost), (35 + 25, 1));
+    assert!(!boost_emitido(&sent));
 }
