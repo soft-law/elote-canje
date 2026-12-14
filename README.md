@@ -214,7 +214,7 @@ Asking for the product itself is the gacha's own `redeem`. **Never use `redeem` 
 | `retirar` | authority | takes out free inventory |
 | `cobrar`, `vender`, `cambiar` | the voucher's current owner | the exits |
 | `liberar` | anyone | frees, once per voucher, a reserve no exit can claim any more: a product past its sale window, or a voucher burned outside the desk |
-| `init_era` | anyone, once | records when `liberar` went live. Send it right after the upgrade: a `cambiar` past its window that lands in between keeps its reserve locked for good |
+| `init_era` | anyone, once | records when `liberar` went live. Send it right after the upgrade: a `cambiar` past its window that lands in between keeps its reserve locked for good. `bun scripts/era.ts` sends it; sent on devnet on 14 Dec 2026, right after the upgrade to `8bdb6c0` |
 | `proponer_autoridad`, `cancelar_traspaso` | authority | names the desk's next authority, or withdraws the proposal |
 | `aceptar_autoridad` | the proposed key | becomes the desk's authority. Only the desk moves: the gacha machine (seller, prices, open and close, validator) stays with its own key. Arm first: `armar` needs the desk's authority and the gacha's `open` the machine's, which `montar abrir` signs with one key |
 | `grifo` | anyone | 150 test USDC per wallet every 8 hours. Only in builds with the `devnet-grifo` feature |
