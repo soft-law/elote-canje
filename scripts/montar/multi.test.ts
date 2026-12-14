@@ -67,3 +67,18 @@ test("which vouchers earn no points (acreditar refuses 0): only an exchanged x0.
   // The web must not add `acreditar` to that swap's transaction: it would revert the whole exchange.
   expect(ceros).toEqual(["multi-5 Vale ×0.7 cambiar"]);
 });
+
+import { FERIA_15, FERIA_5, FERIA_50, hermanas } from "./multi.ts";
+test("the fair's three multipliers share one test USDC, with their own ids and the first three's numbers", () => {
+  const usdc = (m: typeof MAQUINA) => m.fichas.find((f) => !f.precio)!.semilla;
+  expect(new Set([FERIA_5, FERIA_15, FERIA_50].map(usdc)).size).toBe(1);
+  expect([MULTI, MULTI_PRUEBA, MULTI_5, MULTI_50, MAQUINA, PRUEBA].map(usdc)).not.toContain(usdc(FERIA_5));
+  expect(new Set([FERIA_5, FERIA_15, FERIA_50, MULTI, MULTI_PRUEBA, MULTI_5, MULTI_50, MAQUINA, PRUEBA].map((m) => m.id)).size).toBe(9);
+  for (const [f, m] of [[FERIA_5, MULTI_5], [FERIA_15, MULTI], [FERIA_50, MULTI_50]] as const) {
+    expect({ ...f, id: 0, fichas: f.fichas.slice(1) }).toEqual({ ...m, id: 0, fichas: m.fichas.slice(1) });
+    expect(PUNTOS_MULTI(f)).toEqual(PUNTOS_MULTI(m));
+    expect(pendientes(f)).toEqual([]);
+  }
+  expect(hermanas(FERIA_15).map((m) => m.id)).toEqual([8, 10]);
+  expect(hermanas(MULTI)).toEqual([]);
+});

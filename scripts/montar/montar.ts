@@ -26,7 +26,7 @@ import { conectar, enSol, enlace, enviar, leerLlave, reloj, simular, type Red } 
 import { despliegue } from "../mesa.ts";
 import { MAQUINA, type Ficha } from "./maquina4.ts";
 import { PRUEBA } from "./prueba.ts";
-import { MULTI, MULTI_5, MULTI_50, MULTI_PRUEBA, PUNTOS_MULTI } from "./multi.ts";
+import { FERIA_15, FERIA_5, FERIA_50, MULTI, MULTI_5, MULTI_50, MULTI_PRUEBA, PUNTOS_MULTI, hermanas } from "./multi.ts";
 import { cantidadDelVale, faltante, pendientes, reservaUsdc } from "./plan.ts";
 
 const AYUDA = `bun scripts/montar/montar.ts <step> [--dry-run]
@@ -47,14 +47,15 @@ Steps already done are skipped, so a step that failed halfway can be run again.
 env: AUTORIDAD_KEYPAIR (pays, and is the authority of everything), ALIMENTADOR (the feeder's address), VENDEDOR (gets the
      tickets' test USDC; default: the authority), SOLANA_RPC_URL (default: devnet), RED_LOCAL=1 for a local network,
      MONTAJE: empty for machine #4, prueba for its trial (prueba.ts), multi for the multiplier machine (multi.ts),
-     multi-prueba for its trial, multi-5 and multi-50 for the multiplier with those tickets`;
+     multi-prueba for its trial, multi-5 and multi-50 for the multiplier with those tickets,
+     feria-5, feria-15 and feria-50 for the fair's multipliers, which share one test USDC: fondear all three before any abrir`;
 
-const MONTAJES = { "": MAQUINA, prueba: PRUEBA, multi: MULTI, "multi-prueba": MULTI_PRUEBA, "multi-5": MULTI_5, "multi-50": MULTI_50 } as const;
+const MONTAJES = { "": MAQUINA, prueba: PRUEBA, multi: MULTI, "multi-prueba": MULTI_PRUEBA, "multi-5": MULTI_5, "multi-50": MULTI_50, "feria-5": FERIA_5, "feria-15": FERIA_15, "feria-50": FERIA_50 } as const;
 const montaje = (process.env.MONTAJE ?? "") as keyof typeof MONTAJES;
 if (!(montaje in MONTAJES)) throw new Error(`MONTAJE is one of: ${Object.keys(MONTAJES).map((k) => k || "(empty)").join(", ")}`);
 const M = MONTAJES[montaje];
 /** The multiplier desks earn points at a third of their spread; machine #4 and its trial at the approved numbers. */
-const PUNTOS = montaje.startsWith("multi") ? PUNTOS_MULTI(M) : { config: PUNTOS_APROBADOS, usdcPorPunto: USDC_POR_PUNTO };
+const PUNTOS = montaje.startsWith("multi") || montaje.startsWith("feria") ? PUNTOS_MULTI(M) : { config: PUNTOS_APROBADOS, usdcPorPunto: USDC_POR_PUNTO };
 /** Registrations per transaction: each creates two accounts. Measured with --dry-run. */
 const REGISTROS_POR_TX = 4;
 
@@ -335,6 +336,16 @@ async function pasosAbrir(c: Ctx): Promise<Paso[]> {
     detalle.push(`open machine ${machine} and arm desk ${mesa}. Tiers, rates and window freeze for good`, ...t.fichas.map((x) => `  vault ${x.vault} holds ${ver(x.boveda, x.f)}`));
   }
   if (!entregado) {
+    // A shared test USDC: once the faucet holds the mint nobody can fill a sister's vault.
+    for (const h of hermanas(M)) {
+      const [mesaH] = await findMesaPda({ machine: await findMachine(yo.address, h.id) });
+      const [activoH] = await findActivoPda({ mesa: mesaH, mint: usdc.mint });
+      const [vaultH] = await findVaultPda({ activo: activoH });
+      const cuenta = await fetchEncodedAccount(red.rpc, vaultH);
+      const tiene = cuenta.exists ? Buffer.from(cuenta.data).readBigUInt64LE(64) : 0n;
+      const debe = reservaUsdc(h) + h.usdcLibre;
+      if (tiene < debe) throw new Error(`the ${ver(h.precioUsdc, USDC)} machine shares this test USDC and its vault holds ${ver(tiene, USDC)} of ${ver(debe, USDC)}: run "mesa" and "fondear" for it first`);
+    }
     ixs.push(getSetAuthorityInstruction({ owned: usdc.mint, owner: yo, authorityType: AuthorityType.MintTokens, newAuthority: grifo }));
     detalle.push(`test USDC mint authority to the faucet ${grifo}. Cannot be undone`);
   }
