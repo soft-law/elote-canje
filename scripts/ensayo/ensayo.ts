@@ -21,6 +21,8 @@ import { join } from "node:path";
 import { ELOTE_CANJE_PROGRAM_ADDRESS, cobrar, findReciboPda, findVoucher, type Voucher } from "../../client/src/index.ts";
 import { findJugador, findTiro, leerJugador, leerMachine, leerTiro } from "../gacha.ts";
 import { despliegue, leerFichas, maquina } from "../mesa.ts";
+import { MAQUINA } from "../montar/maquina4.ts";
+import { pendientes } from "../montar/plan.ts";
 import { conectar, enSol, leerLlave, reloj, simular } from "../red.ts";
 
 const RAIZ = new URL("../../", import.meta.url).pathname;
@@ -95,14 +97,15 @@ async function ensayo() {
   const saldo = async (a: Address) => (await red.rpc.getBalance(a, { commitment: "confirmed" }).send()).value;
 
   console.log("\n== setup");
-  if (!process.env.MONTAJE) {
+  if (!process.env.MONTAJE && pendientes(MAQUINA).length) {
     env.RED_LOCAL = "0"; // a devnet genesis without the local flag: devnet's rules
     await correr("scripts/montar/montar.ts mints", "placeholder image URIs");
     env.RED_LOCAL = "1";
   }
   let montada = "";
   for (const paso of ["mints", "mesa", "fondear"]) {
-    await correr(`scripts/montar/montar.ts ${paso} --dry-run`);
+    // A dry run of `mesa` on a new network stops at its second transaction: the desk of the first was only simulated.
+    if (paso !== "mesa") await correr(`scripts/montar/montar.ts ${paso} --dry-run`);
     montada += await correr(`scripts/montar/montar.ts ${paso}`);
   }
   await correr("scripts/montar/montar.ts abrir", "no fresh price");

@@ -83,6 +83,10 @@ pub struct Env {
     pub con_puntos: std::cell::RefCell<Vec<Pubkey>>,
     /// Every voucher a `cambiar` or `liberar` built here names: `check_reserves` follows each one.
     pub vistos: std::cell::RefCell<Vec<Vale>>,
+    /// The program loaded is a build from before `liberar`: its `cambiar` frees the USDC at any time.
+    pub build_anterior: bool,
+    /// Vouchers whose `cambiar` was built while `build_anterior`.
+    pub de_antes: std::cell::RefCell<Vec<Pubkey>>,
 }
 
 /// The approved numbers: 0.05 USDC a point, 1 point per USDC with `vender`, 0.8 with `cambiar`, 300
@@ -174,6 +178,8 @@ impl Env {
             issuer_took: false,
             con_puntos: Default::default(),
             vistos: Default::default(),
+            build_anterior: false,
+            de_antes: Default::default(),
         };
         env.usdc = env.new_mint(TOKEN, 6, &[]);
         env.meme = env.new_mint(TOKEN, 5, &[]);
@@ -297,7 +303,9 @@ impl Env {
                 let freed = self.svm.get_account(&liberado_of(&v.asset)).is_some_and(|a| a.owner == desk::ID);
                 let burned = self.svm.get_account(&v.asset).is_some_and(|a| a.data.len() == 1);
                 match recibo {
-                    Some(r) if r.exit == Exit::Cambiar && r.settled_at > closes && !freed => tarde += unit,
+                    Some(r) if r.exit == Exit::Cambiar && r.settled_at > closes && !freed && !self.de_antes.borrow().contains(&v.asset) => {
+                        tarde += unit
+                    }
                     None if freed && !burned => libre += unit,
                     _ => {}
                 }
@@ -581,6 +589,9 @@ impl Env {
     }
     pub fn cambiar_ix(&self, owner: &Pubkey, v: &Vale, c: &Coin, min_out: u64) -> Instruction {
         self.vistos.borrow_mut().push(*v);
+        if self.build_anterior {
+            self.de_antes.borrow_mut().push(v.asset);
+        }
         ix(
             desk::accounts::Cambiar {
                 owner: *owner,
