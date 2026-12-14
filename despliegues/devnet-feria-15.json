@@ -1,0 +1,86 @@
+{
+  "machine": "BwVsiD2gQXUbJfYC5iec7n5yiptLMAFwvNU82FCUPH6b",
+  "mesa": "BPrX6nsgBTGf8JjgFB79cvxeytTMZ1z2t2duQxe4qbdw",
+  "authority": "4MUmUwyYP9BvJiyC8udNbeE2rL3sbpNFyj5w58FTWemB",
+  "feeder": "FjGC9dof8etNb5YjjhuqtJKQDwb6Gwi6b9ce5xB7fBkv",
+  "seller": "4MUmUwyYP9BvJiyC8udNbeE2rL3sbpNFyj5w58FTWemB",
+  "collection": "BLAD4CpenW8QNgknuEhFmg2edLDBGXYtJn7WJT3VSzDZ",
+  "tokens": {
+    "tUSDC": {
+      "mint": "4X4EEJDPxxroAQWPnisjzdCUQ4vsrEYaSB2iwPSg4rDG",
+      "mirrors": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v"
+    },
+    "tBONK": {
+      "mint": "XdouT3t2ebzkFntM2jALo8FRJcjs9BnJrfQLnYBT9GY",
+      "mirrors": "DezXAZ8z7PnrnRJjz3wXBoRgixCa6xjnB7YaB1pPB263"
+    },
+    "tWIF": {
+      "mint": "4qbyK1P1jsBUWAX9UR43ASNT2tGgaPFa4mzz4mArxrpu",
+      "mirrors": "EKpQGSJtjMFqKZ9KQanSqYXRcF8fBopzLHYxdM65zcjm"
+    },
+    "tNVDA": {
+      "mint": "5BzC2ygsHMbhv32bcju1Hm3U8TGGC5Y2CRz1hxoz1TE5",
+      "mirrors": "Xsc9qvGR1efVDFGLrVsmkzv3qi45LTBjeUKSPmx9qEh"
+    },
+    "tXAUT": {
+      "mint": "6n2PhVWRqiscKgEnzfgwqxLfECLVXfNYDhxbo6SnDev3",
+      "mirrors": "AymATz4TCL9sWNEEV9Kvyz45CHVhDZ6kUgjTJPzLpU9P"
+    },
+    "tSPY": {
+      "mint": "CJytXVa43VPp1Smk5966xhPMgdbW2yuxYZfx4rvitwAK",
+      "mirrors": "XsoCS1TfEyfFhfvj8EtZ528L3CaKBDBRqRapnBbDF2W"
+    },
+    "tTSLA": {
+      "mint": "B1npuRMyNmtyUF4dAWZ8hLeAVJ7WnoYpvUzUUdZpz8QS",
+      "mirrors": "XsDoVfqeBukxuZHWhdvWHBhgEHjGNst4MLodqsJHzoB"
+    },
+    "tPENGU": {
+      "mint": "Gi1JhkjPQqdTY6h56aC5W2dRwCE1kUtW19GLsF4SJFHG",
+      "mirrors": "2zMMhcVQEXDtdE6vsFS7S7D5oUodfJHE8vd1gnBouauv"
+    },
+    "tUSELESS": {
+      "mint": "DdXw3yc7ffnaxp6dQPkmbCvnLdnwzNwk9wnmGLozS5ad",
+      "mirrors": "Dz9mQ9NzkBcCsuGPFJ3r1bS4wgqKMHBPiVuniW8Mbonk"
+    },
+    "tFARTCOIN": {
+      "mint": "9vNU62X8V8QVZ9o5GBJAFnu8P4zQGQC3Z6SzQ8iour31",
+      "mirrors": "9BB6NFEcjBCtnNLFko2FqVQBq8HHM13kCyYcdQbgpump"
+    },
+    "tMOODENG": {
+      "mint": "73HA9ANSFC4VPz35G8PjESVKJx4g1VyphkVad4sHKDg9",
+      "mirrors": "ED5nyyWEzpPPiWimP8vYm7sD7TD3LAt3Q3gRTWHzPJBY"
+    },
+    "tPOPCAT": {
+      "mint": "CciiLLgQytgHUUJf6oEbKWCHpqaJ2VHnzUDKk6E3Yw1d",
+      "mirrors": "7GCihgDB8fe6KNjn2MYtkzZcRjQy3t9GHdC8uHYmW2hr"
+    },
+    "tCRCL": {
+      "mint": "4DbH7DeXaDhMBUd264EMfKy7WLt8kcyyoKzm5JfAbte8",
+      "mirrors": "XsueG8BtpquVJX9LVLLEGuViXUungE6WmK5YZ3p3bd1"
+    },
+    "tMSTR": {
+      "mint": "3QpgaSUnCtPMdVWaxE1GSYtYduGGesgXzrE8tUD8HApp",
+      "mirrors": "XsP7xzNPvEHS1m6qfanPUGjNmdnmsLKEoNAnHjdxxyZ"
+    },
+    "tQQQ": {
+      "mint": "4Z2pX7BkZWVJbma98JgbzeGRVXXqYZhp1nLb3gRcNss3",
+      "mirrors": "Xs8S1uUs1zvS2p7iwtsG3b6fkhpvmwz4GYU3gWAmWHZ"
+    },
+    "tGOOGL": {
+      "mint": "23CQawy9B1xaqkTZvCkHUxkd5dBuW4Sg3psRWNM4aANX",
+      "mirrors": "XsCPL9dNWBMvFtTmwcCA5v3xWPSMEBCszbQdiLLq6aN"
+    },
+    "tCOIN": {
+      "mint": "DUHJw93CVSQP2YWpooi7CRG41A9cGQm1xTRmdjpk2yn3",
+      "mirrors": "Xs7ZdzSHLU9ftNJsii5fCeJhoRWSC32SQGzGQtePxNu"
+    },
+    "tMETA": {
+      "mint": "4gEBxn5M7ZwGfJS4uiLtif66Z15iq9N6zY765G2cEcb1",
+      "mirrors": "Xsa62P5mvPszXL1krVUnU5ar38bBSVcWAB6fmPCo5Zu"
+    },
+    "tHOOD": {
+      "mint": "DShEQFzDJEncLbYXJAJKos2Q4sJWFY3GtU2RKZTrSFoQ",
+      "mirrors": "XsvNBAYkrDRNhA7wPHQfX3ZUXZyZLdnCQDfHZ56bzpg"
+    }
+  }
+}
