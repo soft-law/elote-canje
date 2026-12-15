@@ -1,6 +1,6 @@
 import { expect, test } from "bun:test";
 import { MAQUINA } from "./maquina4.ts";
-import { MULTI, MULTI_PRUEBA, MULTI_5, MULTI_50, PUNTOS_MULTI, retorno } from "./multi.ts";
+import { FERIA_MIXTA, MULTI, MULTI_PRUEBA, MULTI_5, MULTI_50, PUNTOS_MULTI, retorno } from "./multi.ts";
 import { pendientes, reservaUsdc } from "./plan.ts";
 import { PRUEBA } from "./prueba.ts";
 
@@ -81,4 +81,16 @@ test("the fair's three multipliers share one test USDC, with their own ids and t
   }
   expect(hermanas(FERIA_15).map((m) => m.id)).toEqual([8, 10]);
   expect(hermanas(MULTI)).toEqual([]);
+});
+
+test("the fair's mixed machine: machine #4's prizes and rates on the fair's test USDC, a tenth of the pieces", () => {
+  const usdc = (m: typeof MAQUINA) => m.fichas.find((f) => !f.precio)!.semilla;
+  expect(usdc(FERIA_MIXTA)).toBe(usdc(FERIA_5));
+  expect(FERIA_MIXTA.fichas.filter((f) => f.precio)).toEqual(MAQUINA.fichas.filter((f) => f.precio));
+  expect(FERIA_MIXTA.premios).toEqual(MAQUINA.premios);
+  expect(FERIA_MIXTA.terminos).toEqual(MAQUINA.terminos);
+  expect(new Set([MAQUINA, PRUEBA, MULTI, MULTI_PRUEBA, MULTI_5, MULTI_50, FERIA_5, FERIA_15, FERIA_50, FERIA_MIXTA].map((m) => m.id)).size).toBe(10);
+  expect(reservaUsdc(FERIA_MIXTA)).toBe(5_950n * USDC); // deposited from the authority's balance: the faucet holds the mint
+  expect(FERIA_MIXTA.coleccion).not.toMatch(/\d|Galeón|máquina/i);
+  expect(pendientes(FERIA_MIXTA)).toEqual([]);
 });

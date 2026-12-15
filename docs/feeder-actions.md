@@ -3,7 +3,7 @@
 [`.github/workflows/feeder.yml`](../.github/workflows/feeder.yml) runs the feeder once every 20 minutes:
 
 ```sh
-bun scripts/precios/alimentador.ts --once --despliegues=devnet,devnet-prueba,devnet-multi,devnet-multi-5,devnet-multi-50,devnet-feria-5,devnet-feria-15,devnet-feria-50
+bun scripts/precios/alimentador.ts --once --despliegues=devnet,devnet-prueba,devnet-multi,devnet-multi-5,devnet-multi-50,devnet-feria-5,devnet-feria-15,devnet-feria-50,devnet-feria-mixta
 ```
 
 One CoinGecko call per run serves all five desks. Each desk gets its 18 posts in one transaction. A run takes under a minute.

@@ -62,7 +62,7 @@ jobs:
         run: |
           set +e
           bun scripts/precios/alimentador.ts --once $DRY_RUN \
-            --despliegues=devnet,devnet-prueba,devnet-multi,devnet-multi-5,devnet-multi-50,devnet-feria-5,devnet-feria-15,devnet-feria-50
+            --despliegues=devnet,devnet-prueba,devnet-multi,devnet-multi-5,devnet-multi-50,devnet-feria-5,devnet-feria-15,devnet-feria-50,devnet-feria-mixta
           code=$?
           # 0 all posted or unchanged; 1 some refused or limited (the rest posted); 2 all refused;
           # 3 configuration; 4 read failed; 5 publish failed.

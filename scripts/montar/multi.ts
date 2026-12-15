@@ -64,6 +64,19 @@ const FERIA_USDC = "elote-feria-usdc";
 export const FERIA_5 = maquina(8, 5n * USDC, FERIA_USDC, 10, 1_000n * USDC, "Elote · Multiplicador chico");
 export const FERIA_15 = maquina(9, 15n * USDC, FERIA_USDC, 10, 3_000n * USDC, "Elote · Multiplicador");
 export const FERIA_50 = maquina(10, 50n * USDC, FERIA_USDC, 10, 10_000n * USDC, "Elote · Multiplicador grande");
+/**
+ * Machine #4's mix of products and token vouchers on the fair's shared test USDC (MONTAJE=feria-mixta), so a player
+ * holds one test USDC for everything. The faucet already holds that mint, so `montar fondear` deposits its reserve
+ * from the authority's own balance instead of minting it. 990 pieces, not 9,900: the reserve is 5,950 test USDC,
+ * within what the authority kept.
+ */
+export const FERIA_MIXTA: Maquina = {
+  ...MAQUINA,
+  id: 11,
+  coleccion: "Elote · Mixta",
+  multiplicarPiezas: 10,
+  fichas: MAQUINA.fichas.map((f) => (f.precio ? f : { ...f, semilla: FERIA_USDC })),
+};
 /** The machines that share a test USDC with `m` (itself left out). */
 export const hermanas = (m: Maquina): Maquina[] => {
   const usdc = (x: Maquina) => x.fichas.find((f) => !f.precio)!.semilla;
