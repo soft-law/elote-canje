@@ -67,7 +67,7 @@ CoinGecko decides which tokens the desk may pay with, how many tokens a voucher 
 | `/simple/price` (`precision=full`, `include_last_updated_at`) | [alimentador.ts](scripts/precios/alimentador.ts), [montar.ts](scripts/montar/montar.ts) | The price posted on chain. At setup it also sets how many tokens each token voucher pays and each token's price bounds |
 | `/derivatives?rwa_ids=` (perpetuals) | [alimentador.ts](scripts/precios/alimentador.ts) | A stock token's reference price: the median index of up to 9 perpetual markets, posted next to its price |
 
-All calls go through one client, [coingecko.ts](scripts/precios/coingecko.ts). A local rehearsal, [ensayo.ts](scripts/ensayo/ensayo.ts), also reads `/simple/price` directly. No other endpoint is called, and no key-check endpoint either.
+All calls go through one client, [coingecko.ts](scripts/precios/coingecko.ts). A local rehearsal, [ensayo.ts](scripts/ensayo/ensayo.ts), also reads `/simple/price` directly. This repo calls no other endpoint, and no key-check endpoint either.
 
 **The screen.** On 9 December it looked at 133 candidates: 17 passed, 7 had missing data, 109 failed. The desk pays in 18 of them: the 17 that passed, plus NVIDIA, which was already live and is kept under review. Our thresholds, in [seleccionar.ts](scripts/precios/seleccionar.ts):
 
@@ -161,7 +161,7 @@ bun scripts/precios/alimentador.ts --once --dry-run   # fetches CoinGecko prices
 (cd client && npm ci && npm test)                  # 10 client tests
 ```
 
-`--estado` reads devnet and sends nothing. It exits 1 if something needs attention. To check another desk, set `MAQUINA` to its `machine` from `despliegues/`. The program's Rust tests need the gacha's binaries: see [How to test](#how-to-test).
+`--estado` reads devnet and sends nothing. It exits 1 if something needs attention. To check another desk, set `MAQUINA` to its `machine` from `despliegues/`. The program's Rust tests need the gacha's binaries: `git clone https://github.com/soft-law/galeon-delote ../tequila-gacha`, then see [How to test](#how-to-test).
 
 To use a key or your own RPC, copy [.env.example](.env.example) to `.env`. Every value is empty, and each one is explained there.
 

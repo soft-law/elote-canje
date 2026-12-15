@@ -4,6 +4,8 @@ For the Superteam × CoinGecko "Long Tail" form, Consumer Apps track. Closes 15 
 
 Claims marked **[NOT ON THE WEB YET]** work on devnet and from the terminal (`scripts/jugar.ts`), but the live site (www.elote.baby, checked 11 Dec) does not show them yet. Drop or reword each one if that part is not live when the video is recorded or the form is sent.
 
+**15 Dec:** the app now opens on a 3D fair; `/app/gacha` plays the mixed machine on the shared test USDC, and the multiplier tables of 5, 15 and 50 are stands, so the multiplier claims are on the web. The submission is the Solana programs; the only app link is https://www.elote.baby. No spin had been signed from the web after the 14 and 15 Dec upgrades when this was written: try one before recording.
+
 What the live site shows on 11 Dec (checked signed out; the signed-in screens are read from the web's code on main): the main machine (15 test USDC a spin, six prizes), the value of each token voucher and the average return with "Price data by CoinGecko", the faucet, the 3D spin stage after a spin, points, and exchange into six tokens (BONK, WIF, NVIDIA, Tesla, the S&P 500 and gold; the web's token list on main has exactly these six for the main machine).
 
 ## Project name and one line
