@@ -38,7 +38,7 @@ Record on www.elote.baby in English, signed in, with devnet SOL and test USDC re
 | 2:35 to 2:50 | Explorer: the price post transaction, or "How the draw is checked" | "Fairness: the draw is verifiable, every prize is reserved before the machine opens, and a price can't be older than an hour." |
 | 2:50 to 3:00 | Back to the gacha page | "Elote. Mexican products, Mexican markets, into the world. Devnet today, test tokens only." |
 
-Optional cut if the multiplier machines reach the web: replace 2:15 to 2:35 with one spin on the 5 USDC multiplier machine **[NOT ON THE WEB YET: multiplier machines are on devnet only]**.
+Optional cut: replace 2:15 to 2:35 with one spin at the fair's 5 USDC table (`/app?stand=table-5`); the multiplier tables are on the web since 15 Dec. The app now opens on the 3D fair: start the video there and walk to the gacha stand, or open `/app/gacha` directly.
 
 ## Other form fields
 
