@@ -4,6 +4,8 @@ For the Superteam × CoinGecko "Long Tail" form, Consumer Apps track. Closes 15 
 
 Claims marked **[NOT ON THE WEB YET]** work on devnet and from the terminal (`scripts/jugar.ts`), but the live site (www.elote.baby, checked 11 Dec) does not show them yet. Drop or reword each one if that part is not live when the video is recorded or the form is sent.
 
+**15 Dec:** the app now opens on a 3D fair; `/app/gacha` plays the mixed machine on the shared test USDC, and the multiplier tables of 5, 15 and 50 are stands, so the multiplier claims are on the web. The submission is the Solana programs; the only app link is https://www.elote.baby. No spin had been signed from the web after the 14 and 15 Dec upgrades when this was written: try one before recording.
+
 What the live site shows on 11 Dec (checked signed out; the signed-in screens are read from the web's code on main): the main machine (15 test USDC a spin, six prizes), the value of each token voucher and the average return with "Price data by CoinGecko", the faucet, the 3D spin stage after a spin, points, and exchange into six tokens (BONK, WIF, NVIDIA, Tesla, the S&P 500 and gold; the web's token list on main has exactly these six for the main machine).
 
 ## Project name and one line
@@ -38,7 +40,7 @@ Record on www.elote.baby in English, signed in, with devnet SOL and test USDC re
 | 2:35 to 2:50 | Explorer: the price post transaction, or "How the draw is checked" | "Fairness: the draw is verifiable, every prize is reserved before the machine opens, and a price can't be older than an hour." |
 | 2:50 to 3:00 | Back to the gacha page | "Elote. Mexican products, Mexican markets, into the world. Devnet today, test tokens only." |
 
-Optional cut if the multiplier machines reach the web: replace 2:15 to 2:35 with one spin on the 5 USDC multiplier machine **[NOT ON THE WEB YET: multiplier machines are on devnet only]**.
+Optional cut: replace 2:15 to 2:35 with one spin at the fair's 5 USDC table (`/app?stand=table-5`); the multiplier tables are on the web since 15 Dec. The app now opens on the 3D fair: start the video there and walk to the gacha stand, or open `/app/gacha` directly.
 
 ## Other form fields
 
