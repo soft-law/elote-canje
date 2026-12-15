@@ -100,9 +100,10 @@ Desks on devnet (every address is in [despliegues/](despliegues/)):
 | multiplier | `devnet-multi.json` | 15 test USDC | six value vouchers at 0.7x to 3x the ticket; sold at 95%, exchanged at 97% |
 | multiplier, small and large | `devnet-multi-5.json`, `devnet-multi-50.json` | 5 and 50 test USDC | the same |
 | the fair's multipliers | `devnet-feria-5.json`, `devnet-feria-15.json`, `devnet-feria-50.json` | 5, 15 and 50 test USDC | the same, on ONE shared test USDC (`4X4EEJDP…4rDG`): one faucet claim plays the three |
+| the fair's mixed machine | `devnet-feria-mixta.json` | 15 test USDC | the main machine's prizes and rates on the fair's shared test USDC, 990 pieces; its reserve came from the authority's balance, because the faucet holds that mint |
 | trial | `devnet-prueba.json` | 15 test USDC | a small copy of the main machine |
 
-All of them pay in the same 18 tokens. To play a multiplier machine from the terminal, put `MONTAJE=multi` (or `multi-5`, `multi-50`, or the fair's `feria-5`, `feria-15`, `feria-50`) in front of the `jugar` commands.
+All of them pay in the same 18 tokens. To play a multiplier machine from the terminal, put `MONTAJE=multi` (or `multi-5`, `multi-50`, or the fair's `feria-5`, `feria-15`, `feria-50`, `feria-mixta`) in front of the `jugar` commands.
 
 ![The 3D spin stage after a top prize](docs/img/spin-stage.png)
 
@@ -286,7 +287,7 @@ bun scripts/montar/montar.ts mesa       # machine (draft), desk, assets, tiers
 bun scripts/montar/montar.ts fondear    # what the vouchers promise, free inventory, SOL for the feeder
 bun scripts/precios/alimentador.ts --once
 bun scripts/montar/montar.ts abrir      # one transaction: open, arm, hand the test USDC to the faucet
-bun scripts/precios/alimentador.ts --intervalo=1200 --despliegues=devnet,devnet-prueba,devnet-multi,devnet-multi-5,devnet-multi-50,devnet-feria-5,devnet-feria-15,devnet-feria-50   # keep it running
+bun scripts/precios/alimentador.ts --intervalo=1200 --despliegues=devnet,devnet-prueba,devnet-multi,devnet-multi-5,devnet-multi-50,devnet-feria-5,devnet-feria-15,devnet-feria-50,devnet-feria-mixta   # keep it running
 bun scripts/precios/alimentador.ts --estado           # the daily check
 bun scripts/montar/montar.ts puntos     # opens points and backs them with the authority's test USDC (PUNTOS_FONDEO)
 ```

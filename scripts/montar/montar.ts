@@ -26,7 +26,7 @@ import { conectar, enSol, enlace, enviar, leerLlave, reloj, simular, type Red } 
 import { despliegue } from "../mesa.ts";
 import { MAQUINA, type Ficha } from "./maquina4.ts";
 import { PRUEBA } from "./prueba.ts";
-import { FERIA_15, FERIA_5, FERIA_50, MULTI, MULTI_5, MULTI_50, MULTI_PRUEBA, PUNTOS_MULTI, hermanas } from "./multi.ts";
+import { FERIA_15, FERIA_5, FERIA_50, FERIA_MIXTA, MULTI, MULTI_5, MULTI_50, MULTI_PRUEBA, PUNTOS_MULTI, hermanas } from "./multi.ts";
 import { cantidadDelVale, faltante, pendientes, reservaUsdc } from "./plan.ts";
 
 const AYUDA = `bun scripts/montar/montar.ts <step> [--dry-run]
@@ -48,14 +48,15 @@ env: AUTORIDAD_KEYPAIR (pays, and is the authority of everything), ALIMENTADOR (
      tickets' test USDC; default: the authority), SOLANA_RPC_URL (default: devnet), RED_LOCAL=1 for a local network,
      MONTAJE: empty for machine #4, prueba for its trial (prueba.ts), multi for the multiplier machine (multi.ts),
      multi-prueba for its trial, multi-5 and multi-50 for the multiplier with those tickets,
-     feria-5, feria-15 and feria-50 for the fair's multipliers, which share one test USDC: fondear all three before any abrir`;
+     feria-5, feria-15 and feria-50 for the fair's multipliers, which share one test USDC: fondear all three before any abrir,
+     feria-mixta for machine #4's prizes on that same test USDC: its reserve is deposited from the authority's balance`;
 
-const MONTAJES = { "": MAQUINA, prueba: PRUEBA, multi: MULTI, "multi-prueba": MULTI_PRUEBA, "multi-5": MULTI_5, "multi-50": MULTI_50, "feria-5": FERIA_5, "feria-15": FERIA_15, "feria-50": FERIA_50 } as const;
+const MONTAJES = { "": MAQUINA, prueba: PRUEBA, multi: MULTI, "multi-prueba": MULTI_PRUEBA, "multi-5": MULTI_5, "multi-50": MULTI_50, "feria-5": FERIA_5, "feria-15": FERIA_15, "feria-50": FERIA_50, "feria-mixta": FERIA_MIXTA } as const;
 const montaje = (process.env.MONTAJE ?? "") as keyof typeof MONTAJES;
 if (!(montaje in MONTAJES)) throw new Error(`MONTAJE is one of: ${Object.keys(MONTAJES).map((k) => k || "(empty)").join(", ")}`);
 const M = MONTAJES[montaje];
 /** The multiplier desks earn points at a third of their spread; machine #4 and its trial at the approved numbers. */
-const PUNTOS = montaje.startsWith("multi") || montaje.startsWith("feria") ? PUNTOS_MULTI(M) : { config: PUNTOS_APROBADOS, usdcPorPunto: USDC_POR_PUNTO };
+const PUNTOS = (montaje.startsWith("multi") || montaje.startsWith("feria")) && montaje !== "feria-mixta" ? PUNTOS_MULTI(M) : { config: PUNTOS_APROBADOS, usdcPorPunto: USDC_POR_PUNTO };
 /** Registrations per transaction: each creates two accounts. Measured with --dry-run. */
 const REGISTROS_POR_TX = 4;
 
@@ -284,6 +285,20 @@ async function pasosFondear(c: Ctx): Promise<Paso[]> {
     const libre = f.precio ? cantidadDelVale(f.precio.libreUsd, precios.get(f.semilla)!, f.decimales, escala(datosMint)) : M.usdcLibre;
     const amount = faltante({ reserva: promesa, libre, boveda });
     if (!amount) continue;
+    const autoridad = decodeMint({ ...(await fetchEncodedAccount(red.rpc, mint)), data: datosMint.slice(0, 82) } as never).data.mintAuthority;
+    if (!(autoridad.__option === "Some" && autoridad.value === yo.address)) {
+      // The faucet holds this mint (a shared test USDC already handed over): deposit from the authority's own balance.
+      const [origen] = await findAssociatedTokenPda({ owner: yo.address, mint, tokenProgram: programaDe(f) });
+      const cuenta = await fetchEncodedAccount(red.rpc, origen);
+      const tiene = cuenta.exists ? Buffer.from(cuenta.data).readBigUInt64LE(64) : 0n;
+      if (tiene < amount) throw new Error(`${f.simbolo}: the vault needs ${ver(amount, f)} and the authority holds ${ver(tiene, f)}; nobody can mint it, the faucet holds the mint`);
+      pasos.push({
+        titulo: `fund ${f.simbolo}`,
+        detalle: [`deposit ${ver(amount, f)} of the authority's ${ver(tiene, f)} into vault ${vault} (${activo})`, `promised to vouchers ${ver(promesa, f)}; free ${ver(libre, f)}`],
+        ixs: [getFondearInstruction({ funder: yo, activo, mint, source: origen, vault, tokenProgram: programaDe(f), amount })],
+      });
+      continue;
+    }
     // Minted straight into the vault: no token account of the authority, no rent. Free inventory is computed.
     pasos.push({
       titulo: `fund ${f.simbolo}`,
