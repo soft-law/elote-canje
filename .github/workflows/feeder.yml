@@ -15,6 +15,8 @@ on:
 
 permissions:
   contents: read
+  # The run starts the next one itself (see the last step): GitHub's schedule alone fires hours apart.
+  actions: write
 
 # One run at a time. A run that is still going makes the next one wait instead of overlapping it.
 concurrency:
@@ -26,7 +28,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' || vars.FEEDER_ENABLED == 'true'
     runs-on: ubuntu-latest
     # A normal run takes under a minute. CoinGecko and RPC retries can stretch it; never past the next run.
-    timeout-minutes: 10
+    # Posting takes under a minute; the rest is the wait before it starts the next run.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -72,3 +75,15 @@ jobs:
       - name: Remove the keypair
         if: always()
         run: rm -f "$RUNNER_TEMP/feeder.json"
+
+      # GitHub's schedule is best effort and has left this repository hours without a run, and a price is
+      # refused after an hour. So each run waits 18 minutes and starts the next. The schedule above stays as
+      # the way back if a run dies before this step. Runs never overlap (concurrency), and GitHub keeps one
+      # waiting run at most, so a scheduled run that lands in between does not add a second chain.
+      - name: Start the next run in 18 minutes
+        if: always() && vars.FEEDER_ENABLED == 'true' && !(github.event_name == 'workflow_dispatch' && inputs.dry_run)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 1080
+          gh workflow run feeder.yml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
